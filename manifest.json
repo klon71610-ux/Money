@@ -1,0 +1,19 @@
+{
+  "name": "OFFLINE SAVINGS",
+  "short_name": "Savings",
+  "description": "Особиста скарбничка заощаджень у доларах та гривнях",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111316",
+  "theme_color": "#17191d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

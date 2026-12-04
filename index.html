@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191d">
+  <meta name="description" content="Особиста офлайн-скарбничка заощаджень у доларах та гривнях.">
+  <title>Ґроши</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><p class="eyebrow">Скарбничка</p><h1>Мої <span>Ґроши</span></h1></div>
+      <div class="status"><span class="status-dot"></span> LOCAL</div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ЗАГАЛЬНИЙ ЕКВІВАЛЕНТ</p><h2 id="combinedTotal">$0.00</h2></div>
+          <div class="currency-tag">USD</div>
+        </div>
+        <div class="equivalent-line" id="uahEquivalent">₴ 0.00 за поточним курсом</div>
+
+        <div class="rate-status-row">
+          <div><span class="eyebrow">ДЖЕРЕЛО КУРСУ</span><strong id="rateSource">НБУ</strong></div>
+          <span id="rateStatus" class="rate-status">Очікування оновлення</span>
+        </div>
+        <div class="rate-control">
+          <label for="exchangeRate">Курс USD → UAH</label>
+          <div class="rate-input-wrap">
+            <input id="exchangeRate" type="number" min="0.01" step="0.0001" inputmode="decimal" value="41.50">
+            <span>₴ / $</span>
+          </div>
+        </div>
+        <div class="rate-actions">
+          <button class="btn btn-gold" id="refreshRateBtn" type="button">Оновити курс НБУ</button>
+          <span class="rate-updated" id="rateUpdated">Курс ще не перевірявся</span>
+        </div>
+      </section>
+
+      <section class="balances-grid">
+        <article class="balance-card panel">
+          <div class="card-top"><span class="coin coin-usd">$</span><span class="eyebrow">СКАРБНИЧКА USD</span></div>
+          <p class="balance" id="usdBalance">$0.00</p><p class="muted">Долари США</p>
+          <div class="goal-block">
+            <div class="goal-caption"><span>Ціль</span><strong id="usdGoalLabel">$0.00</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="usdProgress"></div></div>
+            <p class="progress-caption" id="usdProgressLabel">Ціль не встановлена</p>
+          </div>
+          <button class="btn btn-gold full" data-open="usd">Керувати USD</button>
+        </article>
+        <article class="balance-card panel">
+          <div class="card-top"><span class="coin coin-uah">₴</span><span class="eyebrow">СКАРБНИЧКА UAH</span></div>
+          <p class="balance" id="uahBalance">₴0.00</p><p class="muted">Українська гривня</p>
+          <div class="goal-block">
+            <div class="goal-caption"><span>Ціль</span><strong id="uahGoalLabel">₴0.00</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="uahProgress"></div></div>
+            <p class="progress-caption" id="uahProgressLabel">Ціль не встановлена</p>
+          </div>
+          <button class="btn btn-outline full" data-open="uah">Керувати UAH</button>
+        </article>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ОБЛІК</p><h3>Останні операції</h3></div>
+          <span class="history-count" id="historyCount">0 записів</span>
+        </div>
+        <div id="historyList" class="history-list"><div class="empty-state">Операцій поки немає.<br>Додайте перше заощадження.</div></div>
+      </section>
+
+      <section class="panel tools-panel">
+        <p class="eyebrow">КЕРУВАННЯ ДАНИМИ</p>
+        <div class="tool-buttons">
+          <button class="btn btn-outline" id="exportBtn">Експорт копії</button>
+          <button class="btn btn-outline" id="importBtn">Імпорт копії</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="fine-print">Баланс та курс зберігаються локально. Резервні копії варто створювати регулярно. Офіційний курс НБУ — довідковий, він може відрізнятися від готівкового курсу обміну.</p>
+      </section>
+    </main>
+    <footer>OFFLINE SAVINGS <span>•</span> YOUR MONEY. YOUR CONTROL.</footer>
+  </div>
+
+  <dialog id="manageDialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="close-btn" aria-label="Закрити">×</button></form>
+    <p class="eyebrow" id="dialogEyebrow">СКАРБНИЧКА</p><h2 id="dialogTitle">Керування USD</h2>
+    <div class="modal-balance" id="dialogBalance">$0.00</div>
+    <form id="operationForm">
+      <label for="operationType">Тип операції</label>
+      <select id="operationType"><option value="add">Поповнення (+)</option><option value="subtract">Вилучення (−)</option></select>
+      <label for="operationAmount">Сума</label>
+      <input id="operationAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Введіть суму" required>
+      <label for="operationNote">Коментар (необов'язково)</label>
+      <input id="operationNote" type="text" maxlength="80" placeholder="Наприклад: заощадження">
+      <button class="btn btn-gold full" type="submit">Зберегти операцію</button>
+    </form>
+    <div class="goal-editor">
+      <label for="goalAmount">Ціль накопичення</label>
+      <div class="goal-edit-row"><input id="goalAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><button class="btn btn-outline" id="saveGoalBtn" type="button">Зберегти ціль</button></div>
+    </div>
+  </dialog>
+  <script src="./script.js"></script>
+</body>
+</html>
