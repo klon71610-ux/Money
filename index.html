@@ -7,7 +7,7 @@
 <title>OFFLINE SAVINGS</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./style.css">
-</head> 
+</head>
 <body>
 
 <div class="app">
@@ -20,7 +20,24 @@
         <p>Мої Ґроши - без ґрошей ми ніхто!</p>
       </div>
     </div>
-    <div class="system-status"><i></i> ONLINE / LOCAL</div>
+
+    <div class="header-actions">
+      <a href="./shared.html"
+         class="shared-login-icon"
+         aria-label="Вхід у спільну скарбничку"
+         title="Вхід у спільну скарбничку">
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M4.5 20c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>
+        </svg>
+        <span>ВХІД</span>
+      </a>
+
+      <div class="system-status">
+        <i></i> ONLINE / LOCAL
+      </div>
+    </div>
   </header>
 
   <nav class="tabs">
@@ -279,42 +296,23 @@
 </div>
 
 <script src="./script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-  <script>
-  window.addEventListener("load", async () => {
-    try {
-      const { data, error } =
-        await window.supabaseClient.auth.getSession();
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
 
-      if (error) throw error;
+<script>
+window.addEventListener("load", async () => {
+  try {
+    const { data, error } =
+      await window.supabaseClient.auth.getSession();
 
-      console.log("SUPABASE CONNECTED", data);
-      alert("SUPABASE: ПІДКЛЮЧЕННЯ УСПІШНЕ");
-    } catch (error) {
-      console.error("SUPABASE ERROR:", error);
-      alert("ПОМИЛКА SUPABASE: " + error.message);
-    }
-  });
+    if (error) throw error;
+
+    console.log("SUPABASE CONNECTED", data);
+  } catch (error) {
+    console.error("SUPABASE ERROR:", error);
+  }
+});
 </script>
-  <a href="shared.html" class="shared-login-icon"
-   aria-label="Спільна скарбничка"
-   title="Спільна скарбничка">
 
-  <svg viewBox="0 0 24 24"
-       width="25" height="25"
-       fill="none"
-       stroke="currentColor"
-       stroke-width="1.8"
-       stroke-linecap="round"
-       stroke-linejoin="round">
-
-    <circle cx="9" cy="8" r="3.5"/>
-    <path d="M2.5 20c0-3.5 2.8-6 6.5-6s6.5 2.5 6.5 6"/>
-    <path d="M16 5.5a3.5 3.5 0 0 1 0 6.8"/>
-    <path d="M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/>
-
-  </svg>
-</a>
 </body>
 </html>
