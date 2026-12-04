@@ -734,3 +734,77 @@ footer {
   max-width: 93% !important;
   box-sizing: border-box !important;
 }
+
+/* DAILY HISTORY */
+
+.history-day {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.history-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.history-day-header::-webkit-details-marker {
+  display: none;
+}
+
+.history-day-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-day-header strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.history-day-header small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.history-arrow {
+  color: var(--accent);
+  font-size: 21px;
+  transition: transform .2s ease;
+}
+
+.history-day[open] .history-arrow {
+  transform: rotate(180deg);
+}
+
+.history-day-summary {
+  padding: 0 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 12px;
+}
+
+.history-day-operations {
+  padding: 10px;
+}
+
+.history-day-operations .history-card {
+  margin-bottom: 8px;
+}
+
+.history-day-operations .history-card:last-child {
+  margin-bottom: 0;
+}
