@@ -372,6 +372,9 @@ $("moneyForm").addEventListener("submit", event => {
 
 /* HISTORY */
 
+
+/* HISTORY — DAILY GROUPS */
+
 function renderHistory() {
   const list = $("historyList");
 
@@ -379,6 +382,131 @@ function renderHistory() {
     list.innerHTML = '<div class="empty">Історія порожня</div>';
     return;
   }
+
+  // Групування операцій за датами
+  const groups = {};
+
+  state.history.forEach(item => {
+    const date = item.date || "Без дати";
+
+    if (!groups[date]) {
+      groups[date] = [];
+    }
+
+    groups[date].push(item);
+  });
+
+  // Сортування: найновіші дати зверху
+  const dates = Object.keys(groups).sort((a, b) => {
+    if (a === "Без дати") return 1;
+    if (b === "Без дати") return -1;
+    return b.localeCompare(a);
+  });
+
+  list.innerHTML = dates.map((date, index) => {
+    const items = groups[date];
+
+    let addedUAH = 0;
+    let takenUAH = 0;
+    let addedUSD = 0;
+    let takenUSD = 0;
+
+    items.forEach(item => {
+      const amount = Number(item.amount) || 0;
+      const isUSD = item.currency === "USD";
+
+      const isWithdrawal =
+        item.type === "Зняття" ||
+        item.type === "Зняття з балансу";
+
+      if (isUSD) {
+        if (isWithdrawal) takenUSD += amount;
+        else addedUSD += amount;
+      } else {
+        if (isWithdrawal) takenUAH += amount;
+        else addedUAH += amount;
+      }
+    });
+
+    const formattedDate = date === "Без дати"
+      ? date
+      : date.split("-").reverse().join(".");
+
+    return `
+      <details class="history-day" ${index === 0 ? "open" : ""}>
+        <summary class="history-day-header">
+          <div>
+            <strong>${escapeHTML(formattedDate)}</strong>
+            <small>${items.length} операцій</small>
+          </div>
+
+          <span class="history-arrow">⌄</span>
+        </summary>
+
+        <div class="history-day-summary">
+
+          ${addedUAH > 0 ? `
+            <div class="history-total positive">
+              <span>Поповнення UAH</span>
+              <strong>+${uah(addedUAH)}</strong>
+            </div>
+          ` : ""}
+
+          ${takenUAH > 0 ? `
+            <div class="history-total negative">
+              <span>Зняття UAH</span>
+              <strong>−${uah(takenUAH)}</strong>
+            </div>
+          ` : ""}
+
+          ${addedUSD > 0 ? `
+            <div class="history-total positive">
+              <span>Поповнення USD</span>
+              <strong>+${usd(addedUSD)}</strong>
+            </div>
+          ` : ""}
+
+          ${takenUSD > 0 ? `
+            <div class="history-total negative">
+              <span>Зняття USD</span>
+              <strong>−${usd(takenUSD)}</strong>
+            </div>
+          ` : ""}
+
+        </div>
+
+        <div class="history-day-operations">
+          ${items.map(item => {
+            const currency = item.currency === "USD" ? "USD" : "UAH";
+
+            const amountText = currency === "USD"
+              ? usd(item.amount)
+              : uah(item.amount);
+
+            const isWithdrawal =
+              item.type === "Зняття" ||
+              item.type === "Зняття з балансу";
+
+            return `
+              <div class="history-card">
+                <div class="history-head">
+                  <strong>${escapeHTML(item.title)}</strong>
+
+                  <span class="${isWithdrawal ? "negative" : "positive"}">
+                    ${isWithdrawal ? "−" : "+"}${amountText}
+                  </span>
+                </div>
+
+                <small>${escapeHTML(item.type)}</small>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </details>
+    `;
+  }).join("");
+}
+
 
   list.innerHTML = state.history.slice(0, 40).map(item => {
     const currency = item.currency === "USD" ? "USD" : "UAH";
