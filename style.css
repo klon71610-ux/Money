@@ -889,25 +889,68 @@ footer {
   color: var(--accent);
   font-size: 16px;
 }
+/* =====================================
+   SHARED WALLET LOGIN ICON
+===================================== */
+
 .shared-login-icon {
-  position: absolute !important;
-  top: -45px !important;
-  right: 0 !important;
+  position: fixed !important;
+
+  top: 16px !important;
+  right: 16px !important;
+
   left: auto !important;
   bottom: auto !important;
 
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  color: #d8e5d8;
+  box-sizing: border-box;
+
+  color: #dce8dc;
   background: #24352b;
-  border: 1px solid #536b57;
+
+  border: 1px solid #607765;
   border-radius: 50%;
 
   text-decoration: none;
-  z-index: 100;
+
+  z-index: 999999;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.30),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.shared-login-icon svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+}
+
+.shared-login-icon:active {
+  transform: scale(0.90);
+  background: #405b45;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .shared-login-icon {
+    top: 12px !important;
+    right: 12px !important;
+
+    width: 42px;
+    height: 42px;
+  }
 }
