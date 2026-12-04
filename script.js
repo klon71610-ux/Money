@@ -1,4 +1,9 @@
+
 "use strict";
+
+/* =====================================
+   OFFLINE SAVINGS
+===================================== */
 
 const STORAGE_KEY = "offline_savings_v6";
 const RATE_KEY = "offline_savings_nbu_usd_v1";
@@ -8,19 +13,29 @@ const $ = id => document.getElementById(id);
 const today = () => {
   const d = new Date();
   const offset = d.getTimezoneOffset();
-  return new Date(d.getTime() - offset * 60000).toISOString().slice(0, 10);
+  return new Date(d.getTime() - offset * 60000)
+    .toISOString()
+    .slice(0, 10);
 };
 
 const monthNow = () => today().slice(0, 7);
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-const fmt = value => Number(value || 0).toLocaleString("uk-UA", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
-});
+const uid = () =>
+  Date.now().toString(36) +
+  Math.random().toString(36).slice(2, 8);
+
+const fmt = value =>
+  Number(value || 0).toLocaleString("uk-UA", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 
 const uah = value => fmt(value) + " ₴";
 const usd = value => fmt(value) + " $";
+
+/* =====================================
+   DATA
+===================================== */
 
 function emptyState() {
   return {
@@ -36,10 +51,14 @@ function emptyState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+
     if (!raw) return emptyState();
 
     const data = JSON.parse(raw);
-    if (!data || typeof data !== "object") return emptyState();
+
+    if (!data || typeof data !== "object") {
+      return emptyState();
+    }
 
     return {
       ...emptyState(),
@@ -93,7 +112,9 @@ function historyAdd(type, title, amount, currency = "UAH") {
   state.history = state.history.slice(0, 500);
 }
 
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click", () => {
@@ -109,7 +130,9 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
-/* MODALS */
+/* =====================================
+   MODALS
+===================================== */
 
 function showModal(id) {
   $(id).classList.remove("hidden");
@@ -127,11 +150,15 @@ document.querySelectorAll("[data-close]").forEach(button => {
 
 document.querySelectorAll(".modal").forEach(modal => {
   modal.addEventListener("click", event => {
-    if (event.target === modal) hideModal(modal.id);
+    if (event.target === modal) {
+      hideModal(modal.id);
+    }
   });
 });
 
-/* BALANCE DISPLAY */
+/* =====================================
+   BALANCE DISPLAY
+===================================== */
 
 function renderBalance() {
   $("uahBalance").textContent = uah(state.uah);
@@ -148,7 +175,9 @@ function renderBalance() {
     : "Немає даних";
 }
 
-/* BALANCE OPERATIONS */
+/* =====================================
+   BALANCE OPERATIONS
+===================================== */
 
 function openBalance(currency) {
   $("balanceForm").reset();
@@ -195,14 +224,15 @@ $("balanceForm").addEventListener("submit", event => {
   }
 
   const key = currency === "UAH" ? "uah" : "usd";
-  const symbol = currency === "UAH" ? "₴" : "$";
 
   if (action === "add") {
     state[key] += amount;
 
     historyAdd(
       "Поповнення балансу",
-      currency === "UAH" ? "Гривневий баланс" : "Доларовий баланс",
+      currency === "UAH"
+        ? "Гривневий баланс"
+        : "Доларовий баланс",
       amount,
       currency
     );
@@ -216,7 +246,9 @@ $("balanceForm").addEventListener("submit", event => {
 
     historyAdd(
       "Зняття з балансу",
-      currency === "UAH" ? "Гривневий баланс" : "Доларовий баланс",
+      currency === "UAH"
+        ? "Гривневий баланс"
+        : "Доларовий баланс",
       amount,
       currency
     );
@@ -226,19 +258,23 @@ $("balanceForm").addEventListener("submit", event => {
   persist();
 });
 
-/* GOALS */
+/* =====================================
+   GOALS
+===================================== */
 
 function renderGoals() {
   const list = $("goalsList");
 
   if (!state.goals.length) {
-    list.innerHTML = '<div class="empty">Немає створених цілей</div>';
+    list.innerHTML =
+      '<div class="empty">Немає створених цілей</div>';
     return;
   }
 
   list.innerHTML = state.goals.map(goal => {
     const amount = Number(goal.amount) || 0;
     const target = Number(goal.target) || 0;
+
     const percent = target > 0
       ? Math.min(100, amount / target * 100)
       : 0;
@@ -246,15 +282,43 @@ function renderGoals() {
     return `
       <article class="goal-card">
         <div class="goal-head">
-          <div class="goal-name">${escapeHTML(goal.name)}</div>
-          <button class="small-button" data-action="edit-goal" data-id="${escapeHTML(goal.id)}">РЕДАГУВАТИ</button>
+          <div class="goal-name">
+            ${escapeHTML(goal.name)}
+          </div>
+
+          <button class="small-button"
+            data-action="edit-goal"
+            data-id="${escapeHTML(goal.id)}">
+            РЕДАГУВАТИ
+          </button>
         </div>
-        <div class="goal-progress"><div style="width:${percent}%"></div></div>
-        <div class="goal-info">${uah(amount)} / ${uah(target)} · ${percent.toFixed(1)}%</div>
+
+        <div class="goal-progress">
+          <div style="width:${percent}%"></div>
+        </div>
+
+        <div class="goal-info">
+          ${uah(amount)} / ${uah(target)} · ${percent.toFixed(1)}%
+        </div>
+
         <div class="goal-actions">
-          <button class="small-button" data-action="add-money" data-id="${escapeHTML(goal.id)}">+ ПОПОВНИТИ</button>
-          <button class="small-button" data-action="take-money" data-id="${escapeHTML(goal.id)}">− ЗНЯТИ</button>
-          <button class="small-button danger" data-action="delete-goal" data-id="${escapeHTML(goal.id)}">ВИДАЛИТИ</button>
+          <button class="small-button"
+            data-action="add-money"
+            data-id="${escapeHTML(goal.id)}">
+            + ПОПОВНИТИ
+          </button>
+
+          <button class="small-button"
+            data-action="take-money"
+            data-id="${escapeHTML(goal.id)}">
+            − ЗНЯТИ
+          </button>
+
+          <button class="small-button danger"
+            data-action="delete-goal"
+            data-id="${escapeHTML(goal.id)}">
+            ВИДАЛИТИ
+          </button>
         </div>
       </article>
     `;
@@ -275,10 +339,14 @@ $("goalForm").addEventListener("submit", event => {
   const name = $("goalName").value.trim();
   const target = Number($("goalTarget").value);
 
-  if (!name || !Number.isFinite(target) || target <= 0) return;
+  if (!name || !Number.isFinite(target) || target <= 0) {
+    return;
+  }
 
   if (id) {
-    const goal = state.goals.find(item => String(item.id) === id);
+    const goal = state.goals.find(item =>
+      String(item.id) === id
+    );
 
     if (goal) {
       goal.name = name;
@@ -303,7 +371,10 @@ $("goalsList").addEventListener("click", event => {
 
   const id = button.dataset.id;
   const action = button.dataset.action;
-  const goal = state.goals.find(item => String(item.id) === id);
+
+  const goal = state.goals.find(item =>
+    String(item.id) === id
+  );
 
   if (!goal) return;
 
@@ -312,12 +383,16 @@ $("goalsList").addEventListener("click", event => {
     $("goalName").value = goal.name;
     $("goalTarget").value = goal.target;
     $("goalModalTitle").textContent = "РЕДАГУВАТИ ЦІЛЬ";
+
     showModal("goalModal");
   }
 
   if (action === "delete-goal") {
     if (confirm("Видалити ціль? Основний баланс не зміниться.")) {
-      state.goals = state.goals.filter(item => String(item.id) !== id);
+      state.goals = state.goals.filter(item =>
+        String(item.id) !== id
+      );
+
       persist();
     }
   }
@@ -342,9 +417,14 @@ $("moneyForm").addEventListener("submit", event => {
   const id = $("moneyGoalId").value;
   const action = $("moneyAction").value;
   const amount = Number($("moneyAmount").value);
-  const goal = state.goals.find(item => String(item.id) === id);
 
-  if (!goal || !Number.isFinite(amount) || amount <= 0) return;
+  const goal = state.goals.find(item =>
+    String(item.id) === id
+  );
+
+  if (!goal || !Number.isFinite(amount) || amount <= 0) {
+    return;
+  }
 
   if (action === "add-money") {
     goal.amount = Number(goal.amount || 0) + amount;
@@ -370,63 +450,35 @@ $("moneyForm").addEventListener("submit", event => {
   persist();
 });
 
-/* HISTORY */
-
-
-/* HISTORY — DAILY GROUPS */
+/* =====================================
+   SAVINGS HISTORY
+===================================== */
 
 function renderHistory() {
   const list = $("historyList");
 
   if (!state.history.length) {
-    list.innerHTML = '<div class="empty">Історія порожня</div>';
+    list.innerHTML =
+      '<div class="empty">Історія порожня</div>';
     return;
   }
 
-  // Групування операцій за датами
   const groups = {};
 
   state.history.forEach(item => {
     const date = item.date || "Без дати";
 
-    if (!groups[date]) {
-      groups[date] = [];
-    }
+    if (!groups[date]) groups[date] = [];
 
     groups[date].push(item);
   });
 
-  // Сортування: найновіші дати зверху
-  const dates = Object.keys(groups).sort((a, b) => {
-    if (a === "Без дати") return 1;
-    if (b === "Без дати") return -1;
-    return b.localeCompare(a);
-  });
+  const dates = Object.keys(groups).sort((a, b) =>
+    b.localeCompare(a)
+  );
 
   list.innerHTML = dates.map((date, index) => {
     const items = groups[date];
-
-    let addedUAH = 0;
-    let takenUAH = 0;
-    let addedUSD = 0;
-    let takenUSD = 0;
-
-    items.forEach(item => {
-      const amount = Number(item.amount) || 0;
-      const isUSD = item.currency === "USD";
-
-      const isWithdrawal =
-        item.type === "Зняття" ||
-        item.type === "Зняття з балансу";
-
-      if (isUSD) {
-        if (isWithdrawal) takenUSD += amount;
-        else addedUSD += amount;
-      } else {
-        if (isWithdrawal) takenUAH += amount;
-        else addedUAH += amount;
-      }
-    });
 
     const formattedDate = date === "Без дати"
       ? date
@@ -439,45 +491,14 @@ function renderHistory() {
             <strong>${escapeHTML(formattedDate)}</strong>
             <small>${items.length} операцій</small>
           </div>
-
           <span class="history-arrow">⌄</span>
         </summary>
 
-        <div class="history-day-summary">
-
-          ${addedUAH > 0 ? `
-            <div class="history-total positive">
-              <span>Поповнення UAH</span>
-              <strong>+${uah(addedUAH)}</strong>
-            </div>
-          ` : ""}
-
-          ${takenUAH > 0 ? `
-            <div class="history-total negative">
-              <span>Зняття UAH</span>
-              <strong>−${uah(takenUAH)}</strong>
-            </div>
-          ` : ""}
-
-          ${addedUSD > 0 ? `
-            <div class="history-total positive">
-              <span>Поповнення USD</span>
-              <strong>+${usd(addedUSD)}</strong>
-            </div>
-          ` : ""}
-
-          ${takenUSD > 0 ? `
-            <div class="history-total negative">
-              <span>Зняття USD</span>
-              <strong>−${usd(takenUSD)}</strong>
-            </div>
-          ` : ""}
-
-        </div>
-
         <div class="history-day-operations">
           ${items.map(item => {
-            const currency = item.currency === "USD" ? "USD" : "UAH";
+            const currency = item.currency === "USD"
+              ? "USD"
+              : "UAH";
 
             const amountText = currency === "USD"
               ? usd(item.amount)
@@ -507,32 +528,9 @@ function renderHistory() {
   }).join("");
 }
 
-
-  list.innerHTML = state.history.slice(0, 40).map(item => {
-    const currency = item.currency === "USD" ? "USD" : "UAH";
-    const amountText = currency === "USD"
-      ? usd(item.amount)
-      : uah(item.amount);
-
-    const isWithdrawal =
-      item.type === "Зняття" ||
-      item.type === "Зняття з балансу";
-
-    return `
-      <div class="history-card">
-        <div class="history-head">
-          <strong>${escapeHTML(item.title)}</strong>
-          <span class="${isWithdrawal ? "negative" : "positive"}">
-            ${isWithdrawal ? "−" : "+"}${amountText}
-          </span>
-        </div>
-        <small>${escapeHTML(item.date)} · ${escapeHTML(item.type)}</small>
-      </div>
-    `;
-  }).join("");
-}
-
-/* EXPENSES */
+/* =====================================
+   EXPENSES
+===================================== */
 
 function resetExpenseForm() {
   $("expenseForm").reset();
@@ -568,8 +566,13 @@ $("expenseForm").addEventListener("submit", event => {
   }
 
   if (id) {
-    const index = state.expenses.findIndex(row => String(row.id) === id);
-    if (index >= 0) state.expenses[index] = item;
+    const index = state.expenses.findIndex(row =>
+      String(row.id) === id
+    );
+
+    if (index >= 0) {
+      state.expenses[index] = item;
+    }
   } else {
     state.expenses.push(item);
   }
@@ -578,39 +581,116 @@ $("expenseForm").addEventListener("submit", event => {
   persist();
 });
 
+/* =====================================
+   DAILY + MONTHLY EXPENSE HISTORY
+===================================== */
+
 function renderExpenses() {
   const selected = $("expenseMonthFilter").value || monthNow();
-  const year = selected.slice(0, 4);
+  const selectedYear = selected.slice(0, 4);
 
-  const list = state.expenses.filter(item =>
+  // Усі витрати вибраного місяця
+  const monthItems = state.expenses.filter(item =>
     String(item.date || "").startsWith(selected)
   );
 
+  // Витрати сьогодні
+  const todayItems = state.expenses.filter(item =>
+    item.date === today()
+  );
+
+  // Функція підрахунку
   const sum = items => items.reduce((total, item) =>
-    total + (Number(item.amount) || 0), 0);
+    total + (Number(item.amount) || 0), 0
+  );
 
-  $("expenseToday").textContent = uah(sum(
-    state.expenses.filter(item => item.date === today())
-  ));
+  // Сума за сьогодні
+  $("expenseToday").textContent = uah(sum(todayItems));
 
-  $("expenseMonth").textContent = uah(sum(
-    state.expenses.filter(item =>
-      String(item.date || "").startsWith(monthNow())
-    )
-  ));
+  // Сума за вибраний місяць
+  $("expenseMonth").textContent = uah(sum(monthItems));
 
-  $("expenseYear").textContent = uah(sum(
-    state.expenses.filter(item =>
-      String(item.date || "").startsWith(year)
-    )
-  ));
+  // Сума за вибраний рік
+  const yearItems = state.expenses.filter(item =>
+    String(item.date || "").startsWith(selectedYear)
+  );
 
-  $("expensesList").innerHTML = list.length
-    ? list.slice().reverse().map(item => recordHTML(item, "expense")).join("")
-    : '<div class="empty">Немає витрат за обраний місяць</div>';
+  $("expenseYear").textContent = uah(sum(yearItems));
+
+  const list = $("expensesList");
+
+  if (!monthItems.length) {
+    list.innerHTML =
+      '<div class="empty">Немає витрат за обраний місяць</div>';
+    return;
+  }
+
+  // Групування витрат за датами
+  const groups = {};
+
+  monthItems.forEach(item => {
+    const date = item.date || "Без дати";
+
+    if (!groups[date]) {
+      groups[date] = [];
+    }
+
+    groups[date].push(item);
+  });
+
+  // Сортування: нові дні зверху
+  const dates = Object.keys(groups).sort((a, b) =>
+    b.localeCompare(a)
+  );
+
+  // Виведення окремої історії кожного дня
+  list.innerHTML = dates.map((date, index) => {
+    const items = groups[date];
+
+    // Сума витрат за день
+    const dailyTotal = sum(items);
+
+    const formattedDate = date === "Без дати"
+      ? date
+      : date.split("-").reverse().join(".");
+
+    return `
+      <details class="expense-day" ${index === 0 ? "open" : ""}>
+
+        <summary class="expense-day-header">
+
+          <div>
+            <strong>${escapeHTML(formattedDate)}</strong>
+            <small>${items.length} записів</small>
+          </div>
+
+          <div class="expense-day-total">
+            ${uah(dailyTotal)}
+            <span>⌄</span>
+          </div>
+
+        </summary>
+
+        <div class="expense-day-records">
+
+          ${items.map(item =>
+            recordHTML(item, "expense")
+          ).join("")}
+
+          <div class="expense-day-footer">
+            <span>РАЗОМ ЗА ДЕНЬ</span>
+            <strong>${uah(dailyTotal)}</strong>
+          </div>
+
+        </div>
+      </details>
+    `;
+  }).join("");
 }
 
-/* APARTMENT */
+/* =====================================
+   APARTMENT
+===================================== */
 
 $("apartmentDate").value = today();
 $("apartmentMonth").value = monthNow();
@@ -638,8 +718,13 @@ $("apartmentForm").addEventListener("submit", event => {
   }
 
   if (id) {
-    const index = state.apartment.findIndex(row => String(row.id) === id);
-    if (index >= 0) state.apartment[index] = item;
+    const index = state.apartment.findIndex(row =>
+      String(row.id) === id
+    );
+
+    if (index >= 0) {
+      state.apartment[index] = item;
+    }
   } else {
     state.apartment.push(item);
   }
@@ -659,16 +744,21 @@ function renderApartment() {
   );
 
   const total = list.reduce((sum, item) =>
-    sum + (Number(item.amount) || 0), 0);
+    sum + (Number(item.amount) || 0), 0
+  );
 
   $("apartmentTotal").textContent = uah(total);
 
   $("apartmentList").innerHTML = list.length
-    ? list.slice().reverse().map(item => recordHTML(item, "apartment")).join("")
+    ? list.slice().reverse()
+        .map(item => recordHTML(item, "apartment"))
+        .join("")
     : '<div class="empty">Немає записів за обраний місяць</div>';
 }
 
-/* RECORD HTML */
+/* =====================================
+   RECORD HTML
+===================================== */
 
 function recordHTML(item, type) {
   const title = type === "expense"
@@ -677,14 +767,22 @@ function recordHTML(item, type) {
 
   return `
     <article class="record-card">
+
       <div class="record-head">
         <div>
-          <div class="record-title">${escapeHTML(title)}</div>
+          <div class="record-title">
+            ${escapeHTML(title)}
+          </div>
+
           <div class="record-meta">
-            ${escapeHTML(item.date)} · ${escapeHTML(item.category || "")}
+            ${escapeHTML(item.date)} ·
+            ${escapeHTML(item.category || "")}
           </div>
         </div>
-        <div class="record-amount">${uah(item.amount)}</div>
+
+        <div class="record-amount">
+          ${uah(item.amount)}
+        </div>
       </div>
 
       ${item.comment
@@ -692,21 +790,29 @@ function recordHTML(item, type) {
         : ""}
 
       <div class="record-actions">
+
         <button class="small-button"
           data-record-action="edit"
           data-type="${type}"
-          data-id="${escapeHTML(item.id)}">РЕДАГУВАТИ</button>
+          data-id="${escapeHTML(item.id)}">
+          РЕДАГУВАТИ
+        </button>
 
         <button class="small-button danger"
           data-record-action="delete"
           data-type="${type}"
-          data-id="${escapeHTML(item.id)}">ВИДАЛИТИ</button>
+          data-id="${escapeHTML(item.id)}">
+          ВИДАЛИТИ
+        </button>
+
       </div>
     </article>
   `;
 }
 
-/* EDIT / DELETE */
+/* =====================================
+   EDIT / DELETE RECORDS
+===================================== */
 
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-record-action]");
@@ -720,16 +826,23 @@ document.addEventListener("click", event => {
     ? state.expenses
     : state.apartment;
 
-  const item = collection.find(row => String(row.id) === id);
+  const item = collection.find(row =>
+    String(row.id) === id
+  );
+
   if (!item) return;
 
   if (action === "delete") {
     if (!confirm("Видалити цей запис?")) return;
 
     if (type === "expense") {
-      state.expenses = state.expenses.filter(row => String(row.id) !== id);
+      state.expenses = state.expenses.filter(row =>
+        String(row.id) !== id
+      );
     } else {
-      state.apartment = state.apartment.filter(row => String(row.id) !== id);
+      state.apartment = state.apartment.filter(row =>
+        String(row.id) !== id
+      );
     }
 
     persist();
@@ -758,12 +871,21 @@ document.addEventListener("click", event => {
   }
 });
 
-/* FILTERS */
+/* =====================================
+   FILTERS
+===================================== */
 
-$("expenseMonthFilter").addEventListener("change", renderExpenses);
-$("apartmentMonth").addEventListener("change", renderApartment);
+$("expenseMonthFilter").addEventListener("change", () => {
+  renderExpenses();
+});
 
-/* NBU RATE */
+$("apartmentMonth").addEventListener("change", () => {
+  renderApartment();
+});
+
+/* =====================================
+   NBU EXCHANGE RATE
+===================================== */
 
 async function updateRate() {
   try {
@@ -772,7 +894,9 @@ async function updateRate() {
       { cache: "no-store" }
     );
 
-    if (!response.ok) throw new Error("NBU error");
+    if (!response.ok) {
+      throw new Error("NBU error");
+    }
 
     const data = await response.json();
     const newRate = Number(data?.[0]?.rate);
@@ -782,24 +906,40 @@ async function updateRate() {
     }
 
     rate = newRate;
+
     localStorage.setItem(RATE_KEY, String(rate));
 
     renderBalance();
+
   } catch (error) {
-    console.warn("Курс НБУ недоступний. Використовується збережений курс.");
+    console.warn(
+      "Курс НБУ недоступний. Використовується збережений курс."
+    );
+
     renderBalance();
   }
 }
 
-/* SERVICE WORKER */
+/* =====================================
+   SERVICE WORKER / OFFLINE
+===================================== */
 
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+if (
+  "serviceWorker" in navigator &&
+  location.protocol.startsWith("http")
+) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(console.error);
+    navigator.serviceWorker
+      .register("./sw.js")
+      .catch(error => {
+        console.error("Service Worker error:", error);
+      });
   });
 }
 
-/* START */
+/* =====================================
+   RENDER ALL
+===================================== */
 
 function renderAll() {
   renderBalance();
@@ -808,6 +948,10 @@ function renderAll() {
   renderExpenses();
   renderApartment();
 }
+
+/* =====================================
+   START APPLICATION
+===================================== */
 
 renderAll();
 updateRate();
