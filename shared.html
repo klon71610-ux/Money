@@ -1,9 +1,10 @@
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#17251f">
 <title>OFFLINE SAVINGS SHARED</title>
 
@@ -13,7 +14,6 @@
 }
 
 body {
-  
   margin: 0;
   padding: 20px;
   min-height: 100vh;
@@ -21,14 +21,60 @@ body {
   color: #edf3ed;
   font-family: Arial, sans-serif;
 }
-  <a href="./index.html" class="home-back-button">
-  ← ГОЛОВНА
-</a>
+
+/* ПОВЕРНЕННЯ НА ГОЛОВНУ */
+
+.back-navigation {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-top: 5px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+  padding: 0 17px;
+
+  color: #e5e9e1;
+  background: linear-gradient(145deg, #526246, #303b30);
+
+  border: 1px solid #82916d;
+  border-radius: 25px;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3);
+
+  transition: .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button:active {
+  transform: scale(.95);
+  background: #405b45;
+}
+
+.back-arrow {
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* ОСНОВНИЙ КОНТЕЙНЕР */
 
 .container {
   width: 100%;
   max-width: 440px;
-  margin: 35px auto;
+  margin: 25px auto 35px;
 }
 
 .header {
@@ -70,6 +116,7 @@ body {
   background: #24352a;
   color: #c6d3c8;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .tab.active {
@@ -114,6 +161,7 @@ input:focus {
   color: white;
   font-weight: bold;
   font-size: 15px;
+  cursor: pointer;
 }
 
 .secondary {
@@ -125,6 +173,7 @@ input:focus {
   background: transparent;
   color: #d6e2d7;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .message {
@@ -153,10 +202,39 @@ input:focus {
   overflow-wrap: anywhere;
   margin-bottom: 18px;
 }
+
+/* МОБІЛЬНА АДАПТАЦІЯ */
+
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
+  .container {
+    margin-top: 22px;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 
 <body>
+
+<!-- КНОПКА ПОВЕРНЕННЯ -->
+
+<div class="back-navigation">
+  <a href="./index.html" class="back-button">
+    <span class="back-arrow">←</span>
+    <span>НА ГОЛОВНУ</span>
+  </a>
+</div>
 
 <div class="container">
 
@@ -170,11 +248,11 @@ input:focus {
     <div id="authPanel">
 
       <div class="tabs">
-        <button class="tab active" id="loginTab">
+        <button class="tab active" id="loginTab" type="button">
           Вхід
         </button>
 
-        <button class="tab" id="registerTab">
+        <button class="tab" id="registerTab" type="button">
           Реєстрація
         </button>
       </div>
@@ -249,7 +327,7 @@ input:focus {
         створення або приєднання до спільного гаманця.
       </p>
 
-      <button class="secondary" id="logoutButton">
+      <button class="secondary" id="logoutButton" type="button">
         ВИЙТИ З АКАУНТА
       </button>
     </div>
@@ -260,8 +338,8 @@ input:focus {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="shared-auth.js"></script>
+<script src="./supabase.js"></script>
+<script src="./shared-auth.js"></script>
 
 </body>
 </html>
