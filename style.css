@@ -961,3 +961,43 @@ footer {
   color: var(--accent);
   font-size: 16px;
 }
+
+/* КНОПКА ПОВЕРНЕННЯ НА ГОЛОВНУ */
+
+.home-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+  padding: 0 17px;
+  margin: 12px;
+
+  color: #e5e9e1;
+  background: linear-gradient(145deg, #526246, #303b30);
+
+  border: 1px solid #82916d;
+  border-radius: 25px;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3);
+
+  transition: .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-back-button:active {
+  transform: scale(.95);
+  background: #405b45;
+}
+
+.back-arrow {
+  font-size: 19px;
+  line-height: 1;
+}
+
