@@ -1,0 +1,484 @@
+
+:root {
+  --bg: #111619;
+  --surface: #1b2226;
+  --surface2: #222b30;
+  --border: #354047;
+  --text: #edf0ed;
+  --muted: #91a09f;
+  --gold: #c5a45b;
+  --gold2: #e0c27b;
+  --red: #c45d58;
+  --green: #79a987;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+.app {
+  width: 100%;
+  max-width: 850px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 18px 15px 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px 22px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+h1 {
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  margin: 0;
+  font-weight: 900;
+}
+
+h1 span { color: var(--gold); }
+
+.status, .live-label {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.status i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 5px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px;
+  background: #0c1113;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-bottom: 23px;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 13px 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  border-radius: 4px;
+}
+
+.tab.active {
+  color: #171a18;
+  background: var(--gold);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 17px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0;
+  font-weight: 750;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.balance-card, .panel, .expense-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.balance-card { padding: 17px 14px; }
+
+.card-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 800;
+}
+
+.balance-value {
+  font-size: clamp(20px, 5vw, 27px);
+  font-weight: 850;
+  margin: 13px 0;
+  overflow-wrap: anywhere;
+}
+
+.card-foot {
+  color: #657472;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.panel {
+  padding: 16px;
+  margin-top: 13px;
+}
+
+.total-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-left: 3px solid var(--gold);
+}
+
+.total-value {
+  color: var(--gold2);
+  font-size: clamp(25px, 6vw, 34px);
+  font-weight: 900;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+
+.rate-box {
+  text-align: right;
+  min-width: 95px;
+}
+
+.rate-box span, .rate-box small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.rate-box strong {
+  display: block;
+  color: var(--gold2);
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #111719;
+  color: var(--text);
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+}
+
+input::placeholder { color: #64716f; }
+
+.button-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px 15px;
+  color: var(--text);
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  color: #171a18;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn.danger {
+  color: #f0b0aa;
+  border-color: #754541;
+  background: #382523;
+}
+
+.btn.small { padding: 9px 10px; font-size: 10px; }
+.btn.full { width: 100%; }
+
+.text-btn {
+  border: 0;
+  color: var(--red);
+  background: transparent;
+  font-size: 11px;
+}
+
+.goals-list, .history-list, .days-list, .month-stats {
+  display: grid;
+  gap: 9px;
+}
+
+.goal-card, .history-item, .day-card, .month-stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.goal-top, .goal-bottom, .stat-line, .apartment-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.goal-name { font-weight: 800; }
+.goal-numbers, .muted { color: var(--muted); font-size: 11px; }
+
+.progress {
+  height: 7px;
+  border-radius: 10px;
+  background: #101719;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+.progress > div {
+  height: 100%;
+  background: var(--gold);
+  border-radius: inherit;
+}
+
+.goal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.goal-actions button {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: #172024;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 10px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.history-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.positive { color: var(--green); }
+.negative { color: #df827a; }
+
+.expense-summary {
+  padding: 19px;
+  border-left: 3px solid var(--gold);
+  margin-top: 13px;
+}
+
+.summary-sub, .hint {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.day-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.expense-entry {
+  border-top: 1px solid var(--border);
+  padding: 10px 0 0;
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.entry-actions button {
+  border: 1px solid var(--border);
+  background: #151c1f;
+  color: var(--muted);
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.stat-line {
+  padding: 10px 0 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-line strong {
+  color: var(--gold2);
+  font-size: 18px;
+}
+
+.month-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.apartment-fields {
+  display: grid;
+  gap: 11px;
+}
+
+.apartment-field {
+  display: grid;
+  grid-template-columns: 1fr minmax(110px, 42%);
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.apartment-field label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.apartment-field input {
+  margin: 0;
+  text-align: right;
+}
+
+.apartment-total-row {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gold);
+  color: var(--gold2);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.apartment-total-row strong { font-size: 23px; }
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 18px 8px;
+  font-size: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #64716f;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 28px 0 5px;
+}
+
+footer span { color: var(--gold); }
+
+@media (max-width: 420px) {
+  .app { padding: 13px 10px 25px; }
+  .topbar { align-items: flex-start; }
+  h1 { font-size: 18px; }
+  .status { font-size: 8px; padding: 6px; }
+  .tab { font-size: 9px; padding: 12px 2px; }
+  .panel { padding: 13px; }
+  .form-grid { gap: 8px; }
+  input, select { padding: 11px 8px; font-size: 13px; }
+}
+
+@media (min-width: 650px) {
+  .balance-grid { gap: 14px; }
+  .panel { padding: 20px; }
+  .apartment-fields { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+}

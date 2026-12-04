@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151a1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>OFFLINE SAVINGS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PERSONAL FINANCE SYSTEM</div>
+        <h1>OFFLINE <span>SAVINGS</span></h1>
+      </div>
+      <div class="status"><i></i> LOCAL STORAGE</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="savings">ЗАОЩАДЖЕННЯ</button>
+      <button class="tab" data-tab="expenses">ВИТРАТИ</button>
+      <button class="tab" data-tab="apartment">КВАРТИРА</button>
+    </nav>
+
+    <main>
+      <!-- ЗАОЩАДЖЕННЯ -->
+      <section id="savings" class="page active">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">OVERVIEW</div>
+            <h2>Основний баланс</h2>
+          </div>
+          <span class="live-label">ОБЛІК</span>
+        </div>
+
+        <div class="balance-grid">
+          <article class="balance-card">
+            <div class="card-label">ГРИВНЯ</div>
+            <div class="balance-value" id="uahBalance">0 ₴</div>
+            <div class="card-foot">UAH BALANCE</div>
+          </article>
+          <article class="balance-card">
+            <div class="card-label">ДОЛАР США</div>
+            <div class="balance-value" id="usdBalance">$0.00</div>
+            <div class="card-foot">USD BALANCE</div>
+          </article>
+        </div>
+
+        <article class="panel total-panel">
+          <div>
+            <div class="card-label">ЗАГАЛЬНИЙ БАЛАНС У ГРИВНІ</div>
+            <div class="total-value" id="totalBalance">0 ₴</div>
+          </div>
+          <div class="rate-box">
+            <span>КУРС НБУ</span>
+            <strong id="exchangeRate">—</strong>
+            <small id="rateUpdated">Очікування курсу</small>
+          </div>
+        </article>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h3>Операція з балансом</h3>
+          </div>
+          <div class="form-grid">
+            <label>Сума
+              <input id="balanceAmount" type="number" min="0" step="0.01" placeholder="0.00">
+            </label>
+            <label>Валюта
+              <select id="balanceCurrency">
+                <option value="UAH">Гривня ₴</option>
+                <option value="USD">Долар $</option>
+              </select>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="btn primary" id="addBalance">ДОДАТИ</button>
+            <button class="btn danger" id="subtractBalance">ВІДНЯТИ</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h3>Мої цілі</h3>
+            <button class="btn small primary" id="addGoal">+ НОВА ЦІЛЬ</button>
+          </div>
+          <div id="goalsList" class="goals-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h3>Історія операцій</h3>
+            <button class="text-btn" id="clearHistory">Очистити</button>
+          </div>
+          <div id="mainHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- ЗАГАЛЬНІ ВИТРАТИ -->
+      <section id="expenses" class="page">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">EXPENSE CONTROL</div>
+            <h2>Загальні витрати</h2>
+          </div>
+          <span class="live-label">UAH</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Період</h3></div>
+          <div class="form-grid">
+            <label>Рік
+              <select id="expenseYear"></select>
+            </label>
+            <label>Місяць
+              <select id="expenseMonth"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="expense-summary">
+          <div class="card-label">ВИТРАТИ ЗА МІСЯЦЬ</div>
+          <div class="total-value" id="expenseMonthTotal">0 ₴</div>
+          <div class="summary-sub" id="expenseCount">0 операцій</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Додати витрату</h3></div>
+          <div class="form-grid">
+            <label>Сума, ₴
+              <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0">
+            </label>
+            <label>Категорія
+              <select id="expenseCategory">
+                <option>Продукти</option>
+                <option>Пальне</option>
+                <option>Транспорт</option>
+                <option>Комунальні</option>
+                <option>Покупки</option>
+                <option>Здоров'я</option>
+                <option>Розваги</option>
+                <option>Кафе та ресторани</option>
+                <option>Зв'язок</option>
+                <option>Інше</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Назва покупки (необов'язково)
+              <input id="expenseTitle" type="text" placeholder="Наприклад, продукти">
+            </label>
+            <label>Дата
+              <input id="expenseDate" type="date">
+            </label>
+          </div>
+          <label>Коментар (необов'язково)
+            <input id="expenseComment" type="text" placeholder="Додаткова інформація">
+          </label>
+          <div class="button-row">
+            <button class="btn primary full" id="saveExpense">ЗБЕРЕГТИ ВИТРАТУ</button>
+          </div>
+          <p class="hint">Швидкий запис: вкажіть лише суму та категорію. Інші поля можна не заповнювати.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Витрати за днями</h3></div>
+          <div id="expenseDays" class="days-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Статистика за рік</h3></div>
+          <div class="stat-line">
+            <span>Усього за рік</span>
+            <strong id="expenseYearTotal">0 ₴</strong>
+          </div>
+          <div id="expenseYearMonths" class="month-stats"></div>
+        </div>
+      </section>
+
+      <!-- КВАРТИРА -->
+      <section id="apartment" class="page">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">HOME EXPENSE CONTROL</div>
+            <h2>Витрати на квартиру</h2>
+          </div>
+          <span class="live-label">UAH</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Період обліку</h3></div>
+          <div class="form-grid">
+            <label>Рік
+              <select id="apartmentYear"></select>
+            </label>
+            <label>Місяць
+              <select id="apartmentMonth"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="expense-summary apartment-summary">
+          <div class="card-label">ЗАГАЛЬНА СУМА ЗА МІСЯЦЬ</div>
+          <div class="total-value" id="apartmentTotal">0 ₴</div>
+          <div class="summary-sub">Автоматичний підрахунок усіх категорій</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h3>Комунальні та житлові витрати</h3>
+            <span class="live-label">РУЧНЕ ВВЕДЕННЯ</span>
+          </div>
+          <div id="apartmentFields" class="apartment-fields"></div>
+          <div class="apartment-total-row">
+            <span>ЗАГАЛОМ</span>
+            <strong id="apartmentTotalBottom">0 ₴</strong>
+          </div>
+          <p class="hint">Введені суми автоматично зберігаються окремо для вибраного місяця.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><h3>Статистика за рік</h3></div>
+          <div class="stat-line">
+            <span>Усього за рік</span>
+            <strong id="apartmentYearTotal">0 ₴</strong>
+          </div>
+          <div id="apartmentYearMonths" class="month-stats"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>OFFLINE SAVINGS <span>•</span> PERSONAL FINANCE</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
