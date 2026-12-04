@@ -1,3 +1,4 @@
+
 :root {
   --bg: #171d19;
   --surface: #202820;
@@ -57,6 +58,8 @@ button {
   padding: 18px 16px calc(30px + env(safe-area-inset-bottom));
 }
 
+/* HEADER */
+
 .header {
   display: flex;
   align-items: center;
@@ -100,11 +103,74 @@ button {
   color: var(--muted);
 }
 
+/* HEADER ACTIONS: LOGIN ABOVE ONLINE / LOCAL */
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+}
+
+.shared-login-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+
+  color: #e5e9e1;
+  background: linear-gradient(145deg, #526246, #303b30);
+
+  border: 1px solid #82916d;
+  border-radius: 50%;
+
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3);
+
+  transition: transform .2s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shared-login-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shared-login-icon span {
+  display: block;
+  color: #f0f2e9;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .6px;
+}
+
+.shared-login-icon:active {
+  transform: scale(.92);
+  background: #405b45;
+}
+
 .system-status {
   flex: 0 0 auto;
   font-size: 8px;
   letter-spacing: .6px;
   color: var(--green);
+  white-space: nowrap;
 }
 
 .system-status i {
@@ -702,6 +768,12 @@ footer {
   .balance-card {
     padding: 12px;
   }
+
+  .shared-login-icon {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
 }
 
 /* MONTH FILTERS */
@@ -888,69 +960,4 @@ footer {
 .expense-day-footer strong {
   color: var(--accent);
   font-size: 16px;
-}
-/* =====================================
-   SHARED WALLET LOGIN ICON
-===================================== */
-
-.shared-login-icon {
-  position: fixed !important;
-
-  top: 16px !important;
-  right: 16px !important;
-
-  left: auto !important;
-  bottom: auto !important;
-
-  width: 44px;
-  height: 44px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  box-sizing: border-box;
-
-  color: #dce8dc;
-  background: #24352b;
-
-  border: 1px solid #607765;
-  border-radius: 50%;
-
-  text-decoration: none;
-
-  z-index: 999999;
-
-  box-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.30),
-    inset 0 1px 2px rgba(255, 255, 255, 0.08);
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.shared-login-icon svg {
-  width: 23px;
-  height: 23px;
-  display: block;
-}
-
-.shared-login-icon:active {
-  transform: scale(0.90);
-  background: #405b45;
-}
-
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 600px) {
-  .shared-login-icon {
-    top: 12px !important;
-    right: 12px !important;
-
-    width: 42px;
-    height: 42px;
-  }
 }
