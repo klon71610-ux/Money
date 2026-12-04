@@ -281,5 +281,21 @@
 <script src="./script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+  <script>
+  window.addEventListener("load", async () => {
+    try {
+      const { data, error } =
+        await window.supabaseClient.auth.getSession();
+
+      if (error) throw error;
+
+      console.log("SUPABASE CONNECTED", data);
+      alert("SUPABASE: ПІДКЛЮЧЕННЯ УСПІШНЕ");
+    } catch (error) {
+      console.error("SUPABASE ERROR:", error);
+      alert("ПОМИЛКА SUPABASE: " + error.message);
+    }
+  });
+</script>
 </body>
 </html>
