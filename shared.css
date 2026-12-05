@@ -1788,3 +1788,34 @@ textarea:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+/* OFFLINE SAVINGS — PINK WELCOME CARD */
+
+html[data-theme="pink"] .welcome-card {
+  background: linear-gradient(
+    145deg,
+    #d9a9bd 0%,
+    #d19ab1 100%
+  ) !important;
+
+  border: 1px solid #bd829d !important;
+  border-radius: 28px !important;
+
+  color: #493541 !important;
+
+  box-shadow:
+    0 12px 30px rgba(139, 76, 107, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme="pink"] .welcome-card * {
+  color: #493541;
+}
+
+html[data-theme="pink"] .welcome-card .muted {
+  color: #805c70 !important;
+}
+
+html[data-theme="pink"] .welcome-card .status-pill {
+  background: rgba(255, 240, 247, 0.55) !important;
+  border: 1px solid rgba(153, 91, 121, 0.2) !important;
+}
