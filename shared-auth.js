@@ -999,3 +999,14 @@ if (document.readyState === "loading") {
 } else {
   startApp();
 }
+
+// Повернення на головну сторінку
+const backHomeButton = document.getElementById("backHomeButton");
+
+if (backHomeButton) {
+  backHomeButton.addEventListener("click", function () {
+    window.location.replace(
+      new URL("./index.html", window.location.href).href
+    );
+  });
+}
