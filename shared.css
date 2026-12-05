@@ -1824,3 +1824,65 @@ html[data-theme="pink"] body .page,
 html[data-theme="pink"] body .container {
   background: #E8C9D5 !important;
 }
+
+/* =====================================
+   PERSONAL ACCOUNT — PINK BACKGROUND
+   ===================================== */
+
+html[data-theme="pink"] body {
+  background: #E8C9D5 !important;
+}
+
+html[data-theme="pink"] body:has(.account-tabs) {
+  background: #E8C9D5 !important;
+}
+
+html[data-theme="pink"] .account-tabs,
+html[data-theme="pink"] .page,
+html[data-theme="pink"] .page.active,
+html[data-theme="pink"] #profilePage,
+html[data-theme="pink"] #walletPage,
+html[data-theme="pink"] #appearancePage,
+html[data-theme="pink"] #securityPage {
+  background-color: #E8C9D5 !important;
+  color: #49313E !important;
+}
+
+html[data-theme="pink"] #profilePage > *,
+html[data-theme="pink"] #walletPage > *,
+html[data-theme="pink"] #appearancePage > *,
+html[data-theme="pink"] #securityPage > * {
+  color: #49313E;
+}
+
+html[data-theme="pink"] #profilePage .card,
+html[data-theme="pink"] #walletPage .card,
+html[data-theme="pink"] #appearancePage .card,
+html[data-theme="pink"] #securityPage .card,
+html[data-theme="pink"] .account-tabs button {
+  background: #C995AA !important;
+  color: #49313E !important;
+  border-color: #B98299 !important;
+}
+
+html[data-theme="pink"] #profilePage input,
+html[data-theme="pink"] #profilePage select,
+html[data-theme="pink"] #profilePage textarea,
+html[data-theme="pink"] #walletPage input,
+html[data-theme="pink"] #walletPage select,
+html[data-theme="pink"] #walletPage textarea,
+html[data-theme="pink"] #securityPage input {
+  background: #D9AFC0 !important;
+  color: #49313E !important;
+  border-color: #B98299 !important;
+}
+
+@media (max-width: 768px) {
+  html[data-theme="pink"] #profilePage,
+  html[data-theme="pink"] #walletPage,
+  html[data-theme="pink"] #appearancePage,
+  html[data-theme="pink"] #securityPage {
+    padding: 14px !important;
+    box-sizing: border-box;
+  }
+}
