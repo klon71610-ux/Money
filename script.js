@@ -1,4 +1,5 @@
 
+
 "use strict";
 
 /* =====================================
@@ -13,6 +14,7 @@ const $ = id => document.getElementById(id);
 const today = () => {
   const d = new Date();
   const offset = d.getTimezoneOffset();
+
   return new Date(d.getTime() - offset * 60000)
     .toISOString()
     .slice(0, 10);
@@ -88,6 +90,114 @@ function persist() {
     console.error(error);
   }
 }
+
+/* =====================================
+   AUTOMATIC FAMILY EXPENSE SYNC
+===================================== */
+
+async function sendExpenseToFamily(item, sourceType) {
+  const client = window.supabaseClient;
+
+  if (!client) {
+    throw new Error("Supabase не підключений.");
+  }
+
+  const { data, error: authError } = await client.auth.getUser();
+
+  if (authError) throw authError;
+
+  const user = data?.user;
+
+  if (!user) {
+    throw new Error("Спочатку увійди у спільний кабінет.");
+  }
+
+  const { data: memberships, error: membershipError } = await client
+    .from("wallet_members")
+    .select("wallet_id")
+    .eq("user_id", user.id)
+    .is("left_at", null);
+
+  if (membershipError) throw membershipError;
+
+  if (!memberships || memberships.length === 0) {
+    throw new Error("Не знайдено активного сімейного гаманця.");
+  }
+
+  if (memberships.length !== 1) {
+    throw new Error("Знайдено декілька активних гаманців. Потрібна перевірка.");
+  }
+
+  const walletId = memberships[0].wallet_id;
+  const sourceId = `${sourceType}:${item.id}`;
+
+  const title = sourceType === "expense"
+    ? item.title
+    : `Витрати на дім — ${item.category}`;
+
+  const { error: insertError } = await client
+    .from("shared_expenses")
+    .insert({
+      wallet_id: walletId,
+      created_by: user.id,
+      paid_by: user.id,
+      source_local_id: sourceId,
+      title,
+      category: item.category,
+      amount: Number(item.amount),
+      currency: "UAH",
+      expense_date: item.date,
+      note: item.comment || null
+    });
+
+  // Захист від повторного створення запису.
+  if (insertError?.code === "23505") {
+    return true;
+  }
+
+  if (insertError) throw insertError;
+
+  return true;
+}
+
+async function syncPendingFamilyExpenses() {
+  const pending = [
+    ...state.expenses
+      .filter(item => item.familySyncPending)
+      .map(item => ({ item, type: "expense" })),
+
+    ...state.apartment
+      .filter(item => item.familySyncPending)
+      .map(item => ({ item, type: "apartment" }))
+  ];
+
+  for (const entry of pending) {
+    try {
+      await sendExpenseToFamily(entry.item, entry.type);
+
+      const collection = entry.type === "expense"
+        ? state.expenses
+        : state.apartment;
+
+      const current = collection.find(item =>
+        String(item.id) === String(entry.item.id)
+      );
+
+      if (current) {
+        current.familySyncPending = false;
+        current.familySynced = true;
+
+        persist();
+      }
+    } catch (error) {
+      console.error("Family expense sync error:", error);
+    }
+  }
+}
+
+/* =====================================
+   HELPERS
+===================================== */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -541,10 +651,11 @@ function resetExpenseForm() {
 $("expenseDate").value = today();
 $("expenseMonthFilter").value = monthNow();
 
-$("expenseForm").addEventListener("submit", event => {
+$("expenseForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const id = $("expenseId").value;
+  const isNew = !id;
 
   const item = {
     id: id || uid(),
@@ -552,7 +663,8 @@ $("expenseForm").addEventListener("submit", event => {
     category: $("expenseCategory").value,
     amount: Number($("expenseAmount").value),
     date: $("expenseDate").value,
-    comment: $("expenseComment").value.trim()
+    comment: $("expenseComment").value.trim(),
+    familySyncPending: isNew
   };
 
   if (
@@ -571,6 +683,14 @@ $("expenseForm").addEventListener("submit", event => {
     );
 
     if (index >= 0) {
+      const previous = state.expenses[index];
+
+      item.familySyncPending =
+        previous.familySyncPending || false;
+
+      item.familySynced =
+        previous.familySynced || false;
+
       state.expenses[index] = item;
     }
   } else {
@@ -579,6 +699,20 @@ $("expenseForm").addEventListener("submit", event => {
 
   resetExpenseForm();
   persist();
+
+  if (isNew) {
+    await syncPendingFamilyExpenses();
+
+    const saved = state.expenses.find(row =>
+      String(row.id) === String(item.id)
+    );
+
+    if (saved?.familySyncPending) {
+      alert(
+        "Витрату збережено на пристрої, але синхронізація із сімейним гаманцем не вдалася. Запис залишився в черзі на повторну передачу."
+      );
+    }
+  }
 });
 
 /* =====================================
@@ -695,17 +829,19 @@ function renderExpenses() {
 $("apartmentDate").value = today();
 $("apartmentMonth").value = monthNow();
 
-$("apartmentForm").addEventListener("submit", event => {
+$("apartmentForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const id = $("apartmentId").value;
+  const isNew = !id;
 
   const item = {
     id: id || uid(),
     category: $("apartmentCategory").value,
     amount: Number($("apartmentAmount").value),
     date: $("apartmentDate").value,
-    comment: $("apartmentComment").value.trim()
+    comment: $("apartmentComment").value.trim(),
+    familySyncPending: isNew
   };
 
   if (
@@ -723,6 +859,14 @@ $("apartmentForm").addEventListener("submit", event => {
     );
 
     if (index >= 0) {
+      const previous = state.apartment[index];
+
+      item.familySyncPending =
+        previous.familySyncPending || false;
+
+      item.familySynced =
+        previous.familySynced || false;
+
       state.apartment[index] = item;
     }
   } else {
@@ -734,6 +878,20 @@ $("apartmentForm").addEventListener("submit", event => {
   $("apartmentDate").value = today();
 
   persist();
+
+  if (isNew) {
+    await syncPendingFamilyExpenses();
+
+    const saved = state.apartment.find(row =>
+      String(row.id) === String(item.id)
+    );
+
+    if (saved?.familySyncPending) {
+      alert(
+        "Запис збережено локально, але передача до сімейного гаманця не вдалася. Він залишився в черзі."
+      );
+    }
+  }
 });
 
 function renderApartment() {
@@ -955,3 +1113,7 @@ function renderAll() {
 
 renderAll();
 updateRate();
+
+// Повторна спроба передачі записів,
+// які не вдалося синхронізувати раніше.
+syncPendingFamilyExpenses();
