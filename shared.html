@@ -103,7 +103,6 @@
     <nav class="account-tabs" aria-label="Навігація кабінету">
       <button class="account-tab active" data-page="profilePage" type="button">ПРОФІЛЬ</button>
       <button class="account-tab" data-page="walletPage" type="button">ГАМАНЕЦЬ</button>
-      <button class="account-tab" data-page="familyTreePage" type="button">СІМЕЙНЕ ДЕРЕВО</button>
       <button class="account-tab" data-page="securityPage" type="button">БЕЗПЕКА</button>
     </nav>
 
@@ -123,75 +122,28 @@
           </div>
 
           <div class="theme-switch">
-            <button aria-label="Графітова тема" class="theme-dot theme-dot-military"
-              data-theme-choice="military" id="militaryThemeButton"
-              title="Графітова тема" type="button"></button>
+            <button
+              aria-label="Графітова тема"
+              class="theme-dot theme-dot-military"
+              data-theme-choice="military"
+              id="militaryThemeButton"
+              title="Графітова тема"
+              type="button">
+            </button>
 
-            <button aria-label="Рожева тема" class="theme-dot theme-dot-pink"
-              data-theme-choice="pink" id="pinkThemeButton"
-              title="Рожева тема" type="button"></button>
+            <button
+              aria-label="Рожева тема"
+              class="theme-dot theme-dot-pink"
+              data-theme-choice="pink"
+              id="pinkThemeButton"
+              title="Рожева тема"
+              type="button">
+            </button>
           </div>
         </div>
 
         <p aria-live="polite" class="muted" id="themeStatus">
           Обрана тема зберігається автоматично.
-        </p>
-      </div>
-
-      <!-- ФОТО ПРОФІЛЮ -->
-      <div class="panel profile-photo-card">
-        <div class="section-label">PROFILE PHOTO</div>
-        <h3>МОЄ ФОТО</h3>
-
-        <div class="profile-photo-layout">
-          <div class="profile-photo-preview-wrap">
-            <img
-              id="profileAvatarPreview"
-              class="profile-avatar-preview"
-              src=""
-              alt="Фото профілю"
-              hidden
-            >
-            <div id="profileAvatarPlaceholder" class="profile-avatar-placeholder">
-              <span>OS</span>
-            </div>
-          </div>
-
-          <div class="profile-photo-info">
-            <p class="muted">
-              Додай фотографію, яка відображатиметься у сімейному дереві.
-            </p>
-
-            <input
-              type="file"
-              id="profileAvatarInput"
-              accept="image/jpeg,image/png,image/webp"
-              hidden
-            >
-
-            <button
-              type="button"
-              id="chooseProfileAvatarButton"
-              class="secondary-button"
-            >
-              ОБРАТИ ФОТО
-            </button>
-
-            <button
-              type="button"
-              id="uploadProfileAvatarButton"
-              class="primary-button"
-              disabled
-            >
-              ЗБЕРЕГТИ ФОТО
-            </button>
-
-            <p id="profileAvatarMessage" class="profile-photo-message" aria-live="polite"></p>
-          </div>
-        </div>
-
-        <p class="muted profile-photo-hint">
-          Формати JPG, PNG або WEBP. Максимальний розмір — 5 МБ.
         </p>
       </div>
 
@@ -259,7 +211,7 @@
         <p class="muted">Створи новий гаманець або приєднайся до вже існуючого.</p>
 
         <label for="newWalletName">Назва гаманця</label>
-        <input id="newWalletName" maxlength="60" placeholder="Наприклад, Сімейний бюджет" type="text">
+        <input id="newWalletName" maxlength="60" placeholder="Наприклад, Спільний бюджет" type="text">
 
         <button class="primary-button" id="createWalletButton" type="button">
           + СТВОРИТИ ГАМАНЕЦЬ
@@ -293,6 +245,7 @@
           <p class="wallet-note">UAH та USD обліковуються окремо.</p>
         </div>
 
+        <!-- ВКЛАДКИ ГАМАНЦЯ -->
         <nav aria-label="Розділи гаманця" class="wallet-tabs" role="tablist">
           <button aria-controls="wallet-members" aria-selected="true" class="wallet-tab active" data-wallet-tab="members" role="tab" type="button">Учасники</button>
           <button aria-controls="wallet-transactions" aria-selected="false" class="wallet-tab" data-wallet-tab="transactions" role="tab" type="button">Операції коштами</button>
@@ -302,6 +255,7 @@
           <button aria-controls="wallet-transaction-history" aria-selected="false" class="wallet-tab" data-wallet-tab="transaction-history" role="tab" type="button">Історія операцій</button>
         </nav>
 
+        <!-- УЧАСНИКИ -->
         <section class="wallet-tab-panel active" data-wallet-panel="members" id="wallet-members" role="tabpanel">
           <div class="panel">
             <div class="section-label">MEMBERS</div>
@@ -319,7 +273,7 @@
             </button>
 
             <div class="invite-result hidden" id="inviteResult">
-              <label>Посилання запрошення</label>
+              <label for="inviteLink">Посилання запрошення</label>
               <input id="inviteLink" readonly type="text">
 
               <button class="secondary-button" id="copyInviteButton" type="button">
@@ -333,6 +287,7 @@
           </div>
         </section>
 
+        <!-- ОПЕРАЦІЇ КОШТАМИ -->
         <section class="wallet-tab-panel" data-wallet-panel="transactions" id="wallet-transactions" role="tabpanel">
           <div class="panel">
             <div class="section-label">TRANSACTIONS</div>
@@ -362,13 +317,14 @@
           </div>
         </section>
 
+        <!-- СПІЛЬНІ ВИТРАТИ -->
         <section class="wallet-tab-panel" data-wallet-panel="expenses" id="wallet-expenses" role="tabpanel">
           <div class="panel expenses-panel">
             <div class="section-label">SHARED EXPENSES</div>
             <h3>СПІЛЬНІ ВИТРАТИ</h3>
 
             <p class="muted">
-              Записуй витрати обох учасників та бач,
+              Записуй витрати всіх учасників та бач,
               як розподіляється спільний бюджет.
             </p>
 
@@ -426,6 +382,7 @@
           </div>
         </section>
 
+        <!-- БАЛАНС МІЖ УЧАСНИКАМИ -->
         <section class="wallet-tab-panel" data-wallet-panel="balance" id="wallet-balance" role="tabpanel">
           <div class="expense-subsection">
             <div class="section-label">SETTLEMENT</div>
@@ -436,6 +393,7 @@
           </div>
         </section>
 
+        <!-- ІСТОРІЯ ВИТРАТ -->
         <section class="wallet-tab-panel" data-wallet-panel="expense-history" id="wallet-expense-history" role="tabpanel">
           <div class="expense-subsection">
             <div class="section-label">EXPENSE HISTORY</div>
@@ -446,6 +404,7 @@
           </div>
         </section>
 
+        <!-- ІСТОРІЯ ОПЕРАЦІЙ -->
         <section class="wallet-tab-panel" data-wallet-panel="transaction-history" id="wallet-transaction-history" role="tabpanel">
           <div class="panel">
             <div class="section-label">HISTORY</div>
@@ -459,37 +418,6 @@
         <button class="secondary-button" id="refreshWalletButton" type="button">
           ОНОВИТИ ДАНІ
         </button>
-      </div>
-    </section>
-
-    <!-- СІМЕЙНЕ ДЕРЕВО -->
-    <section class="page" id="familyTreePage">
-      <div class="section-heading">
-        <div class="section-label">OUR FAMILY</div>
-        <h2>Сімейне дерево</h2>
-        <p class="muted">Наша спільна історія та фінансові цілі</p>
-      </div>
-
-      <div class="panel family-tree-panel">
-        <div class="family-tree-heading">
-          <h3>НАША СІМ'Я</h3>
-          <p class="muted">Учасники активного спільного гаманця</p>
-        </div>
-
-        <div class="family-tree-stage" id="familyTreeStage">
-          <img
-            class="family-tree-background"
-            src="assets/family-tree-base.jpeg"
-            alt="Сімейне дерево"
-          >
-
-          <div class="family-tree-members" id="familyTreeMembers"></div>
-          <div class="family-tree-owner" id="familyTreeOwner"></div>
-        </div>
-
-        <div class="family-tree-message" id="familyTreeMessage" aria-live="polite">
-          Учасники спільного гаманця з'являться тут
-        </div>
       </div>
     </section>
 
