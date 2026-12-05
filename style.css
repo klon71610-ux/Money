@@ -1279,3 +1279,77 @@ html[data-theme="pink"] body { background:radial-gradient(ellipse at 12% 0%,rgba
 html[data-theme="pink"] .panel,html[data-theme="pink"] .stat-card,html[data-theme="pink"] .balance-card { border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
 html[data-theme="pink"] .button-main { background:linear-gradient(135deg,#c987a7,#ad668b); box-shadow:0 8px 20px rgba(164,91,128,.20); }
 html[data-theme="pink"] input,html[data-theme="pink"] select,html[data-theme="pink"] textarea { border-radius:14px; }
+
+/* =========================================
+   OFFLINE SAVINGS — PROFILE IDENTITY BLOCK
+   ІМ'Я ТА EMAIL — DUSTY ROSE
+========================================= */
+
+#profileSummary {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  margin: 16px 0;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+#profileSummary .profile-detail,
+#profileSummary .profile-row {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--surface-2, var(--surface));
+  border: 1px solid var(--border);
+}
+
+#profileSummary .profile-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+#profileSummary .profile-value {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Dusty Rose */
+html[data-theme="pink"] #profileSummary {
+  background: linear-gradient(145deg, #f0d5e1, #e8c4d4);
+  border: 1px solid #d6a8bd;
+  box-shadow: 0 10px 25px rgba(145, 75, 108, 0.13);
+}
+
+html[data-theme="pink"] #profileSummary .profile-detail,
+html[data-theme="pink"] #profileSummary .profile-row {
+  background: rgba(255, 235, 243, 0.72);
+  border: 1px solid rgba(183, 109, 145, 0.25);
+}
+
+html[data-theme="pink"] #profileSummary .profile-label {
+  color: #87516b;
+  opacity: 1;
+}
+
+html[data-theme="pink"] #profileSummary .profile-value {
+  color: #493541;
+}
+
+/* Ім'я та email — мобільні пристрої */
+@media (max-width: 600px) {
+  #profileSummary {
+    padding: 14px;
+    gap: 10px;
+    border-radius: 17px;
+  }
+
+  #profileSummary .profile-detail,
+  #profileSummary .profile-row {
+    padding: 12px;
+  }
+}
