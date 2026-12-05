@@ -1645,244 +1645,85 @@ html[data-theme="pink"] h3 {
   color: #49313E;
 }
 /* =========================================
-   PERSONAL ACCOUNT — FEMININE DUSTY ROSE
-   Mobile: iPhone + Android
-   ========================================= */
+   
+/* ==========================================
+   PERSONAL ACCOUNT — DUSTY ROSE DARK BLOCKS
+   Тільки shared.html / особистий кабінет
+   ========================================== */
 
-html[data-theme="pink"] body {
-  background: #E8C9D5;
-  color: #49313E;
+html[data-theme="pink"] #accountPanel {
+  background: #E8C9D5 !important;
+  color: #49313E !important;
 }
 
-/* Основна область особистого кабінету */
-html[data-theme="pink"] .account,
-html[data-theme="pink"] .account-container,
-html[data-theme="pink"] .account-content,
-html[data-theme="pink"] .account-page,
-html[data-theme="pink"] .personal-account,
-html[data-theme="pink"] main {
-  background-color: #E8C9D5;
-  color: #49313E;
+/* Привітання та основні картки */
+html[data-theme="pink"] #accountPanel .welcome-card,
+html[data-theme="pink"] #accountPanel .panel {
+  background: linear-gradient(
+    145deg,
+    #D5A9BC 0%,
+    #C995AA 100%
+  ) !important;
+
+  border: 1px solid #B98299 !important;
+  color: #49313E !important;
+  box-shadow: 0 10px 28px rgba(91, 45, 67, .14) !important;
 }
 
-/* Основні блоки та картки */
-html[data-theme="pink"] .account .card,
-html[data-theme="pink"] .account-container .card,
-html[data-theme="pink"] .account-content .card,
-html[data-theme="pink"] .account-page .card,
-html[data-theme="pink"] .personal-account .card,
-html[data-theme="pink"] .account-panel,
-html[data-theme="pink"] .profile-card,
-html[data-theme="pink"] .settings-card {
-  background: #C995AA;
-  color: #49313E;
-  border: 1px solid #B98299;
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(91, 45, 67, 0.12);
+/* Внутрішні інформаційні блоки */
+html[data-theme="pink"] #accountPanel .profile-summary,
+html[data-theme="pink"] #accountPanel .detail-row,
+html[data-theme="pink"] #accountPanel .status-pill {
+  background: #B98299 !important;
+  border-color: #A96F89 !important;
+  color: #49313E !important;
 }
 
-/* Внутрішні темніші блоки */
-html[data-theme="pink"] .account .section,
-html[data-theme="pink"] .account .panel,
-html[data-theme="pink"] .account .widget,
-html[data-theme="pink"] .account .info-block,
-html[data-theme="pink"] .account .settings-section {
-  background: #B98299;
-  color: #49313E;
-  border-radius: 15px;
+/* Навігація */
+html[data-theme="pink"] #accountPanel .account-tabs {
+  background: #C995AA !important;
+  border-color: #B98299 !important;
 }
 
-/* Заголовки та текст */
-html[data-theme="pink"] .account h1,
-html[data-theme="pink"] .account h2,
-html[data-theme="pink"] .account h3,
-html[data-theme="pink"] .account label,
-html[data-theme="pink"] .account p,
-html[data-theme="pink"] .account span {
+html[data-theme="pink"] #accountPanel .account-tab {
+  background: #B98299 !important;
+  color: #49313E !important;
+  border-color: #A96F89 !important;
+}
+
+html[data-theme="pink"] #accountPanel .account-tab.active {
+  background: #92516F !important;
+  color: #FFFFFF !important;
+}
+
+/* Текст */
+html[data-theme="pink"] #accountPanel h2,
+html[data-theme="pink"] #accountPanel h3,
+html[data-theme="pink"] #accountPanel p,
+html[data-theme="pink"] #accountPanel label,
+html[data-theme="pink"] #accountPanel strong,
+html[data-theme="pink"] #accountPanel .muted {
   color: #49313E;
 }
 
 /* Поля введення */
-html[data-theme="pink"] .account input,
-html[data-theme="pink"] .account select,
-html[data-theme="pink"] .account textarea {
-  background: #D9AFC0;
-  color: #49313E;
-  border: 1px solid #B98299;
-  border-radius: 12px;
-  min-height: 44px;
-}
-
-html[data-theme="pink"] .account input::placeholder,
-html[data-theme="pink"] .account textarea::placeholder {
-  color: #806174;
-}
-
-/* Кнопки */
-html[data-theme="pink"] .account button {
-  background: #AD6685;
-  color: #FFFFFF;
-  border: 1px solid #92516F;
-  border-radius: 13px;
-  min-height: 44px;
-  transition: background .2s ease, transform .2s ease;
-}
-
-html[data-theme="pink"] .account button:hover {
-  background: #92516F;
-}
-
-/* Посилання */
-html[data-theme="pink"] .account a {
-  color: #75435D;
-}
-
-/* Таблиці */
-html[data-theme="pink"] .account table,
-html[data-theme="pink"] .account th,
-html[data-theme="pink"] .account td {
-  background-color: #C995AA;
-  color: #49313E;
-  border-color: #B98299;
-}
-
-/* Мобільна адаптація */
-@media (max-width: 768px) {
-  html[data-theme="pink"] body {
-    min-height: 100dvh;
-    overflow-x: hidden;
-  }
-
-  html[data-theme="pink"] .account,
-  html[data-theme="pink"] .account-container,
-  html[data-theme="pink"] .account-content,
-  html[data-theme="pink"] .account-page,
-  html[data-theme="pink"] .personal-account {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  html[data-theme="pink"] .account .card,
-  html[data-theme="pink"] .account-panel,
-  html[data-theme="pink"] .profile-card,
-  html[data-theme="pink"] .settings-card {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    border-radius: 16px;
-    padding: 15px;
-  }
-
-  html[data-theme="pink"] .account button {
-    min-height: 46px;
-    touch-action: manipulation;
-  }
-
-  html[data-theme="pink"] .account input,
-  html[data-theme="pink"] .account select,
-  html[data-theme="pink"] .account textarea {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    font-size: 16px;
-  }
-}
-
-/* Безпечні зони iPhone */
-@supports (padding: env(safe-area-inset-bottom)) {
-  @media (max-width: 768px) {
-    html[data-theme="pink"] .account {
-      padding-bottom: calc(16px + env(safe-area-inset-bottom));
-    }
-  }
-}
-/* PERSONAL ACCOUNT — BACK HOME BUTTON */
-#backHomeButton {
-  display: block;
-  margin-top: 28px;
-  margin-bottom: 24px;
-}
-
-/* iPhone + Android */
-@media (max-width: 768px) {
-  #backHomeButton {
-    margin-top: 36px;
-    margin-bottom: calc(30px + env(safe-area-inset-bottom));
-  }
-}
-
-/* PERSONAL ACCOUNT BACKGROUND TEST */
-html[data-theme="pink"] body {
-  background: #E8C9D5 !important;
-}
-
-html[data-theme="pink"] body main,
-html[data-theme="pink"] body .page,
-html[data-theme="pink"] body .container {
-  background: #E8C9D5 !important;
-}
-
-/* =====================================
-   PERSONAL ACCOUNT — PINK BACKGROUND
-   ===================================== */
-
-html[data-theme="pink"] body {
-  background: #E8C9D5 !important;
-}
-
-html[data-theme="pink"] body:has(.account-tabs) {
-  background: #E8C9D5 !important;
-}
-
-html[data-theme="pink"] .account-tabs,
-html[data-theme="pink"] .page,
-html[data-theme="pink"] .page.active,
-html[data-theme="pink"] #profilePage,
-html[data-theme="pink"] #walletPage,
-html[data-theme="pink"] #appearancePage,
-html[data-theme="pink"] #securityPage {
-  background-color: #E8C9D5 !important;
-  color: #49313E !important;
-}
-
-html[data-theme="pink"] #profilePage > *,
-html[data-theme="pink"] #walletPage > *,
-html[data-theme="pink"] #appearancePage > *,
-html[data-theme="pink"] #securityPage > * {
-  color: #49313E;
-}
-
-html[data-theme="pink"] #profilePage .card,
-html[data-theme="pink"] #walletPage .card,
-html[data-theme="pink"] #appearancePage .card,
-html[data-theme="pink"] #securityPage .card,
-html[data-theme="pink"] .account-tabs button {
-  background: #C995AA !important;
-  color: #49313E !important;
-  border-color: #B98299 !important;
-}
-
-html[data-theme="pink"] #profilePage input,
-html[data-theme="pink"] #profilePage select,
-html[data-theme="pink"] #profilePage textarea,
-html[data-theme="pink"] #walletPage input,
-html[data-theme="pink"] #walletPage select,
-html[data-theme="pink"] #walletPage textarea,
-html[data-theme="pink"] #securityPage input {
+html[data-theme="pink"] #accountPanel input,
+html[data-theme="pink"] #accountPanel select,
+html[data-theme="pink"] #accountPanel textarea {
   background: #D9AFC0 !important;
   color: #49313E !important;
-  border-color: #B98299 !important;
+  border: 1px solid #A96F89 !important;
 }
 
+/* Мобільні пристрої */
 @media (max-width: 768px) {
-  html[data-theme="pink"] #profilePage,
-  html[data-theme="pink"] #walletPage,
-  html[data-theme="pink"] #appearancePage,
-  html[data-theme="pink"] #securityPage {
-    padding: 14px !important;
+  html[data-theme="pink"] #accountPanel {
+    width: 100%;
     box-sizing: border-box;
+  }
+
+  html[data-theme="pink"] #accountPanel .panel,
+  html[data-theme="pink"] #accountPanel .welcome-card {
+    border-radius: 18px;
   }
 }
