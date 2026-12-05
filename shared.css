@@ -1574,3 +1574,73 @@ html[data-theme="pink"] button:hover:not(:disabled) { transform:translateY(-1px)
 @keyframes walletFade { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:translateY(0)} }
 @media(max-width:640px) { .wallet-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .wallet-tab { min-height:50px; font-size:12px; padding:9px; } }
 @media(min-width:900px) { .wallet-tabs { grid-template-columns:repeat(6,minmax(0,1fr)); } .wallet-tab { min-height:62px; } }
+/* FEMININE DUSTY ROSE THEME */
+
+html[data-theme="pink"] {
+  color-scheme: light;
+
+  --bg: #E8C9D5;
+  --surface: #C995AA;
+  --surface-2: #B98299;
+  --surface-3: #A96F89;
+
+  --text: #49313E;
+  --muted: #745565;
+
+  --border: #B98299;
+
+  --accent: #AD6685;
+  --accent-strong: #92516F;
+  --accent-text: #FFFFFF;
+
+  --input: #D9AFC0;
+
+  --danger: #A94459;
+  --success: #557D65;
+
+  --shadow: 0 8px 25px rgba(91, 45, 67, 0.15);
+}
+
+/* Темніші картки */
+html[data-theme="pink"] .card,
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .wallet-card,
+html[data-theme="pink"] .balance-card {
+  background: #C995AA;
+  border: 1px solid #B98299;
+  box-shadow: var(--shadow);
+}
+
+/* Внутрішні блоки */
+html[data-theme="pink"] .section,
+html[data-theme="pink"] .widget,
+html[data-theme="pink"] .content-block {
+  background: #B98299;
+}
+
+/* Поля введення */
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #D9AFC0;
+  color: #49313E;
+  border: 1px solid #B98299;
+}
+
+/* Кнопки */
+html[data-theme="pink"] button {
+  background: #AD6685;
+  color: #FFFFFF;
+  border-color: #92516F;
+}
+
+html[data-theme="pink"] button:hover {
+  background: #92516F;
+}
+
+/* Заголовки */
+html[data-theme="pink"] h1,
+html[data-theme="pink"] h2,
+html[data-theme="pink"] h3 {
+  color: #49313E;
+}
