@@ -1900,4 +1900,158 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
     background: #e9c5d5 !important;
     color: #493541 !important;
     border: 1px solid #bd829d !important;
+
+}
+
+/* =========================================
+   OFFLINE SAVINGS — FAMILY TREE
+   ========================================= */
+
+.family-tree-section {
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: rgba(35, 35, 31, 0.94);
+  border: 1px solid rgba(190, 157, 91, 0.35);
+  overflow: hidden;
+}
+
+.family-tree-heading {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.family-tree-heading .section-label {
+  color: #c5a66a;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.family-tree-heading h3 {
+  margin: 7px 0;
+  color: #e7d5ad;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.family-tree-heading p {
+  margin: 0;
+  color: #b8ad98;
+  font-size: 12px;
+}
+
+.family-tree-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 380 / 265;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #10110f;
+}
+
+.family-tree-background {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+
+.family-tree-members,
+.family-tree-owner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.family-tree-person {
+  position: absolute;
+  width: clamp(34px, 10%, 52px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.family-tree-person img,
+.family-tree-owner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #c5a66a;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  background: #292820;
+}
+
+.family-tree-person span {
+  display: block;
+  margin-top: 4px;
+  color: #f3e7ce;
+  font-size: clamp(8px, 2.3vw, 11px);
+  font-weight: 600;
+  line-height: 1.15;
+  text-shadow: 0 1px 4px #000;
+  overflow-wrap: anywhere;
+}
+
+.family-tree-owner {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.family-tree-owner .family-tree-owner-photo {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  width: clamp(34px, 10%, 48px);
+  transform: translate(-50%, -50%);
+}
+
+.family-tree-message {
+  margin-top: 14px;
+  text-align: center;
+  color: #c5b99f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .family-tree-section {
+    padding: 16px 9px;
+    margin-top: 22px;
+    border-radius: 18px;
+  }
+
+  .family-tree-heading h3 {
+    font-size: 20px;
+  }
+
+  .family-tree-stage {
+    border-radius: 12px;
+  }
+
+  .family-tree-person {
+    width: 36px;
+  }
+
+  .family-tree-person span {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .family-tree-person {
+    width: 30px;
+  }
+
+  .family-tree-person span {
+    font-size: 7px;
+  }
 }
