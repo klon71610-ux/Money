@@ -1,1 +1,371 @@
 
+
+<!DOCTYPE html>
+<html lang="uk" data-theme="military">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#151c18">
+<title>OFFLINE SAVINGS</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+
+<script>
+(function () {
+  try {
+    const theme = localStorage.getItem("offline_savings_theme_v1");
+    document.documentElement.dataset.theme =
+      theme === "pink" ? "pink" : "military";
+  } catch (e) {}
+})();
+</script>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">OS</div>
+      <div>
+        <h1>Моя скарбничка</h1>
+        <p>Мої Ґроши - без ґрошей ми ніхто!</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+
+      <!-- ПЕРЕМИКАЧ ТЕМИ -->
+      <div class="theme-switch">
+        <button
+          type="button"
+          class="theme-dot theme-dot-military"
+          data-theme-choice="military"
+          aria-label="Графітова тема"
+          title="Графітова тема">
+        </button>
+
+        <button
+          type="button"
+          class="theme-dot theme-dot-pink"
+          data-theme-choice="pink"
+          aria-label="Рожева тема"
+          title="Рожева тема">
+        </button>
+      </div>
+
+      <a href="./shared.html"
+         class="shared-login-icon"
+         aria-label="Вхід у спільну скарбничку"
+         title="Вхід у спільну скарбничку">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M4.5 20c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>
+        </svg>
+        <span>ВХІД</span>
+      </a>
+
+      <div class="system-status">
+        <i></i> ONLINE / LOCAL
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="savings">СКАРБНИЧКА</button>
+    <button class="tab" data-tab="expenses">ВИТРАТИ</button>
+    <button class="tab" data-tab="apartment">КВАРТИРА</button>
+  </nav>
+
+  <main>
+
+    <section class="page active" id="savings">
+      <div class="heading">
+        <div>
+          <span class="overline">FINANCIAL CONTROL</span>
+          <h2>Мій капітал</h2>
+        </div>
+        <span class="tag">01 / SAVINGS</span>
+      </div>
+
+      <div class="capital-card">
+        <div class="card-top">
+          <span>ЗАГАЛЬНИЙ КАПІТАЛ</span>
+          <span class="card-symbol">◈</span>
+        </div>
+        <div class="capital-value" id="totalCapital">0.00 $</div>
+        <div class="capital-label">TOTAL ASSETS</div>
+        <div class="rate-row">
+          <span>КУРС НБУ USD</span>
+          <strong id="exchangeRate">—</strong>
+        </div>
+      </div>
+
+      <div class="balance-grid">
+        <button class="balance-card" type="button" id="openUahBalance">
+          <span>UAH / ГРИВНЯ</span>
+          <strong id="uahBalance">0 ₴</strong>
+          <small>НАТИСНІТЬ ДЛЯ ОПЕРАЦІЙ</small>
+        </button>
+
+        <button class="balance-card" type="button" id="openUsdBalance">
+          <span>USD / ДОЛАР</span>
+          <strong id="usdBalance">0 $</strong>
+          <small>НАТИСНІТЬ ДЛЯ ОПЕРАЦІЙ</small>
+        </button>
+      </div>
+
+      <div class="heading">
+        <div>
+          <span class="overline">TARGET OPERATIONS</span>
+          <h2>Мої цілі</h2>
+        </div>
+        <button class="button button-main" id="newGoal">+ ЦІЛЬ</button>
+      </div>
+
+      <div id="goalsList" class="stack"></div>
+
+      <div class="heading">
+        <div>
+          <span class="overline">TRANSACTION HISTORY</span>
+          <h2>Історія</h2>
+        </div>
+      </div>
+
+      <div id="historyList" class="stack"></div>
+    </section>
+
+    <section class="page" id="expenses">
+      <div class="heading">
+        <div>
+          <span class="overline">EXPENSE CONTROL</span>
+          <h2>Витрати</h2>
+        </div>
+        <span class="tag">02 / EXPENSES</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>СЬОГОДНІ</span>
+          <strong id="expenseToday">0 ₴</strong>
+        </div>
+        <div class="stat-card">
+          <span>МІСЯЦЬ</span>
+          <strong id="expenseMonth">0 ₴</strong>
+        </div>
+        <div class="stat-card">
+          <span>РІК</span>
+          <strong id="expenseYear">0 ₴</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>НОВА ВИТРАТА</h3>
+        <form id="expenseForm">
+          <input type="hidden" id="expenseId">
+
+          <label for="expenseTitle">Назва</label>
+          <input id="expenseTitle" required placeholder="Назва витрати">
+
+          <label for="expenseCategory">Категорія</label>
+          <select id="expenseCategory">
+            <option>Продукти</option>
+            <option>Транспорт</option>
+            <option>Покупки</option>
+            <option>Здоров'я</option>
+            <option>Розваги</option>
+            <option>Інше</option>
+          </select>
+
+          <label for="expenseAmount">Сума (₴)</label>
+          <input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+
+          <label for="expenseDate">Дата</label>
+          <input id="expenseDate" type="date" required>
+
+          <label for="expenseComment">Коментар</label>
+          <input id="expenseComment" placeholder="Необов'язково">
+
+          <button class="button button-main full" type="submit">ЗБЕРЕГТИ ВИТРАТУ</button>
+        </form>
+      </div>
+
+      <div class="heading">
+        <h2>Записи</h2>
+        <input class="month" id="expenseMonthFilter" type="month">
+      </div>
+
+      <div id="expensesList" class="stack"></div>
+    </section>
+
+    <section class="page" id="apartment">
+      <div class="heading">
+        <div>
+          <span class="overline">HOME MANAGEMENT</span>
+          <h2>Квартира</h2>
+        </div>
+        <span class="tag">03 / HOME</span>
+      </div>
+
+      <div class="capital-card home-card">
+        <span class="overline">ВИТРАТИ ЗА МІСЯЦЬ</span>
+        <div class="capital-value" id="apartmentTotal">0 ₴</div>
+        <div class="rate-row">
+          <span>ОБРАНИЙ МІСЯЦЬ</span>
+          <input class="month" id="apartmentMonth" type="month">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>НОВИЙ ЗАПИС</h3>
+        <form id="apartmentForm">
+          <input type="hidden" id="apartmentId">
+
+          <label for="apartmentCategory">Категорія</label>
+          <select id="apartmentCategory">
+            <option>Оренда квартири</option>
+            <option>Світло</option>
+            <option>Газ</option>
+            <option>Вода</option>
+            <option>Опалення</option>
+            <option>Квартира</option>
+            <option>Інтернет</option>
+          </select>
+
+          <label for="apartmentAmount">Сума (₴)</label>
+          <input id="apartmentAmount" type="number" min="0.01" step="0.01" required>
+
+          <label for="apartmentDate">Дата</label>
+          <input id="apartmentDate" type="date" required>
+
+          <label for="apartmentComment">Коментар</label>
+          <input id="apartmentComment" placeholder="Необов'язково">
+
+          <button class="button button-main full" type="submit">ЗБЕРЕГТИ ЗАПИС</button>
+        </form>
+      </div>
+
+      <div id="apartmentList" class="stack"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Нам потрібні ґроши</span>
+    <span>Верніть нам наші ґроши / 2027</span>
+  </footer>
+</div>
+
+<div class="modal hidden" id="goalModal">
+  <div class="modal-box">
+    <div class="modal-heading">
+      <h2 id="goalModalTitle">НОВА ЦІЛЬ</h2>
+      <button class="close" data-close="goalModal">✕</button>
+    </div>
+    <form id="goalForm">
+      <input type="hidden" id="goalId">
+      <label for="goalName">Назва цілі</label>
+      <input id="goalName" required>
+      <label for="goalTarget">Необхідна сума (₴)</label>
+      <input id="goalTarget" type="number" min="0.01" step="0.01" required>
+      <button class="button button-main full" type="submit">ЗБЕРЕГТИ</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="moneyModal">
+  <div class="modal-box">
+    <div class="modal-heading">
+      <h2 id="moneyModalTitle">ОПЕРАЦІЯ</h2>
+      <button class="close" data-close="moneyModal">✕</button>
+    </div>
+    <form id="moneyForm">
+      <input type="hidden" id="moneyGoalId">
+      <input type="hidden" id="moneyAction">
+      <label for="moneyAmount">Сума (₴)</label>
+      <input id="moneyAmount" type="number" min="0.01" step="0.01" required>
+      <button class="button button-main full" type="submit">ПІДТВЕРДИТИ</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="balanceModal">
+  <div class="modal-box">
+    <div class="modal-heading">
+      <h2 id="balanceModalTitle">ОПЕРАЦІЯ</h2>
+      <button class="close" data-close="balanceModal">✕</button>
+    </div>
+
+    <div class="balance-current">
+      <span>ПОТОЧНИЙ БАЛАНС</span>
+      <strong id="balanceModalCurrent">0 ₴</strong>
+    </div>
+
+    <form id="balanceForm">
+      <input type="hidden" id="balanceCurrency">
+      <label for="balanceAction">Тип операції</label>
+      <select id="balanceAction">
+        <option value="add">Поповнити баланс (+)</option>
+        <option value="take">Зняти кошти (−)</option>
+      </select>
+      <label id="balanceAmountLabel" for="balanceAmount">Сума</label>
+      <input id="balanceAmount" type="number" min="0.01" step="0.01" required placeholder="Введіть суму">
+      <button class="button button-main full" type="submit">ПІДТВЕРДИТИ ОПЕРАЦІЮ</button>
+    </form>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+
+<script>
+(function () {
+  const key = "offline_savings_theme_v1";
+
+  function setTheme(theme) {
+    const selected = theme === "pink" ? "pink" : "military";
+    document.documentElement.dataset.theme = selected;
+
+    try {
+      localStorage.setItem(key, selected);
+    } catch (e) {}
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+      const active = button.dataset.themeChoice === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.content = selected === "pink" ? "#f5eaf0" : "#151c18";
+    }
+  }
+
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      setTheme(button.dataset.themeChoice);
+    });
+  });
+
+  setTheme(document.documentElement.dataset.theme);
+})();
+</script>
+
+<script>
+window.addEventListener("load", async () => {
+  try {
+    const { data, error } =
+      await window.supabaseClient.auth.getSession();
+
+    if (error) throw error;
+    console.log("SUPABASE CONNECTED", data);
+  } catch (error) {
+    console.error("SUPABASE ERROR:", error);
+  }
+});
+</script>
+
+</body>
+</html>
