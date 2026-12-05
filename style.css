@@ -167,59 +167,95 @@ button {
 }
 
 /* =====================================
-   THEME SWITCH
+   THEME SWITCH — КОЛЬОРОВІ КНОПКИ
    ===================================== */
 
 .theme-switch {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 9px;
 
-  padding: 4px 5px;
+  padding: 6px 9px;
+
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 30px;
 
   background: var(--surface);
-  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12);
 }
 
-.theme-switch > span {
-  padding: 0 4px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .8px;
-}
+/* Загальний вигляд кнопок */
 
-.theme-switch button {
+.theme-switch .theme-dot {
+  display: block;
+
   width: 27px;
-  height: 26px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+
   padding: 0;
+  border-radius: 50%;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 2px solid rgba(255,255,255,.38);
 
-  border: 1px solid transparent;
-  border-radius: 6px;
+  cursor: pointer;
 
-  background: transparent;
-  color: var(--muted);
-
-  font-size: 11px;
-  font-weight: 900;
-
-  transition: all var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
 }
 
-.theme-switch button.active {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-color: var(--accent);
+/* ГРАФІТОВА КНОПКА */
+
+.theme-switch .theme-dot-military {
+  background:
+    linear-gradient(
+      145deg,
+      #737a78 0%,
+      #414947 42%,
+      #202725 100%
+    );
+
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.22),
+    0 2px 5px rgba(0,0,0,.3);
 }
 
-.theme-switch button:active {
-  transform: scale(.92);
+/* РОЖЕВА КНОПКА */
+
+.theme-switch .theme-dot-pink {
+  background:
+    linear-gradient(
+      145deg,
+      #ffeaf1 0%,
+      #efbfd1 45%,
+      #c981a2 100%
+    );
+
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.6),
+    0 2px 5px rgba(0,0,0,.16);
+}
+
+/* АКТИВНА ТЕМА */
+
+.theme-switch .theme-dot.active {
+  border: 3px solid var(--text);
+
+  transform: scale(1.12);
+
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 3px 9px rgba(0,0,0,.25);
+}
+
+/* НАТИСКАННЯ */
+
+.theme-switch .theme-dot:active {
+  transform: scale(.91);
 }
 
 /* ВХІД */
@@ -900,18 +936,15 @@ footer {
   }
 
   .theme-switch {
-    gap: 2px;
-    padding: 3px;
+    gap: 7px;
+    padding: 5px 7px;
   }
 
-  .theme-switch > span {
-    font-size: 8px;
-    padding: 0 2px;
-  }
-
-  .theme-switch button {
+  .theme-switch .theme-dot {
     width: 25px;
     height: 25px;
+    min-width: 25px;
+    min-height: 25px;
   }
 
   .shared-login-icon {
@@ -967,9 +1000,16 @@ footer {
     display: none;
   }
 
-  .theme-switch button {
+  .theme-switch {
+    gap: 5px;
+    padding: 4px 6px;
+  }
+
+  .theme-switch .theme-dot {
     width: 23px;
-    height: 24px;
+    height: 23px;
+    min-width: 23px;
+    min-height: 23px;
   }
 
   .balance-card {
