@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html data-theme="pink" lang="uk">
 <head>
@@ -44,6 +45,7 @@
 
   <!-- HEADER -->
   <header class="main-header">
+
     <div class="brand-mark">OS</div>
 
     <div>
@@ -52,9 +54,11 @@
     </div>
 
     <span class="online-mark">● SYSTEM</span>
+
   </header>
 
   <div class="message" id="message" role="status"></div>
+
 
   <!-- =====================================
        АВТОРИЗАЦІЯ
@@ -63,6 +67,7 @@
   <section class="auth-panel" id="authPanel">
 
     <div class="tabs">
+
       <button class="tab active" id="loginTab" type="button">
         ВХІД
       </button>
@@ -70,14 +75,20 @@
       <button class="tab" id="registerTab" type="button">
         РЕЄСТРАЦІЯ
       </button>
+
     </div>
+
+
+    <!-- ВХІД -->
 
     <form id="loginForm">
 
       <div class="section-label">ACCOUNT ACCESS</div>
+
       <h2>Вхід до системи</h2>
 
       <label for="loginEmail">Електронна пошта</label>
+
       <input
         autocomplete="email"
         id="loginEmail"
@@ -86,6 +97,7 @@
       >
 
       <label for="loginPassword">Пароль</label>
+
       <input
         autocomplete="current-password"
         id="loginPassword"
@@ -99,12 +111,17 @@
 
     </form>
 
+
+    <!-- РЕЄСТРАЦІЯ -->
+
     <form class="hidden" id="registerForm">
 
       <div class="section-label">NEW ACCOUNT</div>
+
       <h2>Створити обліковий запис</h2>
 
       <label for="registerName">Ім'я учасника</label>
+
       <input
         autocomplete="name"
         id="registerName"
@@ -114,6 +131,7 @@
       >
 
       <label for="registerEmail">Електронна пошта</label>
+
       <input
         autocomplete="email"
         id="registerEmail"
@@ -122,6 +140,7 @@
       >
 
       <label for="registerPassword">Пароль</label>
+
       <input
         autocomplete="new-password"
         id="registerPassword"
@@ -145,80 +164,22 @@
 
   <main class="hidden" id="accountPanel">
 
-    
 
-<div class="account-top-grid">
+    <!-- PERSONAL ACCOUNT -->
 
-  <section class="welcome-card">
+    <div class="account-top-grid">
 
-    <div class="section-label">PERSONAL ACCOUNT</div>
+      <section class="welcome-card">
 
-    <h2 id="welcomeName">Мій кабінет</h2>
+        <div class="section-label">PERSONAL ACCOUNT</div>
 
-    <p class="muted" id="userEmail"></p>
+        <h2 id="welcomeName">Мій кабінет</h2>
 
-    <span class="status-pill">
-      ● АКАУНТ АКТИВНИЙ
-    </span>
+        <p class="muted" id="userEmail"></p>
 
-  </section>
-
-</div>
-
-
-        <!-- ПРАВА КОЛОНКА: СІМЕЙНЕ ДЕРЕВО -->
-        <section
-          class="family-tree-section"
-          id="familyTreeSection"
-        >
-
-          <div class="family-tree-heading">
-
-            <div class="section-label">
-              OUR FAMILY
-            </div>
-
-            <h3>Сімейне дерево</h3>
-
-            <p>
-              Наша спільна історія та фінансові цілі
-            </p>
-
-          </div>
-
-          <div
-            class="family-tree-stage"
-            id="familyTreeStage"
-          >
-
-            <img
-              class="family-tree-background"
-              src="assets/family-tree-base.jpeg"
-              alt="Сімейне дерево"
-            >
-
-            <!-- ФОТО АКТИВНИХ УЧАСНИКІВ -->
-            <div
-              class="family-tree-members"
-              id="familyTreeMembers"
-            ></div>
-
-            <!-- ФОТО ВЛАСНИКА ГАМАНЦЯ -->
-            <div
-              class="family-tree-owner"
-              id="familyTreeOwner"
-            ></div>
-
-          </div>
-
-          <div
-            class="family-tree-message"
-            id="familyTreeMessage"
-          >
-            Учасники спільного гаманця з'являться тут
-          </div>
-
-        </section>
+        <span class="status-pill">
+          ● АКАУНТ АКТИВНИЙ
+        </span>
 
       </section>
 
@@ -229,7 +190,7 @@
          НАВІГАЦІЯ КАБІНЕТУ
     ====================================== -->
 
-    <nav class="account-tabs">
+    <nav class="account-tabs" aria-label="Навігація кабінету">
 
       <button
         class="account-tab active"
@@ -245,6 +206,14 @@
         type="button"
       >
         ГАМАНЕЦЬ
+      </button>
+
+      <button
+        class="account-tab"
+        data-page="familyTreePage"
+        type="button"
+      >
+        СІМЕЙНЕ ДЕРЕВО
       </button>
 
       <button
@@ -276,6 +245,7 @@
 
 
       <!-- ПЕРЕМИКАЧ ТЕМИ -->
+
       <div class="panel theme-panel">
 
         <div class="theme-panel-header">
@@ -324,6 +294,7 @@
 
 
       <!-- ДАНІ ПРОФІЛЮ -->
+
       <div class="panel">
 
         <div
@@ -350,6 +321,7 @@
           </button>
 
         </div>
+
 
         <div id="profileEditForm">
 
@@ -388,6 +360,7 @@
 
 
       <!-- ДАНІ АКАУНТА -->
+
       <div class="panel">
 
         <div class="section-label">
@@ -432,6 +405,7 @@
 
 
       <!-- СТВОРЕННЯ АБО ПРИЄДНАННЯ -->
+
       <div class="panel" id="noWalletPanel">
 
         <h3>ПІДКЛЮЧЕННЯ ДО ГАМАНЦЯ</h3>
@@ -486,10 +460,12 @@
 
 
       <!-- АКТИВНИЙ ГАМАНЕЦЬ -->
+
       <div class="hidden" id="walletPanel">
 
 
         <!-- БАЛАНС -->
+
         <div class="wallet-card">
 
           <div class="section-label">
@@ -501,13 +477,19 @@
           </h2>
 
           <div class="wallet-balance">
+
             <span>ЗАГАЛЬНИЙ БАЛАНС UAH</span>
+
             <strong id="balanceUAH">0,00 ₴</strong>
+
           </div>
 
           <div class="wallet-balance secondary-balance">
+
             <span>ЗАГАЛЬНИЙ БАЛАНС USD</span>
+
             <strong id="balanceUSD">0,00 $</strong>
+
           </div>
 
           <p class="wallet-note">
@@ -518,6 +500,7 @@
 
 
         <!-- НАВІГАЦІЯ ГАМАНЦЯ -->
+
         <nav
           aria-label="Розділи гаманця"
           class="wallet-tabs"
@@ -594,6 +577,7 @@
 
 
         <!-- УЧАСНИКИ -->
+
         <section
           class="wallet-tab-panel active"
           data-wallet-panel="members"
@@ -604,6 +588,7 @@
           <div class="panel">
 
             <div class="section-label">MEMBERS</div>
+
             <h3>УЧАСНИКИ ГАМАНЦЯ</h3>
 
             <div class="members-list" id="membersList">
@@ -614,9 +599,11 @@
 
 
           <!-- ЗАПРОШЕННЯ -->
+
           <div class="panel">
 
             <div class="section-label">INVITATION</div>
+
             <h3>ЗАПРОСИТИ УЧАСНИКА</h3>
 
             <p class="muted">
@@ -661,6 +648,7 @@
 
 
         <!-- ОПЕРАЦІЇ -->
+
         <section
           class="wallet-tab-panel"
           data-wallet-panel="transactions"
@@ -671,6 +659,7 @@
           <div class="panel">
 
             <div class="section-label">TRANSACTIONS</div>
+
             <h3>ОПЕРАЦІЇ З КОШТАМИ</h3>
 
             <label for="transactionType">Тип операції</label>
@@ -720,6 +709,7 @@
 
 
         <!-- СПІЛЬНІ ВИТРАТИ -->
+
         <section
           class="wallet-tab-panel"
           data-wallet-panel="expenses"
@@ -730,6 +720,7 @@
           <div class="panel expenses-panel">
 
             <div class="section-label">SHARED EXPENSES</div>
+
             <h3>СПІЛЬНІ ВИТРАТИ</h3>
 
             <p class="muted">
@@ -837,6 +828,7 @@
 
 
         <!-- БАЛАНС МІЖ УЧАСНИКАМИ -->
+
         <section
           class="wallet-tab-panel"
           data-wallet-panel="balance"
@@ -847,6 +839,7 @@
           <div class="expense-subsection">
 
             <div class="section-label">SETTLEMENT</div>
+
             <h3>БАЛАНС МІЖ УЧАСНИКАМИ</h3>
 
             <div class="expense-settlement" id="expenseSettlement">
@@ -859,6 +852,7 @@
 
 
         <!-- ІСТОРІЯ ВИТРАТ -->
+
         <section
           class="wallet-tab-panel"
           data-wallet-panel="expense-history"
@@ -869,12 +863,15 @@
           <div class="expense-subsection">
 
             <div class="section-label">EXPENSE HISTORY</div>
+
             <h3>ІСТОРІЯ ВИТРАТ</h3>
 
             <div class="shared-expenses-list" id="sharedExpensesList">
+
               <div class="empty-state">
                 Витрат поки немає
               </div>
+
             </div>
 
           </div>
@@ -883,6 +880,7 @@
 
 
         <!-- ІСТОРІЯ ОПЕРАЦІЙ -->
+
         <section
           class="wallet-tab-panel"
           data-wallet-panel="transaction-history"
@@ -893,12 +891,15 @@
           <div class="panel">
 
             <div class="section-label">HISTORY</div>
+
             <h3>ІСТОРІЯ ОПЕРАЦІЙ</h3>
 
             <div class="transactions-list" id="transactionsList">
+
               <div class="empty-state">
                 Операцій поки немає
               </div>
+
             </div>
 
           </div>
@@ -907,6 +908,7 @@
 
 
         <!-- ОНОВЛЕННЯ ГАМАНЦЯ -->
+
         <button
           class="secondary-button"
           id="refreshWalletButton"
@@ -914,6 +916,80 @@
         >
           ОНОВИТИ ДАНІ
         </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         СІМЕЙНЕ ДЕРЕВО — ОКРЕМА ВКЛАДКА
+    ====================================== -->
+
+    <section class="page" id="familyTreePage">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          OUR FAMILY
+        </div>
+
+        <h2>Сімейне дерево</h2>
+
+        <p class="muted">
+          Наша спільна історія та фінансові цілі
+        </p>
+
+      </div>
+
+
+      <div class="panel family-tree-panel">
+
+        <div class="family-tree-heading">
+
+          <h3>НАША СІМ'Я</h3>
+
+          <p class="muted">
+            Учасники активного спільного гаманця
+          </p>
+
+        </div>
+
+
+        <div class="family-tree-stage" id="familyTreeStage">
+
+          <!-- ОРИГІНАЛЬНЕ ЗОБРАЖЕННЯ -->
+
+          <img
+            class="family-tree-background"
+            src="assets/family-tree-base.jpeg"
+            alt="Сімейне дерево"
+          >
+
+          <!-- ФОТО УЧАСНИКІВ -->
+
+          <div
+            class="family-tree-members"
+            id="familyTreeMembers"
+          ></div>
+
+          <!-- ФОТО ВЛАСНИКА ГАМАНЦЯ -->
+
+          <div
+            class="family-tree-owner"
+            id="familyTreeOwner"
+          ></div>
+
+        </div>
+
+
+        <div
+          class="family-tree-message"
+          id="familyTreeMessage"
+          aria-live="polite"
+        >
+          Учасники спільного гаманця з'являться тут
+        </div>
 
       </div>
 
@@ -929,10 +1005,13 @@
       <div class="section-heading">
 
         <div class="section-label">SECURITY CENTER</div>
+
         <h2>Безпека</h2>
 
       </div>
 
+
+      <!-- ЗМІНА ПАРОЛЯ -->
 
       <div class="panel">
 
@@ -967,6 +1046,8 @@
       </div>
 
 
+      <!-- ВИХІД -->
+
       <div class="panel danger-panel">
 
         <h3>ЗАВЕРШЕННЯ СЕАНСУ</h3>
@@ -991,9 +1072,13 @@
 
 
   <!-- FOOTER -->
+
   <footer>
+
     <span>OFFLINE SAVINGS</span>
+
     <span>SHARED SYSTEM</span>
+
   </footer>
 
 </div>
@@ -1004,8 +1089,11 @@
 ====================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
 <script src="./supabase.js"></script>
+
 <script src="./shared-auth.js"></script>
 
 </body>
