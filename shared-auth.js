@@ -2,7 +2,8 @@
 "use strict";
 
 /* =========================================
-   OFFLINE SAVINGS — SHARED ACCOUNT
+   OFFLINE SAVINGS — SHARED AUTH
+   Без сімейного дерева та фото профілю
    ========================================= */
 
 const client = window.supabaseClient;
@@ -13,16 +14,8 @@ let currentWallet = null;
 let currentProfile = null;
 let accountInitialized = false;
 
-const FAMILY_PHOTOS_BUCKET = "family-photos";
-const FAMILY_PHOTO_URL_TTL = 60 * 60;
-const MAX_PROFILE_PHOTO_SIZE = 5 * 1024 * 1024;
-
-let selectedProfileAvatar = null;
-let profileAvatarPreviewUrl = null;
-let familyTreeRequestId = 0;
-
 /* =========================================
-   ТЕМИ ОФОРМЛЕННЯ
+   ТЕМИ
    ========================================= */
 
 (function () {
@@ -30,6 +23,7 @@ let familyTreeRequestId = 0;
 
   function applyTheme(theme) {
     const selected = theme === "pink" ? "pink" : "military";
+
     document.documentElement.dataset.theme = selected;
 
     try {
@@ -40,6 +34,7 @@ let familyTreeRequestId = 0;
 
     document.querySelectorAll("[data-theme-choice]").forEach((button) => {
       const active = button.dataset.themeChoice === selected;
+
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -87,43 +82,14 @@ let familyTreeRequestId = 0;
 })();
 
 /* =========================================
-   ВКЛАДКИ СПІЛЬНОГО ГАМАНЦЯ
+   ДОПОМІЖНІ ФУНКЦІЇ
    ========================================= */
 
-function activateWalletTab(tabName) {
-  const valid = new Set([
-    "members",
-    "transactions",
-    "expenses",
-    "balance",
-    "expense-history",
-    "transaction-history"
-  ]);
-
-  if (!valid.has(tabName)) return;
-
-  document.querySelectorAll("[data-wallet-tab]").forEach((button) => {
-    const active = button.dataset.walletTab === tabName;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", String(active));
-  });
-
-  document.querySelectorAll("[data-wallet-panel]").forEach((panel) => {
-    const active = panel.dataset.walletPanel === tabName;
-    panel.classList.toggle("active", active);
-    panel.hidden = !active;
-  });
-}
-
-/* =========================================
-   ПОВІДОМЛЕННЯ
-   ========================================= */
-
-function showMessage(text, error = false) {
+function showMessage(message, error = false) {
   const box = $("message");
   if (!box) return;
 
-  box.textContent = text;
+  box.textContent = message;
   box.className = "message show" + (error ? " error" : "");
 }
 
@@ -162,8 +128,12 @@ function formatMoney(value, currency) {
   }).format(Number(value || 0)) + (currency === "USD" ? " $" : " ₴");
 }
 
+function getErrorMessage(error) {
+  return error?.message || "Невідома помилка";
+}
+
 /* =========================================
-   ПЕРЕМИКАННЯ СТОРІНОК
+   НАВІГАЦІЯ КАБІНЕТУ
    ========================================= */
 
 function openPage(pageId) {
@@ -176,6 +146,7 @@ function openPage(pageId) {
 
   document.querySelectorAll(".account-tab").forEach((tab) => {
     const active = tab.dataset.page === pageId;
+
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
   });
@@ -185,22 +156,51 @@ function openPage(pageId) {
   });
 
   clearMessage();
-
-  if (pageId === "familyTreePage" && currentWallet) {
-    loadFamilyTree();
-  }
 }
 
 document.addEventListener("click", (event) => {
   const element = event.target;
+
   if (!(element instanceof Element)) return;
 
   const tab = element.closest(".account-tab");
+
   if (!tab) return;
 
   event.preventDefault();
   openPage(tab.dataset.page);
 });
+
+/* =========================================
+   ВКЛАДКИ ГАМАНЦЯ
+   ========================================= */
+
+function activateWalletTab(tabName) {
+  const valid = new Set([
+    "members",
+    "transactions",
+    "expenses",
+    "balance",
+    "expense-history",
+    "transaction-history"
+  ]);
+
+  if (!valid.has(tabName)) return;
+
+  document.querySelectorAll("[data-wallet-tab]").forEach((button) => {
+    const active = button.dataset.walletTab === tabName;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+
+  document.querySelectorAll("[data-wallet-panel]").forEach((panel) => {
+    const active = panel.dataset.walletPanel === tabName;
+
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+  });
+}
 
 /* =========================================
    АВТОРИЗАЦІЯ — ВІКНА
@@ -240,7 +240,8 @@ function showAccount() {
     }
 
     if ($("userIdShort")) {
-      $("userIdShort").textContent = currentUser.id.slice(0, 8) + "…";
+      $("userIdShort").textContent =
+        currentUser.id.slice(0, 8) + "…";
     }
 
     if ($("createdDate")) {
@@ -258,23 +259,6 @@ function showAuth() {
   currentWallet = null;
   currentProfile = null;
   accountInitialized = false;
-  selectedProfileAvatar = null;
-
-  if (profileAvatarPreviewUrl) {
-    URL.revokeObjectURL(profileAvatarPreviewUrl);
-    profileAvatarPreviewUrl = null;
-  }
-
-  if ($("profileAvatarInput")) {
-    $("profileAvatarInput").value = "";
-  }
-
-  if ($("uploadProfileAvatarButton")) {
-    $("uploadProfileAvatarButton").disabled = true;
-  }
-
-  setProfileAvatarPreview(null);
-  clearFamilyTree();
 
   $("accountPanel")?.classList.add("hidden");
   $("authPanel")?.classList.remove("hidden");
@@ -289,220 +273,7 @@ function showAuth() {
 }
 
 /* =========================================
-   ФОТО ПРОФІЛЮ
-   ========================================= */
-
-function showProfileAvatarMessage(message, error = false) {
-  const box = $("profileAvatarMessage");
-  if (!box) return;
-
-  box.textContent = message;
-  box.classList.toggle("error", error);
-}
-
-function setProfileAvatarPreview(url) {
-  const image = $("profileAvatarPreview");
-  const placeholder = $("profileAvatarPlaceholder");
-
-  if (image) {
-    if (url) {
-      image.src = url;
-      image.hidden = false;
-    } else {
-      image.removeAttribute("src");
-      image.hidden = true;
-    }
-  }
-
-  if (placeholder) {
-    placeholder.hidden = Boolean(url);
-  }
-}
-
-async function loadProfileAvatar() {
-  if (!currentProfile?.avatar_path) {
-    setProfileAvatarPreview(null);
-    return;
-  }
-
-  try {
-    const { data, error } = await client.storage
-      .from(FAMILY_PHOTOS_BUCKET)
-      .createSignedUrl(
-        currentProfile.avatar_path,
-        FAMILY_PHOTO_URL_TTL
-      );
-
-    if (error) throw error;
-
-    setProfileAvatarPreview(data?.signedUrl || null);
-  } catch (error) {
-    console.warn("Не вдалося завантажити фото профілю:", error);
-    setProfileAvatarPreview(null);
-  }
-}
-
-function selectProfileAvatar(event) {
-  const file = event.target.files?.[0];
-
-  if (!file) return;
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  if (!allowedTypes.includes(file.type)) {
-    showProfileAvatarMessage(
-      "Дозволені формати: JPG, PNG або WEBP.",
-      true
-    );
-
-    event.target.value = "";
-    return;
-  }
-
-  if (file.size > MAX_PROFILE_PHOTO_SIZE) {
-    showProfileAvatarMessage(
-      "Фото має бути не більше 5 МБ.",
-      true
-    );
-
-    event.target.value = "";
-    return;
-  }
-
-  selectedProfileAvatar = file;
-
-  if (profileAvatarPreviewUrl) {
-    URL.revokeObjectURL(profileAvatarPreviewUrl);
-  }
-
-  profileAvatarPreviewUrl = URL.createObjectURL(file);
-  setProfileAvatarPreview(profileAvatarPreviewUrl);
-
-  const uploadButton = $("uploadProfileAvatarButton");
-
-  if (uploadButton) {
-    uploadButton.disabled = false;
-  }
-
-  showProfileAvatarMessage("Фото готове до завантаження.");
-}
-
-async function uploadProfileAvatar() {
-  if (!currentUser) {
-    showProfileAvatarMessage("Спочатку увійди в акаунт.", true);
-    return;
-  }
-
-  if (!selectedProfileAvatar) {
-    showProfileAvatarMessage("Спочатку вибери фотографію.", true);
-    return;
-  }
-
-  const button = $("uploadProfileAvatarButton");
-  setBusy(button, true, "ЗАВАНТАЖЕННЯ...");
-
-  const file = selectedProfileAvatar;
-
-  const extensionMap = {
-    "image/jpeg": "jpg",
-    "image/png": "png",
-    "image/webp": "webp"
-  };
-
-  const extension = extensionMap[file.type];
-
-  if (!extension) {
-    showProfileAvatarMessage("Непідтримуваний формат фото.", true);
-    setBusy(button, false);
-    return;
-  }
-
-  const newPath =
-    `${currentUser.id}/avatar-${crypto.randomUUID()}.${extension}`;
-
-  const oldPath = currentProfile?.avatar_path || null;
-
-  try {
-    const { error: uploadError } = await client.storage
-      .from(FAMILY_PHOTOS_BUCKET)
-      .upload(newPath, file, {
-        contentType: file.type,
-        cacheControl: "3600",
-        upsert: false
-      });
-
-    if (uploadError) throw uploadError;
-
-    const { data, error: updateError } = await client
-      .from("profiles")
-      .update({
-        avatar_path: newPath,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", currentUser.id)
-      .select("id, display_name, created_at, avatar_path")
-      .single();
-
-    if (updateError) {
-      await client.storage
-        .from(FAMILY_PHOTOS_BUCKET)
-        .remove([newPath]);
-
-      throw updateError;
-    }
-
-    currentProfile = data;
-    selectedProfileAvatar = null;
-
-    if (profileAvatarPreviewUrl) {
-      URL.revokeObjectURL(profileAvatarPreviewUrl);
-      profileAvatarPreviewUrl = null;
-    }
-
-    if ($("profileAvatarInput")) {
-      $("profileAvatarInput").value = "";
-    }
-
-    if ($("uploadProfileAvatarButton")) {
-      $("uploadProfileAvatarButton").disabled = true;
-    }
-
-    await loadProfileAvatar();
-
-    if (currentWallet) {
-      await loadFamilyTree();
-    }
-
-    if (oldPath && oldPath !== newPath) {
-      const { error: removeError } = await client.storage
-        .from(FAMILY_PHOTOS_BUCKET)
-        .remove([oldPath]);
-
-      if (removeError) {
-        console.warn("Старе фото не видалено:", removeError);
-      }
-    }
-
-    showProfileAvatarMessage("Фотографію успішно оновлено.");
-
-  } catch (error) {
-    console.error("Помилка завантаження фото:", error);
-
-    showProfileAvatarMessage(
-      "Не вдалося завантажити фото: " + error.message,
-      true
-    );
-  } finally {
-    setBusy(button, false);
-  }
-}
-
-/* =========================================
-   ПРОФІЛЬ — ВІДОБРАЖЕННЯ
+   ПРОФІЛЬ
    ========================================= */
 
 function showProfileSummary() {
@@ -549,7 +320,7 @@ async function loadProfile() {
 
   const { data, error } = await client
     .from("profiles")
-    .select("id, display_name, created_at, avatar_path")
+    .select("id, display_name, created_at")
     .eq("id", currentUser.id)
     .maybeSingle();
 
@@ -569,10 +340,11 @@ async function loadProfile() {
         id: currentUser.id,
         display_name: name
       })
-      .select("id, display_name, created_at, avatar_path")
+      .select("id, display_name, created_at")
       .single();
 
     if (insertError) throw insertError;
+
     currentProfile = inserted;
   }
 
@@ -582,12 +354,7 @@ async function loadProfile() {
   }
 
   showProfileSummary();
-  await loadProfileAvatar();
 }
-
-/* =========================================
-   ПРОФІЛЬ — ЗБЕРЕЖЕННЯ
-   ========================================= */
 
 async function saveProfile() {
   if (!currentUser) {
@@ -613,7 +380,7 @@ async function saveProfile() {
         display_name: name,
         updated_at: new Date().toISOString()
       })
-      .select("id, display_name, created_at, avatar_path")
+      .select("id, display_name, created_at")
       .single();
 
     if (error) throw error;
@@ -624,286 +391,22 @@ async function saveProfile() {
 
     if (authError) throw authError;
 
-    currentProfile = {
-      ...data,
-      avatar_path: data.avatar_path || null
-    };
+    currentProfile = data;
 
     if ($("welcomeName")) {
       $("welcomeName").textContent = name;
     }
 
     showProfileSummary();
-
-    if (currentWallet) {
-      await loadFamilyTree();
-    }
-
     showMessage("Профіль успішно збережено.");
 
   } catch (error) {
-    showMessage("Помилка збереження профілю: " + error.message, true);
+    showMessage(
+      "Помилка збереження профілю: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
-  }
-}
-
-/* =========================================
-   СІМЕЙНЕ ДЕРЕВО — ДОПОМІЖНІ ФУНКЦІЇ
-   ========================================= */
-
-function clearFamilyTree(message = "Сімейне дерево поки недоступне.") {
-  const membersBox = $("familyTreeMembers");
-  const ownerBox = $("familyTreeOwner");
-  const messageBox = $("familyTreeMessage");
-
-  if (membersBox) membersBox.replaceChildren();
-  if (ownerBox) ownerBox.replaceChildren();
-
-  if (messageBox) {
-    messageBox.textContent = message;
-    messageBox.classList.remove("hidden");
-  }
-}
-
-function getInitials(name) {
-  const value = String(name || "Учасник").trim();
-
-  if (!value) return "У";
-
-  const parts = value.split(/\s+/).filter(Boolean);
-
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
-
-  return value.slice(0, 2).toUpperCase();
-}
-
-function createFamilyPerson(profile, isOwner = false) {
-  const person = document.createElement("div");
-
-  person.className = isOwner
-    ? "family-tree-person family-tree-owner-person"
-    : "family-tree-person";
-
-  person.setAttribute("title", profile.display_name || "Учасник");
-
-  const avatar = document.createElement("div");
-  avatar.className = "family-tree-avatar";
-
-  if (profile.signedAvatarUrl) {
-    const image = document.createElement("img");
-
-    image.src = profile.signedAvatarUrl;
-    image.alt = profile.display_name || "Фото учасника";
-    image.loading = "lazy";
-    image.referrerPolicy = "no-referrer";
-
-    image.onerror = () => {
-      image.remove();
-      avatar.textContent = getInitials(profile.display_name);
-      avatar.classList.add("has-initials");
-    };
-
-    avatar.append(image);
-  } else {
-    avatar.textContent = getInitials(profile.display_name);
-    avatar.classList.add("has-initials");
-  }
-
-  const name = document.createElement("span");
-  name.className = "family-tree-person-name";
-  name.textContent = profile.display_name || "Учасник";
-
-  person.append(avatar, name);
-
-  return person;
-}
-
-async function getFamilyTreeProfiles(walletId) {
-  const { data: members, error: membersError } = await client
-    .from("wallet_members")
-    .select("user_id, joined_at")
-    .eq("wallet_id", walletId)
-    .is("left_at", null)
-    .order("joined_at", { ascending: true });
-
-  if (membersError) throw membersError;
-
-  const memberIds = [...new Set(
-    (members || []).map((member) => member.user_id).filter(Boolean)
-  )];
-
-  if (!memberIds.length) return [];
-
-  const { data: profiles, error: profilesError } = await client
-    .from("profiles")
-    .select("id, display_name, avatar_path")
-    .in("id", memberIds);
-
-  if (profilesError) throw profilesError;
-
-  const profileMap = new Map(
-    (profiles || []).map((profile) => [profile.id, profile])
-  );
-
-  return memberIds.map((id) => {
-    const profile = profileMap.get(id);
-
-    return {
-      id,
-      display_name:
-        profile?.display_name ||
-        (id === currentUser?.id ? "Я" : "Учасник"),
-      avatar_path: profile?.avatar_path || null,
-      joined_at: members.find((member) => member.user_id === id)?.joined_at
-    };
-  });
-}
-
-async function addFamilySignedUrls(profiles) {
-  return Promise.all(profiles.map(async (profile) => {
-    if (!profile.avatar_path) {
-      return { ...profile, signedAvatarUrl: null };
-    }
-
-    try {
-      const { data, error } = await client.storage
-        .from(FAMILY_PHOTOS_BUCKET)
-        .createSignedUrl(profile.avatar_path, FAMILY_PHOTO_URL_TTL);
-
-      if (error) throw error;
-
-      return {
-        ...profile,
-        signedAvatarUrl: data?.signedUrl || null
-      };
-    } catch (error) {
-      console.warn(
-        "Не вдалося завантажити фото учасника:",
-        profile.id,
-        error.message
-      );
-
-      return { ...profile, signedAvatarUrl: null };
-    }
-  }));
-}
-
-/* =========================================
-   СІМЕЙНЕ ДЕРЕВО — РЕНДЕРИНГ
-   ========================================= */
-
-async function loadFamilyTree() {
-  if (!currentUser || !currentWallet) {
-    clearFamilyTree("Спочатку створи або відкрий спільний гаманець.");
-    return;
-  }
-
-  const membersBox = $("familyTreeMembers");
-  const ownerBox = $("familyTreeOwner");
-  const messageBox = $("familyTreeMessage");
-
-  if (!membersBox || !ownerBox) return;
-
-  const requestId = ++familyTreeRequestId;
-  const walletId = currentWallet.id;
-
-  if (messageBox) {
-    messageBox.textContent = "Завантаження сімейного дерева...";
-    messageBox.classList.remove("hidden");
-  }
-
-  membersBox.replaceChildren();
-  ownerBox.replaceChildren();
-
-  try {
-    const profiles = await getFamilyTreeProfiles(walletId);
-
-    if (
-      requestId !== familyTreeRequestId ||
-      !currentWallet ||
-      currentWallet.id !== walletId
-    ) {
-      return;
-    }
-
-    if (!profiles.length) {
-      clearFamilyTree("У гаманці поки немає активних учасників.");
-      return;
-    }
-
-    const profilesWithUrls = await addFamilySignedUrls(profiles);
-
-    if (
-      requestId !== familyTreeRequestId ||
-      !currentWallet ||
-      currentWallet.id !== walletId
-    ) {
-      return;
-    }
-
-    const ownerId = currentWallet.created_by;
-
-    const owner =
-      profilesWithUrls.find((profile) => profile.id === ownerId) ||
-      profilesWithUrls.find((profile) => profile.id === currentUser.id);
-
-    const otherMembers = profilesWithUrls.filter(
-      (profile) => profile.id !== owner?.id
-    );
-
-    if (owner) {
-      const ownerPerson = createFamilyPerson(owner, true);
-      ownerBox.append(ownerPerson);
-    }
-
-    membersBox.replaceChildren();
-
-    const positions = [
-      { left: 50, top: 15 },
-      { left: 25, top: 28 },
-      { left: 75, top: 28 },
-      { left: 12, top: 48 },
-      { left: 38, top: 45 },
-      { left: 62, top: 45 },
-      { left: 88, top: 48 },
-      { left: 25, top: 66 },
-      { left: 75, top: 66 },
-      { left: 50, top: 78 },
-      { left: 8, top: 75 },
-      { left: 92, top: 75 }
-    ];
-
-    otherMembers.forEach((profile, index) => {
-      const person = createFamilyPerson(profile, false);
-      const position = positions[index % positions.length];
-      const extraRow = Math.floor(index / positions.length);
-
-      person.style.left = position.left + "%";
-      person.style.top = Math.min(
-        position.top + extraRow * 7,
-        88
-      ) + "%";
-
-      membersBox.append(person);
-    });
-
-    if (messageBox) {
-      messageBox.textContent = profilesWithUrls.length === 1
-        ? "Ти — перший учасник сімейного дерева."
-        : "Учасників сімейного дерева: " + profilesWithUrls.length;
-
-      messageBox.classList.remove("hidden");
-    }
-
-  } catch (error) {
-    console.error("Помилка сімейного дерева:", error);
-
-    clearFamilyTree(
-      "Не вдалося завантажити сімейне дерево. Перевір доступ до профілів і сховища фотографій."
-    );
   }
 }
 
@@ -918,7 +421,6 @@ async function loadWallet() {
   $("noWalletPanel")?.classList.remove("hidden");
 
   currentWallet = null;
-  clearFamilyTree("Спочатку створи або відкрий спільний гаманець.");
 
   const { data: memberships, error } = await client
     .from("wallet_members")
@@ -956,8 +458,6 @@ async function loadWallet() {
     loadTransactions(),
     loadSharedExpenses()
   ]);
-
-  await loadFamilyTree();
 }
 
 /* =========================================
@@ -1147,6 +647,7 @@ async function loadTransactions() {
 function expenseLocalDate() {
   const now = new Date();
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+
   return local.toISOString().slice(0, 10);
 }
 
@@ -1242,7 +743,12 @@ function renderExpenseSettlement(expenses, members, profileMap) {
 
   ["UAH", "USD"].forEach((currency) => {
     const rows = expenses.filter((item) => item.currency === currency);
-    const total = rows.reduce((sum, item) => sum + Number(item.amount), 0);
+
+    const total = rows.reduce(
+      (sum, item) => sum + Number(item.amount),
+      0
+    );
+
     const share = total / members.length;
 
     const section = document.createElement("section");
@@ -1255,8 +761,19 @@ function renderExpenseSettlement(expenses, members, profileMap) {
       currency === "UAH" ? "Гривня (UAH)" : "Долар (USD)"
     );
 
-    addExpenseText(section, "p", "", "Загалом: " + formatMoney(total, currency));
-    addExpenseText(section, "p", "", "Частка кожного: " + formatMoney(share, currency));
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Загалом: " + formatMoney(total, currency)
+    );
+
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Частка кожного: " + formatMoney(share, currency)
+    );
 
     members.forEach((member) => {
       const paid = rows
@@ -1271,7 +788,8 @@ function renderExpenseSettlement(expenses, members, profileMap) {
         "",
         expenseName(member.user_id, profileMap) +
           " — оплатив(ла): " + formatMoney(paid, currency) +
-          "; баланс внеску: " + (difference >= 0 ? "+" : "−") +
+          "; баланс внеску: " +
+          (difference >= 0 ? "+" : "−") +
           formatMoney(Math.abs(difference), currency)
       );
     });
@@ -1412,12 +930,21 @@ async function saveSharedExpense(event) {
   const paidBy = $("sharedExpensePayer").value;
   const expenseDate = $("sharedExpenseDate").value;
 
-  if (!title || !paidBy || !expenseDate || !Number.isFinite(amount) || amount <= 0) {
+  if (
+    !title ||
+    !paidBy ||
+    !expenseDate ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
     showMessage("Перевір назву, платника, дату та суму витрати.", true);
     return;
   }
 
-  const button = $("sharedExpenseForm").querySelector('button[type="submit"]');
+  const button = $("sharedExpenseForm").querySelector(
+    'button[type="submit"]'
+  );
+
   setBusy(button, true, "ЗБЕРЕЖЕННЯ...");
 
   try {
@@ -1441,10 +968,14 @@ async function saveSharedExpense(event) {
     $("sharedExpenseDate").value = expenseLocalDate();
 
     await loadSharedExpenses();
+
     showMessage("Спільну витрату збережено.");
 
   } catch (error) {
-    showMessage("Не вдалося зберегти витрату: " + error.message, true);
+    showMessage(
+      "Не вдалося зберегти витрату: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1479,10 +1010,14 @@ async function createWallet() {
     }
 
     $("newWalletName").value = "";
+
     showMessage("Спільний гаманець створено.");
 
   } catch (error) {
-    showMessage("Помилка створення: " + error.message, true);
+    showMessage(
+      "Помилка створення: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1496,7 +1031,10 @@ function extractInviteToken(data) {
   if (typeof data === "string") return data;
 
   if (Array.isArray(data)) {
-    if (data.length === 1) return extractInviteToken(data[0]);
+    if (data.length === 1) {
+      return extractInviteToken(data[0]);
+    }
+
     return "";
   }
 
@@ -1538,28 +1076,40 @@ async function createInvite() {
     const url = new URL("./shared.html", window.location.href);
     url.searchParams.set("invite", token);
 
-    $("inviteToken").textContent = token;
-    $("inviteLink").value = url.toString();
-    $("inviteResult").classList.remove("hidden");
+    if ($("inviteToken")) {
+      $("inviteToken").textContent = token;
+    }
+
+    if ($("inviteLink")) {
+      $("inviteLink").value = url.toString();
+    }
+
+    $("inviteResult")?.classList.remove("hidden");
 
     const qr = $("qrCode");
-    qr.replaceChildren();
 
-    if (window.QRCode) {
-      new QRCode(qr, {
-        text: url.toString(),
-        width: 180,
-        height: 180,
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    } else {
-      qr.textContent = "QR-код недоступний.";
+    if (qr) {
+      qr.replaceChildren();
+
+      if (window.QRCode) {
+        new QRCode(qr, {
+          text: url.toString(),
+          width: 180,
+          height: 180,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qr.textContent = "QR-код недоступний.";
+      }
     }
 
     showMessage("Запрошення створено. Термін дії — 24 години.");
 
   } catch (error) {
-    showMessage("Помилка запрошення: " + error.message, true);
+    showMessage(
+      "Помилка запрошення: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1590,12 +1140,16 @@ async function joinWallet(tokenValue) {
     }
 
     $("inviteCode").value = "";
+
     openPage("walletPage");
 
     showMessage("Ти приєднався до спільного гаманця.");
 
   } catch (error) {
-    showMessage("Помилка приєднання: " + error.message, true);
+    showMessage(
+      "Помилка приєднання: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1650,7 +1204,10 @@ async function saveTransaction() {
     showMessage("Операцію збережено.");
 
   } catch (error) {
-    showMessage("Помилка операції: " + error.message, true);
+    showMessage(
+      "Помилка операції: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1678,7 +1235,9 @@ async function changePassword() {
   setBusy(button, true);
 
   try {
-    const { error } = await client.auth.updateUser({ password });
+    const { error } = await client.auth.updateUser({
+      password
+    });
 
     if (error) throw error;
 
@@ -1688,7 +1247,10 @@ async function changePassword() {
     showMessage("Пароль успішно змінено.");
 
   } catch (error) {
-    showMessage("Помилка зміни пароля: " + error.message, true);
+    showMessage(
+      "Помилка зміни пароля: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1700,36 +1262,44 @@ async function changePassword() {
 
 async function copyInvite() {
   const link = $("inviteLink")?.value;
+
   if (!link) return;
 
   try {
     await navigator.clipboard.writeText(link);
+
     showMessage("Посилання скопійовано.");
+
   } catch (error) {
     $("inviteLink").focus();
     $("inviteLink").select();
+
     showMessage("Виділено посилання. Скопіюй його вручну.");
   }
 }
 
 /* =========================================
-   ЗАВАНТАЖЕННЯ КАБІНЕТУ
+   ІНІЦІАЛІЗАЦІЯ КОРИСТУВАЧА
    ========================================= */
 
 async function initializeAccount(user) {
   if (!user) return;
 
   currentUser = user;
+
   showAccount();
 
   try {
     await loadProfile();
     await loadWallet();
 
-    const invite = new URLSearchParams(window.location.search).get("invite");
+    const invite = new URLSearchParams(
+      window.location.search
+    ).get("invite");
 
     if (invite && !currentWallet) {
       $("inviteCode").value = invite;
+
       openPage("walletPage");
 
       showMessage(
@@ -1740,7 +1310,10 @@ async function initializeAccount(user) {
     accountInitialized = true;
 
   } catch (error) {
-    showMessage("Помилка завантаження кабінету: " + error.message, true);
+    showMessage(
+      "Помилка завантаження кабінету: " + getErrorMessage(error),
+      true
+    );
   }
 }
 
@@ -1781,10 +1354,14 @@ function setupInterface() {
       if (error) throw error;
 
       await initializeAccount(data.user);
+
       showMessage("Вхід успішний.");
 
     } catch (error) {
-      showMessage("Помилка входу: " + error.message, true);
+      showMessage(
+        "Помилка входу: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1818,6 +1395,7 @@ function setupInterface() {
 
       if (data.session && data.user) {
         await initializeAccount(data.user);
+
         showMessage("Обліковий запис створено.");
       } else {
         showMessage(
@@ -1830,27 +1408,16 @@ function setupInterface() {
       $("registerForm").reset();
 
     } catch (error) {
-      showMessage("Помилка реєстрації: " + error.message, true);
+      showMessage(
+        "Помилка реєстрації: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
   });
 
   $("saveProfileButton")?.addEventListener("click", saveProfile);
-
-  $("chooseProfileAvatarButton")?.addEventListener("click", () => {
-    $("profileAvatarInput")?.click();
-  });
-
-  $("profileAvatarInput")?.addEventListener(
-    "change",
-    selectProfileAvatar
-  );
-
-  $("uploadProfileAvatarButton")?.addEventListener(
-    "click",
-    uploadProfileAvatar
-  );
 
   $("createWalletButton")?.addEventListener("click", createWallet);
 
@@ -1860,14 +1427,25 @@ function setupInterface() {
 
   $("createInviteButton")?.addEventListener("click", createInvite);
   $("copyInviteButton")?.addEventListener("click", copyInvite);
-  $("saveTransactionButton")?.addEventListener("click", saveTransaction);
-  $("sharedExpenseForm")?.addEventListener("submit", saveSharedExpense);
+
+  $("saveTransactionButton")?.addEventListener(
+    "click",
+    saveTransaction
+  );
+
+  $("sharedExpenseForm")?.addEventListener(
+    "submit",
+    saveSharedExpense
+  );
 
   if ($("sharedExpenseDate")) {
     $("sharedExpenseDate").value = expenseLocalDate();
   }
 
-  $("changePasswordButton")?.addEventListener("click", changePassword);
+  $("changePasswordButton")?.addEventListener(
+    "click",
+    changePassword
+  );
 
   $("refreshWalletButton")?.addEventListener("click", async () => {
     if (!client || !currentUser) return;
@@ -1877,10 +1455,14 @@ function setupInterface() {
 
     try {
       await loadWallet();
+
       showMessage("Дані оновлено.");
 
     } catch (error) {
-      showMessage("Помилка оновлення: " + error.message, true);
+      showMessage(
+        "Помилка оновлення: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1901,7 +1483,10 @@ function setupInterface() {
       showMessage("Вихід виконано.");
 
     } catch (error) {
-      showMessage("Помилка виходу: " + error.message, true);
+      showMessage(
+        "Помилка виходу: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1915,7 +1500,12 @@ function setupInterface() {
 async function initAuth() {
   if (!client) {
     showAuth();
-    showMessage("Supabase не підключений. Перевір supabase.js.", true);
+
+    showMessage(
+      "Supabase не підключений. Перевір supabase.js.",
+      true
+    );
+
     return;
   }
 
@@ -1932,12 +1522,33 @@ async function initAuth() {
 
   } catch (error) {
     showAuth();
-    showMessage("Помилка авторизації: " + error.message, true);
+
+    showMessage(
+      "Помилка авторизації: " + getErrorMessage(error),
+      true
+    );
   }
 }
 
+/* =========================================
+   ПОВЕРНЕННЯ НА ГОЛОВНУ
+   ========================================= */
+
+function setupBackHomeButton() {
+  $("backHomeButton")?.addEventListener("click", () => {
+    window.location.replace(
+      new URL("./index.html", window.location.href).href
+    );
+  });
+}
+
+/* =========================================
+   ЗАПУСК
+   ========================================= */
+
 function startApp() {
   setupInterface();
+  setupBackHomeButton();
 
   if (!client) {
     showAuth();
@@ -1958,24 +1569,6 @@ function startApp() {
 
   initAuth();
 }
-
-/* =========================================
-   ПОВЕРНЕННЯ НА ГОЛОВНУ
-   ========================================= */
-
-const backHomeButton = $("backHomeButton");
-
-if (backHomeButton) {
-  backHomeButton.addEventListener("click", function () {
-    window.location.replace(
-      new URL("./index.html", window.location.href).href
-    );
-  });
-}
-
-/* =========================================
-   ЗАПУСК
-   ========================================= */
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", startApp, {
