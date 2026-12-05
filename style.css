@@ -1316,3 +1316,338 @@ html[data-theme="pink"] .wallet-card {
     background: var(--surface);
     border-color: var(--border);
 }
+
+/* =========================================
+   OFFLINE SAVINGS — NEW FEMININE DESIGN
+========================================= */
+
+:root {
+  --radius: 18px;
+  --transition: .24s ease;
+}
+
+/* ШРИФТИ */
+body {
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: .01em;
+}
+
+h1,
+h2,
+h3,
+.capital-value {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+/* =========================================
+   ЖІНОЧА ТЕМА — ТЕМНІШІ БЛОКИ
+========================================= */
+
+html[data-theme="pink"] {
+  color-scheme: light;
+
+  --bg: #f0e3e9;
+  --surface: #ead9e2;
+  --surface-2: #e3ccd8;
+  --surface-3: #d9bdcc;
+
+  --text: #493541;
+  --muted: #8f7182;
+  --border: #d2b5c5;
+
+  --accent: #b76d91;
+  --accent-strong: #985775;
+  --accent-text: #ffffff;
+
+  --input: #f5eaf0;
+  --shadow: 0 14px 35px rgba(90, 55, 75, .15);
+}
+
+html[data-theme="pink"] body {
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(255,255,255,.55),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 95% 15%,
+      rgba(194,133,164,.20),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .stat-card,
+html[data-theme="pink"] .balance-card {
+  background: linear-gradient(
+    145deg,
+    #ead9e2,
+    #e5d0db
+  );
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="pink"] .capital-card {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(255,255,255,.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #bd7898,
+      #92516f 65%,
+      #75425f
+    );
+  color: white;
+  border-color: rgba(255,255,255,.25);
+  box-shadow: 0 18px 40px rgba(116,57,87,.23);
+}
+
+html[data-theme="pink"] .capital-card .capital-value,
+html[data-theme="pink"] .capital-card .rate-row strong {
+  color: #fff;
+}
+
+html[data-theme="pink"] .balance-card {
+  background: linear-gradient(145deg,#f0e0e8,#dfc3d2);
+}
+
+html[data-theme="pink"] .balance-card strong {
+  color: #985775;
+}
+
+/* ПОЛЯ */
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #f5eaf0;
+  border: 1px solid #d5b9c8;
+  border-radius: 13px;
+  color: var(--text);
+}
+
+html[data-theme="pink"] input:focus,
+html[data-theme="pink"] select:focus,
+html[data-theme="pink"] textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(183,109,145,.16);
+  outline: none;
+}
+
+/* КНОПКИ */
+html[data-theme="pink"] .button-main {
+  background: linear-gradient(135deg,#c987a7,#985775);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 20px rgba(164,91,128,.22);
+}
+
+html[data-theme="pink"] .button-main:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+html[data-theme="pink"] .tab.active {
+  background: linear-gradient(135deg,#c987a7,#985775);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* =========================================
+   MILITARY — КАТЕГОРІЇ
+========================================= */
+
+html[data-theme="military"] select {
+  background: #303b32;
+  color: #e5eadf;
+  border-color: #687761;
+}
+
+html[data-theme="military"] select option {
+  background: #303b32;
+  color: #e5eadf;
+}
+
+html[data-theme="military"] select:focus {
+  border-color: #9aaa87;
+  box-shadow: 0 0 0 3px rgba(154,170,135,.2);
+  outline: none;
+}
+
+/* =========================================
+   ПАЛІТРА КОЛЬОРІВ
+========================================= */
+
+.theme-controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.palette-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.palette-toggle:hover {
+  transform: translateY(-2px);
+  filter: brightness(.97);
+}
+
+.theme-palette {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 10px);
+  right: 0;
+
+  width: min(290px, 85vw);
+  display: grid;
+  gap: 14px;
+
+  padding: 19px;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: 0 18px 45px rgba(45,25,37,.22);
+  animation: paletteAppear .2s ease;
+}
+
+.theme-palette.hidden {
+  display: none !important;
+}
+
+@keyframes paletteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.palette-heading {
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.palette-decoration {
+  display: block;
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.theme-palette h3 {
+  margin: 4px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.palette-heading p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.palette-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme-palette input[type="color"] {
+  width: 49px;
+  height: 37px;
+  min-height: 37px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.palette-reset {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.palette-reset:hover {
+  filter: brightness(1.08);
+}
+
+/* У мілітарі палітра не відображається */
+html[data-theme="military"] .palette-toggle {
+  display: none;
+}
+
+/* =========================================
+   МОБІЛЬНА ВЕРСІЯ
+========================================= */
+
+@media (max-width: 520px) {
+  .theme-controls {
+    gap: 6px;
+  }
+
+  .palette-toggle {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .theme-palette {
+    right: -45px;
+    width: min(280px, 88vw);
+  }
+
+  html[data-theme="pink"] .panel {
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
