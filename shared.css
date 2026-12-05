@@ -1,8 +1,10 @@
 
 /* =========================================
    OFFLINE SAVINGS — SHARED CABINET
+   FEMININE ROSE EDITION
    SHARED.CSS
    ========================================= */
+
 
 /* =========================================
    1. ОСНОВНІ ЗМІННІ
@@ -32,40 +34,50 @@
 
   --shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
 
-  --radius: 18px;
-  --radius-small: 12px;
+  --radius: 22px;
+  --radius-small: 14px;
 
-  --transition: 0.22s ease;
+  --transition: 0.24s cubic-bezier(.2,.7,.2,1);
 }
 
+
 /* =========================================
-   2. РОЖЕВА ТЕМА
+   2. FEMININE ROSE — 5 ОСНОВНИХ КОЛЬОРІВ
    ========================================= */
 
 html[data-theme="pink"] {
   color-scheme: light;
 
-  --bg: #f5edf1;
-  --bg-secondary: #f9f3f6;
+  /* 01 — Пудровий */
+  --bg: #E8CFDA;
 
-  --panel: #fff9fc;
-  --panel-light: #f5e8ef;
+  /* 02 — Рожевий */
+  --bg-secondary: #D3AFC1;
 
-  --text: #493a43;
-  --muted: #9b8491;
+  /* 03 — Приглушена троянда */
+  --panel: #D3AFC1;
+  --panel-light: #B77F9B;
 
-  --border: rgba(145, 105, 126, 0.17);
+  /* 04 — Сливовий */
+  --accent: #80536F;
+  --accent-strong: #80536F;
 
-  --accent: #d4a6bc;
-  --accent-strong: #b87f9c;
+  /* 05 — Глибокий сливовий */
+  --text: #493541;
+  --muted: #745565;
 
-  --positive: #679d7d;
-  --negative: #c87587;
+  --border: rgba(128, 83, 111, 0.30);
 
-  --input: #fffafd;
+  --input: #E8CFDA;
 
-  --shadow: 0 12px 35px rgba(133, 91, 113, 0.10);
+  --positive: #557D65;
+  --negative: #A94459;
+
+  --shadow: 0 12px 32px rgba(73, 53, 65, 0.15);
+
+  --accent-text: #FFFFFF;
 }
+
 
 /* =========================================
    3. RESET
@@ -96,6 +108,7 @@ body {
   color: var(--text);
 
   font-family:
+    "DM Sans",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -103,6 +116,8 @@ body {
 
   font-size: 15px;
   line-height: 1.5;
+
+  letter-spacing: 0.005em;
 
   transition:
     background var(--transition),
@@ -112,11 +127,23 @@ body {
 html[data-theme="pink"] body {
   background:
     radial-gradient(
-      circle at 15% 0%,
-      rgba(216, 169, 192, 0.20),
+      ellipse at 8% 5%,
+      rgba(255, 255, 255, 0.28),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 15%,
+      rgba(183, 127, 155, 0.22),
       transparent 38%
     ),
-    var(--bg);
+    linear-gradient(
+      135deg,
+      #E8CFDA 0%,
+      #D3AFC1 55%,
+      #E8CFDA 100%
+    );
+
+  background-attachment: fixed;
 }
 
 button,
@@ -144,6 +171,25 @@ a {
   display: none !important;
 }
 
+h1,
+h2,
+h3,
+.wallet-card h2,
+.welcome-card h2 {
+  font-family:
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  letter-spacing: -0.025em;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+
 /* =========================================
    4. ОСНОВНИЙ КОНТЕЙНЕР
    ========================================= */
@@ -155,6 +201,7 @@ a {
   margin: 0 auto;
   padding: 22px 20px 50px;
 }
+
 
 /* =========================================
    5. HEADER
@@ -206,11 +253,12 @@ a {
 html[data-theme="pink"] .brand-icon {
   background: linear-gradient(
     145deg,
-    #e8c6d6,
-    #c99bb4
+    #80536F,
+    #493541
   );
 
-  color: #553c4a;
+  color: #FFFFFF;
+  border-color: rgba(255,255,255,.18);
 }
 
 .brand-title {
@@ -250,6 +298,7 @@ html[data-theme="pink"] .brand-icon {
   box-shadow: 0 0 10px var(--positive);
 }
 
+
 /* =========================================
    6. ПОВЕРНЕННЯ НА ГОЛОВНУ
    ========================================= */
@@ -265,7 +314,7 @@ html[data-theme="pink"] .brand-icon {
   padding: 0 16px;
 
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 12px;
 
   background: var(--panel);
 
@@ -283,15 +332,15 @@ html[data-theme="pink"] .brand-icon {
   transform: translateY(-1px);
 }
 
+
 /* =========================================
-   7. ПАНЕЛІ
+   7. ПАНЕЛІ ТА КАРТКИ
    ========================================= */
 
 .panel {
   width: 100%;
 
   padding: 23px;
-
   margin-bottom: 18px;
 
   border: 1px solid var(--border);
@@ -312,14 +361,23 @@ html[data-theme="pink"] .brand-icon {
     border-color var(--transition);
 }
 
-html[data-theme="pink"] .panel {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.8),
-      transparent 70%
-    ),
-    var(--panel);
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .welcome-card,
+html[data-theme="pink"] .auth-panel {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    #D3AFC1,
+    #B77F9B
+  );
+
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+
+  backdrop-filter: blur(12px);
 }
 
 .panel h2,
@@ -338,6 +396,12 @@ html[data-theme="pink"] .panel {
 .panel h3 {
   font-size: 16px;
 }
+
+html[data-theme="pink"] .panel h2,
+html[data-theme="pink"] .panel h3 {
+  color: var(--text);
+}
+
 
 /* =========================================
    8. ЗАГОЛОВКИ
@@ -365,6 +429,7 @@ html[data-theme="pink"] .panel {
   font-weight: 900;
   letter-spacing: 1px;
 }
+
 
 /* =========================================
    9. ФОРМИ
@@ -435,17 +500,29 @@ textarea:focus {
     0 0 0 3px rgba(158, 174, 159, 0.13);
 }
 
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #E8CFDA;
+  color: #493541;
+  border-color: rgba(128, 83, 111, 0.35);
+  border-radius: 14px;
+}
+
 html[data-theme="pink"] input:focus,
 html[data-theme="pink"] select:focus,
 html[data-theme="pink"] textarea:focus {
+  border-color: #80536F;
+
   box-shadow:
-    0 0 0 3px rgba(212, 166, 188, 0.20);
+    0 0 0 4px rgba(128, 83, 111, 0.18);
 }
 
 input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 
 /* =========================================
    10. КНОПКИ
@@ -466,7 +543,7 @@ button {
 
   padding: 12px 19px;
 
-  border-radius: 12px;
+  border-radius: 14px;
 
   font-size: 12px;
   font-weight: 900;
@@ -475,7 +552,8 @@ button {
   transition:
     transform var(--transition),
     filter var(--transition),
-    background var(--transition);
+    background var(--transition),
+    box-shadow var(--transition);
 }
 
 .primary-button {
@@ -493,15 +571,17 @@ button {
 
 html[data-theme="pink"] .primary-button {
   background: linear-gradient(
-    145deg,
-    #e6bfd1,
-    #c994b0
+    135deg,
+    #80536F,
+    #493541
   );
 
-  color: #4b3441;
+  color: #FFFFFF;
+
+  border: 1px solid rgba(255,255,255,.18);
 
   box-shadow:
-    0 7px 18px rgba(190, 132, 160, 0.17);
+    0 8px 20px rgba(73, 53, 65, 0.22);
 }
 
 .secondary-button {
@@ -512,12 +592,24 @@ html[data-theme="pink"] .primary-button {
   border: 1px solid var(--border);
 }
 
+html[data-theme="pink"] .secondary-button {
+  background: #B77F9B;
+  color: #493541;
+  border-color: rgba(128, 83, 111, .35);
+}
+
 .danger-button {
   background: rgba(190, 75, 75, 0.15);
 
   color: var(--negative);
 
   border: 1px solid rgba(190, 75, 75, 0.25);
+}
+
+html[data-theme="pink"] .danger-button {
+  background: #E8CFDA;
+  color: #A94459;
+  border-color: rgba(169, 68, 89, .35);
 }
 
 .primary-button:hover,
@@ -536,6 +628,12 @@ html[data-theme="pink"] .primary-button {
 button.block {
   width: 100%;
 }
+
+html[data-theme="pink"] button:focus-visible {
+  outline: 3px solid rgba(128, 83, 111, .35);
+  outline-offset: 3px;
+}
+
 
 /* =========================================
    11. АВТОРИЗАЦІЯ
@@ -593,10 +691,16 @@ button.block {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
+html[data-theme="pink"] .auth-tabs button.active {
+  background: #80536F;
+  color: #FFFFFF;
+}
+
 .auth-submit {
   width: 100%;
   margin-top: 8px;
 }
+
 
 /* =========================================
    12. ПОВІДОМЛЕННЯ
@@ -631,8 +735,9 @@ button.block {
   color: var(--negative);
 }
 
+
 /* =========================================
-   13. ОСНОВНІ РОЗДІЛИ КАБІНЕТУ
+   13. РОЗДІЛИ КАБІНЕТУ
    ========================================= */
 
 .account-navigation {
@@ -649,7 +754,7 @@ button.block {
   padding: 10px 17px;
 
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 13px;
 
   background: var(--panel);
 
@@ -662,11 +767,29 @@ button.block {
   transition: var(--transition);
 }
 
+html[data-theme="pink"] .account-tab {
+  background: #B77F9B;
+  color: #493541;
+  border-color: rgba(128, 83, 111, .35);
+}
+
 .account-tab.active {
   background: var(--panel-light);
   color: var(--text);
 
   border-color: var(--accent);
+}
+
+html[data-theme="pink"] .account-tab.active {
+  background: linear-gradient(
+    135deg,
+    #80536F,
+    #493541
+  );
+
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 7px 17px rgba(73, 53, 65, .18);
 }
 
 .page {
@@ -689,6 +812,7 @@ button.block {
     transform: translateY(0);
   }
 }
+
 
 /* =========================================
    14. ПРОФІЛЬ
@@ -770,6 +894,13 @@ button.block {
   overflow-wrap: anywhere;
 }
 
+html[data-theme="pink"] .profile-summary,
+html[data-theme="pink"] .profile-meta-item {
+  background: #B77F9B;
+  border-color: rgba(128, 83, 111, .35);
+}
+
+
 /* =========================================
    15. ПЕРЕМИКАЧ ТЕМИ
    ========================================= */
@@ -837,9 +968,9 @@ button.block {
 .theme-dot-pink {
   background: linear-gradient(
     145deg,
-    #f7dce8,
-    #d8a8c0 60%,
-    #b87f9c
+    #E8CFDA,
+    #B77F9B 60%,
+    #493541
   );
 }
 
@@ -848,17 +979,9 @@ button.block {
 
   box-shadow:
     0 0 0 3px var(--panel),
-    0 0 0 5px var(--accent-strong),
-    0 0 14px rgba(180, 195, 180, 0.4);
+    0 0 0 5px var(--accent-strong);
 
   transform: scale(1.08);
-}
-
-html[data-theme="pink"] .theme-switch .theme-dot.active {
-  box-shadow:
-    0 0 0 3px var(--panel),
-    0 0 0 5px #c994b0,
-    0 0 14px rgba(201, 148, 176, 0.4);
 }
 
 .theme-switch .theme-dot:active {
@@ -870,8 +993,9 @@ html[data-theme="pink"] .theme-switch .theme-dot.active {
   margin-top: 12px;
 }
 
+
 /* =========================================
-   16. СПІЛЬНИЙ ГАМАНЕЦЬ
+   16. ГАМАНЕЦЬ
    ========================================= */
 
 .wallet-heading {
@@ -940,22 +1064,44 @@ html[data-theme="pink"] .theme-switch .theme-dot.active {
   );
 }
 
-html[data-theme="pink"] .balance-card {
-  background: linear-gradient(
-    145deg,
-    #e7c8d7,
-    #c79bb2
-  );
+html[data-theme="pink"] .balance-card,
+html[data-theme="pink"] .wallet-card {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(255,255,255,.20),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      #80536F,
+      #493541
+    );
 
-  color: #4c3542;
+  border: 1px solid rgba(255,255,255,.20);
+
+  color: #FFFFFF;
+
+  box-shadow:
+    0 18px 40px rgba(73, 53, 65, .24);
 }
 
 html[data-theme="pink"] .balance-card.usd {
   background: linear-gradient(
-    145deg,
-    #e8d4df,
-    #c9a8bb
+    135deg,
+    #B77F9B,
+    #80536F
   );
+}
+
+html[data-theme="pink"] .wallet-card .section-label,
+html[data-theme="pink"] .wallet-card .wallet-note,
+html[data-theme="pink"] .wallet-card .wallet-balance span {
+  color: rgba(255,255,255,.82);
+}
+
+html[data-theme="pink"] .wallet-card .wallet-balance strong {
+  color: #FFFFFF;
 }
 
 .balance-label {
@@ -981,8 +1127,97 @@ html[data-theme="pink"] .balance-card.usd {
   overflow-wrap: anywhere;
 }
 
+
 /* =========================================
-   17. УЧАСНИКИ
+   17. ВКЛАДКИ ГАМАНЦЯ
+   ========================================= */
+
+.wallet-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 9px;
+  margin: 18px 0 16px;
+}
+
+.wallet-tab {
+  min-height: 54px;
+  padding: 10px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--panel);
+  color: var(--text);
+
+  font: 600 13px/1.25 "DM Sans", sans-serif;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 16px rgba(90,55,73,.05);
+}
+
+html[data-theme="pink"] .wallet-tab {
+  background: #B77F9B;
+  color: #493541;
+  border-color: rgba(128,83,111,.3);
+}
+
+.wallet-tab.active {
+  background: linear-gradient(
+    135deg,
+    #c987a7,
+    #ad668b
+  );
+
+  color: #fff;
+  border-color: transparent;
+
+  box-shadow: 0 9px 22px rgba(173,102,139,.22);
+}
+
+html[data-theme="pink"] .wallet-tab.active {
+  background: linear-gradient(
+    135deg,
+    #80536F,
+    #493541
+  );
+
+  color: #FFFFFF;
+}
+
+.wallet-tab-panel {
+  display: none;
+  animation: walletFade .22s ease both;
+}
+
+.wallet-tab-panel.active {
+  display: block;
+}
+
+.wallet-tab-panel[hidden] {
+  display: none !important;
+}
+
+.wallet-tab-panel > .panel {
+  margin-bottom: 16px;
+}
+
+@keyframes walletFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   18. УЧАСНИКИ
    ========================================= */
 
 .members-list {
@@ -1015,8 +1250,14 @@ html[data-theme="pink"] .balance-card.usd {
   text-align: right;
 }
 
+html[data-theme="pink"] .member-item {
+  background: #B77F9B;
+  border-color: rgba(128,83,111,.30);
+}
+
+
 /* =========================================
-   18. ЗАПРОШЕННЯ
+   19. ЗАПРОШЕННЯ
    ========================================= */
 
 .invite-result {
@@ -1078,8 +1319,9 @@ html[data-theme="pink"] .balance-card.usd {
   height: auto;
 }
 
+
 /* =========================================
-   19. ФОРМА ОПЕРАЦІЙ
+   20. ФОРМА ОПЕРАЦІЙ
    ========================================= */
 
 .transaction-form {
@@ -1097,8 +1339,9 @@ html[data-theme="pink"] .balance-card.usd {
   width: 100%;
 }
 
+
 /* =========================================
-   20. ІСТОРІЯ ОПЕРАЦІЙ
+   21. ІСТОРІЯ ОПЕРАЦІЙ
    ========================================= */
 
 .transactions-list {
@@ -1171,8 +1414,14 @@ html[data-theme="pink"] .balance-card.usd {
   font-size: 13px;
 }
 
+html[data-theme="pink"] .transaction-item {
+  background: #B77F9B;
+  border-color: rgba(128,83,111,.30);
+}
+
+
 /* =========================================
-   21. БЕЗПЕКА
+   22. БЕЗПЕКА
    ========================================= */
 
 .security-actions {
@@ -1184,8 +1433,253 @@ html[data-theme="pink"] .balance-card.usd {
   width: 100%;
 }
 
+
 /* =========================================
-   22. РОЗДІЛЮВАЧІ
+   23. СПІЛЬНІ ВИТРАТИ
+   ========================================= */
+
+.expense-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.expense-summary-card {
+  padding: 17px;
+
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  background: var(--panel-light);
+}
+
+.expense-summary-card span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.expense-summary-card strong {
+  display: block;
+
+  font-size: clamp(18px, 3vw, 25px);
+
+  overflow-wrap: anywhere;
+}
+
+.expense-form {
+  display: grid;
+  gap: 8px;
+}
+
+.expense-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.expense-subsection {
+  margin-top: 24px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+}
+
+.expense-settlement {
+  display: grid;
+  gap: 12px;
+}
+
+.settlement-currency {
+  padding: 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--input);
+}
+
+.settlement-currency > strong {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--accent-strong);
+}
+
+.settlement-currency p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.settlement-final {
+  padding: 12px;
+
+  border-radius: 12px;
+
+  background: var(--panel-light);
+
+  font-weight: 850;
+}
+
+.settlement-even {
+  color: var(--positive);
+  font-weight: 750;
+}
+
+.shared-expenses-list {
+  display: grid;
+  gap: 10px;
+}
+
+.shared-expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--input);
+}
+
+.shared-expense-details {
+  min-width: 0;
+}
+
+.shared-expense-details strong,
+.shared-expense-details small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.shared-expense-details strong {
+  margin-bottom: 5px;
+}
+
+.shared-expense-details small {
+  margin-top: 3px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shared-expense-amount {
+  flex-shrink: 0;
+
+  color: var(--negative);
+  text-align: right;
+  font-size: 14px;
+}
+
+html[data-theme="pink"] .expense-summary-card,
+html[data-theme="pink"] .settlement-currency,
+html[data-theme="pink"] .shared-expense-item {
+  background: #B77F9B;
+  border-color: rgba(128,83,111,.30);
+}
+
+
+/* =========================================
+   24. PERSONAL ACCOUNT
+   ========================================= */
+
+html[data-theme="pink"] #accountPanel {
+  background: #E8CFDA;
+  color: #493541;
+}
+
+html[data-theme="pink"] #accountPanel .welcome-card,
+html[data-theme="pink"] #accountPanel .panel {
+  background: linear-gradient(
+    145deg,
+    #D3AFC1,
+    #B77F9B
+  );
+
+  border: 1px solid rgba(128,83,111,.30);
+
+  color: #493541;
+
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="pink"] #accountPanel .profile-summary,
+html[data-theme="pink"] #accountPanel .detail-row,
+html[data-theme="pink"] #accountPanel .status-pill {
+  background: #B77F9B;
+  border-color: rgba(128,83,111,.35);
+  color: #493541;
+}
+
+html[data-theme="pink"] #accountPanel .account-tabs {
+  background: #D3AFC1;
+  border-color: rgba(128,83,111,.30);
+}
+
+html[data-theme="pink"] #accountPanel .account-tab {
+  background: #B77F9B;
+  color: #493541;
+  border-color: rgba(128,83,111,.35);
+}
+
+html[data-theme="pink"] #accountPanel .account-tab.active {
+  background: #493541;
+  color: #FFFFFF;
+}
+
+html[data-theme="pink"] #accountPanel h2,
+html[data-theme="pink"] #accountPanel h3,
+html[data-theme="pink"] #accountPanel p,
+html[data-theme="pink"] #accountPanel label,
+html[data-theme="pink"] #accountPanel strong {
+  color: #493541;
+}
+
+html[data-theme="pink"] #accountPanel .muted {
+  color: #745565;
+}
+
+html[data-theme="pink"] #accountPanel input,
+html[data-theme="pink"] #accountPanel select,
+html[data-theme="pink"] #accountPanel textarea {
+  background: #E8CFDA;
+  color: #493541;
+  border: 1px solid rgba(128,83,111,.35);
+}
+
+
+/* =========================================
+   25. ДОДАТКОВІ КАРТКИ ТА БЛОКИ
+   ========================================= */
+
+html[data-theme="pink"] .card {
+  background: #D3AFC1;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="pink"] .section,
+html[data-theme="pink"] .widget,
+html[data-theme="pink"] .content-block {
+  background: #B77F9B;
+  border-color: var(--border);
+}
+
+
+/* =========================================
+   26. РОЗДІЛЮВАЧІ
    ========================================= */
 
 hr {
@@ -1198,8 +1692,34 @@ hr {
   background: var(--border);
 }
 
+
 /* =========================================
-   23. АДАПТАЦІЯ — ПЛАНШЕТ
+   27. ЗАГАЛЬНІ HOVER-ЕФЕКТИ
+   ========================================= */
+
+html[data-theme="pink"] button:not(:disabled) {
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    background .18s ease,
+    filter .18s ease;
+}
+
+html[data-theme="pink"] button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+html[data-theme="pink"] .primary-button:hover,
+html[data-theme="pink"] .secondary-button:hover,
+html[data-theme="pink"] .danger-button:hover,
+html[data-theme="pink"] .account-tab:hover,
+html[data-theme="pink"] .wallet-tab:hover {
+  box-shadow: 0 8px 20px rgba(73,53,65,.17);
+}
+
+
+/* =========================================
+   28. АДАПТАЦІЯ — ПЛАНШЕТ
    ========================================= */
 
 @media (max-width: 760px) {
@@ -1225,8 +1745,9 @@ hr {
   }
 }
 
+
 /* =========================================
-   24. АДАПТАЦІЯ — ТЕЛЕФОН
+   29. АДАПТАЦІЯ — ТЕЛЕФОН
    ========================================= */
 
 @media (max-width: 520px) {
@@ -1265,7 +1786,7 @@ hr {
 
   .panel {
     padding: 16px;
-    border-radius: 15px;
+    border-radius: 18px;
   }
 
   .panel h2 {
@@ -1350,10 +1871,35 @@ hr {
     height: 27px;
     min-height: 27px;
   }
+
+  .wallet-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wallet-tab {
+    min-height: 50px;
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  .expense-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .shared-expense-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shared-expense-amount {
+    text-align: left;
+  }
 }
 
+
 /* =========================================
-   25. МАЛЕНЬКИЙ ЕКРАН
+   30. МАЛЕНЬКИЙ ЕКРАН
    ========================================= */
 
 @media (max-width: 360px) {
@@ -1388,8 +1934,24 @@ hr {
   }
 }
 
+
 /* =========================================
-   26. ЗМЕНШЕННЯ АНІМАЦІЇ
+   31. ШИРОКІ ЕКРАНИ
+   ========================================= */
+
+@media (min-width: 900px) {
+  .wallet-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .wallet-tab {
+    min-height: 62px;
+  }
+}
+
+
+/* =========================================
+   32. ЗМЕНШЕННЯ АНІМАЦІЇ
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1399,331 +1961,5 @@ hr {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-
-
-/* =========================================
-   PREMIUM PINK THEME + SHARED EXPENSES
-   ========================================= */
-html[data-theme="pink"] {
-  color-scheme: light;
-  --bg: #ead9e2;
-  --bg-secondary: #f1e2e9;
-  --panel: rgba(255, 249, 252, .93);
-  --panel-light: #f4e4ec;
-  --text: #49303f;
-  --muted: #98788b;
-  --border: rgba(153, 99, 127, .22);
-  --accent: #c77e9f;
-  --accent-strong: #a9517c;
-  --positive: #438b70;
-  --negative: #c24e70;
-  --input: #fffafd;
-  --shadow: 0 18px 45px rgba(108, 58, 83, .13);
-}
-html[data-theme="pink"] body {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgba(255,255,255,.92), transparent 32%),
-    radial-gradient(ellipse at 92% 18%, rgba(205,139,171,.30), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(164,103,137,.22), transparent 42%),
-    linear-gradient(135deg, #f4e8ee 0%, #e9d4e0 48%, #f5eaf0 100%);
-  background-attachment: fixed;
-}
-html[data-theme="pink"] .panel,
-html[data-theme="pink"] .welcome-card,
-html[data-theme="pink"] .auth-panel {
-  border-color: rgba(169,104,139,.20);
-  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(255,246,250,.87));
-  box-shadow: 0 18px 45px rgba(112,62,87,.12);
-  backdrop-filter: blur(14px);
-}
-html[data-theme="pink"] .wallet-card {
-  background:
-    radial-gradient(circle at 90% 10%, rgba(255,255,255,.30), transparent 34%),
-    linear-gradient(135deg, #bd7898, #92516f 60%, #75425f);
-  border: 1px solid rgba(255,255,255,.25);
-  color: #fff8fb;
-  box-shadow: 0 18px 40px rgba(116,57,87,.25);
-}
-html[data-theme="pink"] .wallet-card .section-label,
-html[data-theme="pink"] .wallet-card .wallet-note,
-html[data-theme="pink"] .wallet-card .wallet-balance span { color: rgba(255,255,255,.80); }
-html[data-theme="pink"] .wallet-card .wallet-balance strong { color: #fff; }
-
-html[data-theme="pink"] .primary-button,
-html[data-theme="pink"] .secondary-button,
-html[data-theme="pink"] .danger-button,
-html[data-theme="pink"] .account-tab {
-  border-radius: 14px;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-}
-html[data-theme="pink"] .primary-button {
-  min-height: 48px;
-  border: 1px solid rgba(255,255,255,.28);
-  background: linear-gradient(135deg, #cb83a5, #a9567f);
-  color: #fff;
-  font-weight: 850;
-  letter-spacing: .4px;
-  box-shadow: 0 8px 20px rgba(169,81,124,.24);
-}
-html[data-theme="pink"] .secondary-button,
-html[data-theme="pink"] .account-tab {
-  min-height: 45px;
-  border: 1px solid var(--border);
-  background: linear-gradient(135deg, #fffafd, #f0dce7);
-  color: #603d52;
-  font-weight: 800;
-}
-html[data-theme="pink"] .account-tab.active {
-  background: linear-gradient(135deg, #cb83a5, #a9567f);
-  color: #fff;
-  border-color: transparent;
-}
-html[data-theme="pink"] .danger-button {
-  background: linear-gradient(135deg, #f4dce5, #e9b9ca);
-  color: #873b59;
-  border: 1px solid rgba(194,78,112,.25);
-  font-weight: 850;
-}
-html[data-theme="pink"] .primary-button:hover,
-html[data-theme="pink"] .secondary-button:hover,
-html[data-theme="pink"] .danger-button:hover,
-html[data-theme="pink"] .account-tab:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow: 0 12px 24px rgba(116,57,87,.17);
-}
-html[data-theme="pink"] button:focus-visible {
-  outline: 3px solid rgba(185,103,147,.35);
-  outline-offset: 3px;
-}
-html[data-theme="pink"] input,
-html[data-theme="pink"] select,
-html[data-theme="pink"] textarea {
-  border-color: rgba(169,104,139,.22);
-  background: rgba(255,251,253,.96);
-  color: #49303f;
-}
-html[data-theme="pink"] input:focus,
-html[data-theme="pink"] select:focus,
-html[data-theme="pink"] textarea:focus {
-  border-color: #b7658c;
-  box-shadow: 0 0 0 4px rgba(183,101,140,.15);
-}
-
-/* Expense UI */
-.expense-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 22px; }
-.expense-summary-card { padding:17px; border:1px solid var(--border); border-radius:15px; background:var(--panel-light); }
-.expense-summary-card span { display:block; margin-bottom:7px; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:1px; }
-.expense-summary-card strong { display:block; font-size:clamp(18px,3vw,25px); overflow-wrap:anywhere; }
-.expense-form { display:grid; gap:8px; }
-.expense-submit { width:100%; margin-top:10px; }
-.expense-subsection { margin-top:24px; padding-top:18px; border-top:1px solid var(--border); }
-.expense-settlement { display:grid; gap:12px; }
-.settlement-currency { padding:16px; border:1px solid var(--border); border-radius:14px; background:var(--input); }
-.settlement-currency > strong { display:block; margin-bottom:9px; color:var(--accent-strong); }
-.settlement-currency p { margin:6px 0; font-size:13px; }
-.settlement-final { padding:12px; border-radius:12px; background:var(--panel-light); font-weight:850; }
-.settlement-even { color:var(--positive); font-weight:750; }
-.shared-expenses-list { display:grid; gap:10px; }
-.shared-expense-item { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px; border:1px solid var(--border); border-radius:14px; background:var(--input); }
-.shared-expense-details { min-width:0; }
-.shared-expense-details strong,.shared-expense-details small { display:block; overflow-wrap:anywhere; }
-.shared-expense-details strong { margin-bottom:5px; }
-.shared-expense-details small { margin-top:3px; color:var(--muted); font-size:11px; }
-.shared-expense-amount { flex-shrink:0; color:var(--negative); text-align:right; font-size:14px; }
-@media(max-width:520px) {
-  .expense-summary { grid-template-columns:1fr; }
-  .shared-expense-item { align-items:flex-start; flex-direction:column; }
-  .shared-expense-amount { text-align:left; }
-}
-
-
-/* =========================================
-   FEMININE EDITION + WALLET TABS
-   ========================================= */
-:root { --radius: 22px; --transition: .24s cubic-bezier(.2,.7,.2,1); }
-body { font-family: "DM Sans", system-ui, sans-serif; letter-spacing: .005em; }
-h1, h2, .wallet-card h2, .welcome-card h2 { font-family: "Playfair Display", Georgia, serif; letter-spacing: -.025em; }
-h1, h2 { font-weight: 600; }
-html[data-theme="pink"] {
-  --bg: #f8eef3; --bg-secondary: #fff7fa; --panel: rgba(255,250,252,.92);
-  --panel-light: #f7e8ef; --text: #493341; --muted: #947b89;
-  --border: rgba(173,119,148,.20); --accent: #cf8eae; --accent-strong: #ad668b;
-  --positive: #65977d; --negative: #c87587; --input: #fffafd;
-  --shadow: 0 16px 42px rgba(133,83,111,.12);
-}
-html[data-theme="pink"] body { background: radial-gradient(ellipse at 12% 0%, rgba(235,190,211,.38), transparent 38%), radial-gradient(ellipse at 95% 12%, rgba(247,218,230,.72), transparent 32%), var(--bg); }
-html[data-theme="pink"] .panel, html[data-theme="pink"] .auth-panel, html[data-theme="pink"] .welcome-card { border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); backdrop-filter: blur(12px); }
-html[data-theme="pink"] .wallet-card { border-radius: 26px; background: linear-gradient(135deg,#b86f93 0%,#d69bb6 52%,#e5b8ca 100%); box-shadow: 0 18px 40px rgba(163,91,128,.24); }
-html[data-theme="pink"] .primary-button { background: linear-gradient(135deg,#bd7899,#a85f83); color:#fff; border:1px solid rgba(255,255,255,.2); box-shadow:0 8px 20px rgba(164,91,128,.20); }
-html[data-theme="pink"] .secondary-button, html[data-theme="pink"] .account-tab { background:#f6e6ee; color:#81516b; border:1px solid #e8cbd9; }
-html[data-theme="pink"] .account-tab.active { background:linear-gradient(135deg,#c783a3,#ad668b); color:white; }
-html[data-theme="pink"] input, html[data-theme="pink"] select, html[data-theme="pink"] textarea { border-radius:14px; border-color:#e8cfdb; background:rgba(255,252,253,.94); }
-html[data-theme="pink"] button { transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
-html[data-theme="pink"] button:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 8px 20px rgba(160,91,126,.15); }
-.wallet-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:18px 0 16px; }
-.wallet-tab { min-height:54px; padding:10px 12px; border:1px solid var(--border); border-radius:16px; background:var(--panel); color:var(--text); font:600 13px/1.25 "DM Sans",sans-serif; cursor:pointer; box-shadow:0 5px 16px rgba(90,55,73,.05); }
-.wallet-tab.active { background:linear-gradient(135deg,#c987a7,#ad668b); color:#fff; border-color:transparent; box-shadow:0 9px 22px rgba(173,102,139,.22); }
-.wallet-tab-panel { display:none; animation:walletFade .22s ease both; }
-.wallet-tab-panel.active { display:block; }
-.wallet-tab-panel[hidden] { display:none !important; }
-.wallet-tab-panel > .panel { margin-bottom:16px; }
-@keyframes walletFade { from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:translateY(0)} }
-@media(max-width:640px) { .wallet-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .wallet-tab { min-height:50px; font-size:12px; padding:9px; } }
-@media(min-width:900px) { .wallet-tabs { grid-template-columns:repeat(6,minmax(0,1fr)); } .wallet-tab { min-height:62px; } }
-/* FEMININE DUSTY ROSE THEME */
-
-html[data-theme="pink"] {
-  color-scheme: light;
-
-  --bg: #E8C9D5;
-  --surface: #C995AA;
-  --surface-2: #B98299;
-  --surface-3: #A96F89;
-
-  --text: #49313E;
-  --muted: #745565;
-
-  --border: #B98299;
-
-  --accent: #AD6685;
-  --accent-strong: #92516F;
-  --accent-text: #FFFFFF;
-
-  --input: #D9AFC0;
-
-  --danger: #A94459;
-  --success: #557D65;
-
-  --shadow: 0 8px 25px rgba(91, 45, 67, 0.15);
-}
-
-/* Темніші картки */
-html[data-theme="pink"] .card,
-html[data-theme="pink"] .panel,
-html[data-theme="pink"] .wallet-card,
-html[data-theme="pink"] .balance-card {
-  background: #C995AA;
-  border: 1px solid #B98299;
-  box-shadow: var(--shadow);
-}
-
-/* Внутрішні блоки */
-html[data-theme="pink"] .section,
-html[data-theme="pink"] .widget,
-html[data-theme="pink"] .content-block {
-  background: #B98299;
-}
-
-/* Поля введення */
-html[data-theme="pink"] input,
-html[data-theme="pink"] select,
-html[data-theme="pink"] textarea {
-  background: #D9AFC0;
-  color: #49313E;
-  border: 1px solid #B98299;
-}
-
-/* Кнопки */
-html[data-theme="pink"] button {
-  background: #AD6685;
-  color: #FFFFFF;
-  border-color: #92516F;
-}
-
-html[data-theme="pink"] button:hover {
-  background: #92516F;
-}
-
-/* Заголовки */
-html[data-theme="pink"] h1,
-html[data-theme="pink"] h2,
-html[data-theme="pink"] h3 {
-  color: #49313E;
-}
-/* =========================================
-   
-/* ==========================================
-   PERSONAL ACCOUNT — DUSTY ROSE DARK BLOCKS
-   Тільки shared.html / особистий кабінет
-   ========================================== */
-
-html[data-theme="pink"] #accountPanel {
-  background: #E8C9D5 !important;
-  color: #49313E !important;
-}
-
-/* Привітання та основні картки */
-html[data-theme="pink"] #accountPanel .welcome-card,
-html[data-theme="pink"] #accountPanel .panel {
-  background: linear-gradient(
-    145deg,
-    #D5A9BC 0%,
-    #C995AA 100%
-  ) !important;
-
-  border: 1px solid #B98299 !important;
-  color: #49313E !important;
-  box-shadow: 0 10px 28px rgba(91, 45, 67, .14) !important;
-}
-
-/* Внутрішні інформаційні блоки */
-html[data-theme="pink"] #accountPanel .profile-summary,
-html[data-theme="pink"] #accountPanel .detail-row,
-html[data-theme="pink"] #accountPanel .status-pill {
-  background: #B98299 !important;
-  border-color: #A96F89 !important;
-  color: #49313E !important;
-}
-
-/* Навігація */
-html[data-theme="pink"] #accountPanel .account-tabs {
-  background: #C995AA !important;
-  border-color: #B98299 !important;
-}
-
-html[data-theme="pink"] #accountPanel .account-tab {
-  background: #B98299 !important;
-  color: #49313E !important;
-  border-color: #A96F89 !important;
-}
-
-html[data-theme="pink"] #accountPanel .account-tab.active {
-  background: #92516F !important;
-  color: #FFFFFF !important;
-}
-
-/* Текст */
-html[data-theme="pink"] #accountPanel h2,
-html[data-theme="pink"] #accountPanel h3,
-html[data-theme="pink"] #accountPanel p,
-html[data-theme="pink"] #accountPanel label,
-html[data-theme="pink"] #accountPanel strong,
-html[data-theme="pink"] #accountPanel .muted {
-  color: #49313E;
-}
-
-/* Поля введення */
-html[data-theme="pink"] #accountPanel input,
-html[data-theme="pink"] #accountPanel select,
-html[data-theme="pink"] #accountPanel textarea {
-  background: #D9AFC0 !important;
-  color: #49313E !important;
-  border: 1px solid #A96F89 !important;
-}
-
-/* Мобільні пристрої */
-@media (max-width: 768px) {
-  html[data-theme="pink"] #accountPanel {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  html[data-theme="pink"] #accountPanel .panel,
-  html[data-theme="pink"] #accountPanel .welcome-card {
-    border-radius: 18px;
   }
 }
