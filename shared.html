@@ -65,12 +65,56 @@
 </section>
 <!-- ОСОБИСТИЙ КАБІНЕТ -->
 <main class="hidden" id="accountPanel">
+
 <section class="welcome-card">
-<div class="section-label">PERSONAL ACCOUNT</div>
-<h2 id="welcomeName">Мій кабінет</h2>
-<p class="muted" id="userEmail"></p>
-<span class="status-pill">● АКАУНТ АКТИВНИЙ</span>
+  <div class="section-label">PERSONAL ACCOUNT</div>
+  <h2 id="welcomeName">Мій кабінет</h2>
+  <p class="muted" id="userEmail"></p>
+  <span class="status-pill">● АКАУНТ АКТИВНИЙ</span>
+
+  <!-- FAMILY TREE -->
+  <section class="family-tree-section" id="familyTreeSection">
+
+    <div class="family-tree-heading">
+      <div class="section-label">OUR FAMILY</div>
+      <h3>Сімейне дерево</h3>
+      <p>Наша спільна історія та фінансові цілі</p>
+    </div>
+
+    <div class="family-tree-stage" id="familyTreeStage">
+
+      <img
+        class="family-tree-background"
+        src="assets/family-tree-base.jpeg"
+        alt="Сімейне дерево"
+      >
+
+      <!-- Фотографії активних учасників -->
+      <div
+        class="family-tree-members"
+        id="familyTreeMembers"
+      ></div>
+
+      <!-- Центральне фото власника гаманця -->
+      <div
+        class="family-tree-owner"
+        id="familyTreeOwner"
+      ></div>
+
+    </div>
+
+    <div
+      class="family-tree-message"
+      id="familyTreeMessage"
+    >
+      Учасники спільного гаманця з'являться тут
+    </div>
+
+  </section>
+  <!-- END FAMILY TREE -->
+
 </section>
+
 <nav class="account-tabs">
 <button class="account-tab active" data-page="profilePage" type="button">ПРОФІЛЬ</button>
 <button class="account-tab" data-page="walletPage" type="button">ГАМАНЕЦЬ</button>
