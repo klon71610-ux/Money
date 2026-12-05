@@ -1357,5 +1357,16 @@ html[data-theme="pink"] #profileSummary .profile-value {
 #apartmentMonth {
   width: 95%;
   max-width: 95%;
-  min-width: 0;
+  min-width: 
+}
+/* Ширина поля дати */
+#expenseDate {
+  width: 90%;
+  max-width: 45%;
+}
+
+/* Ширина поля дати витрат на дім */
+#apartmentDate {
+  width: 90%;
+  max-width: 45%;
 }
