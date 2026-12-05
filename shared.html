@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="uk" data-theme="military">
 <head>
@@ -103,49 +104,34 @@
         <h2>Мій профіль</h2>
       </div>
 
-      <!-- ТЕМИ -->
+      <!-- КОМПАКТНИЙ ПЕРЕМИКАЧ ТЕМИ -->
       <div class="panel theme-panel">
 
-        <div class="section-label">INTERFACE DESIGN</div>
-        <h3>ОФОРМЛЕННЯ ДОДАТКА</h3>
-        <p class="muted">Обери кольорову тему для всього OFFLINE SAVINGS.</p>
+        <div class="theme-panel-header">
+          <div>
+            <div class="section-label">INTERFACE DESIGN</div>
+            <h3>ОФОРМЛЕННЯ</h3>
+          </div>
 
-        <div class="theme-switcher">
+          <div class="theme-switch">
+            <button
+              type="button"
+              class="theme-dot theme-dot-military"
+              data-theme-choice="military"
+              id="militaryThemeButton"
+              aria-label="Графітова тема"
+              title="Графітова тема">
+            </button>
 
-          <button
-            type="button"
-            class="theme-option"
-            data-theme-choice="military"
-            id="militaryThemeButton"
-            aria-pressed="true">
-
-            <span class="theme-preview military-preview">
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-
-            <strong>ЧОЛОВІЧА</strong>
-            <small>Оливкова · графітова</small>
-          </button>
-
-          <button
-            type="button"
-            class="theme-option"
-            data-theme-choice="pink"
-            id="pinkThemeButton"
-            aria-pressed="false">
-
-            <span class="theme-preview pink-preview">
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-
-            <strong>ЖІНОЧА</strong>
-            <small>Пудрова · рожева</small>
-          </button>
-
+            <button
+              type="button"
+              class="theme-dot theme-dot-pink"
+              data-theme-choice="pink"
+              id="pinkThemeButton"
+              aria-label="Рожева тема"
+              title="Рожева тема">
+            </button>
+          </div>
         </div>
 
         <p id="themeStatus" class="muted" aria-live="polite">
