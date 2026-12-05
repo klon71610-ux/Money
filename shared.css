@@ -1677,6 +1677,34 @@ textarea:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   *,
   *::before,
+   
+/* HEADER — компактніший заголовок */
+
+.main-header h1 {
+  font-size: clamp(18px, 3.5vw, 23px);
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.main-header p {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 4px 0 0;
+  opacity: 0.75;
+}
+
+/* Мобільні пристрої */
+@media (max-width: 600px) {
+  .main-header h1 {
+    font-size: 18px;
+  }
+
+  .main-header p {
+    font-size: 11px;
+  }
+}
+
   *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
