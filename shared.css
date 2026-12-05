@@ -1644,3 +1644,158 @@ html[data-theme="pink"] h2,
 html[data-theme="pink"] h3 {
   color: #49313E;
 }
+/* =========================================
+   PERSONAL ACCOUNT — FEMININE DUSTY ROSE
+   Mobile: iPhone + Android
+   ========================================= */
+
+html[data-theme="pink"] body {
+  background: #E8C9D5;
+  color: #49313E;
+}
+
+/* Основна область особистого кабінету */
+html[data-theme="pink"] .account,
+html[data-theme="pink"] .account-container,
+html[data-theme="pink"] .account-content,
+html[data-theme="pink"] .account-page,
+html[data-theme="pink"] .personal-account,
+html[data-theme="pink"] main {
+  background-color: #E8C9D5;
+  color: #49313E;
+}
+
+/* Основні блоки та картки */
+html[data-theme="pink"] .account .card,
+html[data-theme="pink"] .account-container .card,
+html[data-theme="pink"] .account-content .card,
+html[data-theme="pink"] .account-page .card,
+html[data-theme="pink"] .personal-account .card,
+html[data-theme="pink"] .account-panel,
+html[data-theme="pink"] .profile-card,
+html[data-theme="pink"] .settings-card {
+  background: #C995AA;
+  color: #49313E;
+  border: 1px solid #B98299;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(91, 45, 67, 0.12);
+}
+
+/* Внутрішні темніші блоки */
+html[data-theme="pink"] .account .section,
+html[data-theme="pink"] .account .panel,
+html[data-theme="pink"] .account .widget,
+html[data-theme="pink"] .account .info-block,
+html[data-theme="pink"] .account .settings-section {
+  background: #B98299;
+  color: #49313E;
+  border-radius: 15px;
+}
+
+/* Заголовки та текст */
+html[data-theme="pink"] .account h1,
+html[data-theme="pink"] .account h2,
+html[data-theme="pink"] .account h3,
+html[data-theme="pink"] .account label,
+html[data-theme="pink"] .account p,
+html[data-theme="pink"] .account span {
+  color: #49313E;
+}
+
+/* Поля введення */
+html[data-theme="pink"] .account input,
+html[data-theme="pink"] .account select,
+html[data-theme="pink"] .account textarea {
+  background: #D9AFC0;
+  color: #49313E;
+  border: 1px solid #B98299;
+  border-radius: 12px;
+  min-height: 44px;
+}
+
+html[data-theme="pink"] .account input::placeholder,
+html[data-theme="pink"] .account textarea::placeholder {
+  color: #806174;
+}
+
+/* Кнопки */
+html[data-theme="pink"] .account button {
+  background: #AD6685;
+  color: #FFFFFF;
+  border: 1px solid #92516F;
+  border-radius: 13px;
+  min-height: 44px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+html[data-theme="pink"] .account button:hover {
+  background: #92516F;
+}
+
+/* Посилання */
+html[data-theme="pink"] .account a {
+  color: #75435D;
+}
+
+/* Таблиці */
+html[data-theme="pink"] .account table,
+html[data-theme="pink"] .account th,
+html[data-theme="pink"] .account td {
+  background-color: #C995AA;
+  color: #49313E;
+  border-color: #B98299;
+}
+
+/* Мобільна адаптація */
+@media (max-width: 768px) {
+  html[data-theme="pink"] body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  html[data-theme="pink"] .account,
+  html[data-theme="pink"] .account-container,
+  html[data-theme="pink"] .account-content,
+  html[data-theme="pink"] .account-page,
+  html[data-theme="pink"] .personal-account {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  html[data-theme="pink"] .account .card,
+  html[data-theme="pink"] .account-panel,
+  html[data-theme="pink"] .profile-card,
+  html[data-theme="pink"] .settings-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-radius: 16px;
+    padding: 15px;
+  }
+
+  html[data-theme="pink"] .account button {
+    min-height: 46px;
+    touch-action: manipulation;
+  }
+
+  html[data-theme="pink"] .account input,
+  html[data-theme="pink"] .account select,
+  html[data-theme="pink"] .account textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+}
+
+/* Безпечні зони iPhone */
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media (max-width: 768px) {
+    html[data-theme="pink"] .account {
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+  }
+}
