@@ -1715,13 +1715,13 @@ textarea:focus-visible {
 /* FOOTER — розмір шрифту у % */
 
 .app footer {
-  font-size: 85%;
+  font-size: 45%;
   line-height: 1.4;
   gap: 8px;
 }
 
 .app footer span {
-  font-size: 85%;
+  font-size: 44%;
   letter-spacing: 0.2px;
 }
 
