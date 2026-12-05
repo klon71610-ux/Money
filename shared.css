@@ -1869,3 +1869,35 @@ html[data-theme="pink"] #accountPanel .welcome-card .status-pill {
   color: #493541 !important;
   padding: 9px 14px;
 }
+
+/* FORCE PINK — PERSONAL ACCOUNT */
+
+html[data-theme="pink"] body #accountPanel .welcome-card {
+    background: #d19ab1 !important;
+    background-color: #d19ab1 !important;
+    background-image: none !important;
+
+    border: 2px solid #b97896 !important;
+    border-radius: 28px !important;
+
+    color: #493541 !important;
+    box-shadow: 0 12px 30px rgba(139, 76, 107, 0.16) !important;
+}
+
+html[data-theme="pink"] body #accountPanel .welcome-card #welcomeName {
+    color: #493541 !important;
+}
+
+html[data-theme="pink"] body #accountPanel .welcome-card #userEmail {
+    color: #79566a !important;
+}
+
+html[data-theme="pink"] body #accountPanel .welcome-card .section-label {
+    color: #945570 !important;
+}
+
+html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
+    background: #e9c5d5 !important;
+    color: #493541 !important;
+    border: 1px solid #bd829d !important;
+}
