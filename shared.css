@@ -1,1 +1,363 @@
 
+/* =========================================
+   OFFLINE SAVINGS — APPEARANCE PAGE
+   ОКРЕМА ВКЛАДКА ОФОРМЛЕННЯ
+   ========================================= */
+
+/* Основна навігація кабінету */
+.account-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+.account-tabs .account-tab {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.5px;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.account-tabs .account-tab:hover {
+  transform: translateY(-2px);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.account-tabs .account-tab.active {
+  background: linear-gradient(
+    135deg,
+    var(--accent-strong),
+    var(--accent)
+  );
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Заголовок сторінки */
+#appearancePage .section-heading {
+  margin-bottom: 22px;
+}
+
+#appearancePage .section-heading h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* Панелі оформлення */
+.appearance-panel,
+.palette-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.appearance-panel::before,
+.palette-panel::before {
+  content: "";
+  position: absolute;
+  top: -75px;
+  right: -65px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.appearance-panel > *,
+.palette-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Перемикач тем */
+#appearancePage .theme-switch {
+  width: fit-content;
+  margin: 20px 0;
+  padding: 10px 15px;
+  gap: 14px;
+  border-radius: 40px;
+  background: var(--input);
+  border: 1px solid var(--border);
+}
+
+#appearancePage .theme-switch .theme-dot {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#appearancePage .theme-switch .theme-dot.active {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 3px var(--panel),
+    0 0 0 5px var(--accent-strong),
+    0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+#appearancePage .theme-switch .theme-dot:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 5px;
+}
+
+/* Підписи тем */
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--input);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.theme-preview {
+  display: inline-block;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+}
+
+.military-preview {
+  background: linear-gradient(135deg, #78877d, #202923);
+}
+
+.pink-preview {
+  background: linear-gradient(135deg, #f5dce8, #b76d91);
+}
+
+/* Налаштування палітри */
+.palette-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.palette-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--input);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.palette-control span {
+  min-width: 0;
+}
+
+.palette-control input[type="color"] {
+  width: 44px;
+  height: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.palette-control input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+.palette-control input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 7px;
+}
+
+.palette-control input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 7px;
+}
+
+.palette-control input[type="color"]:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* Кнопка скидання палітри */
+#paletteReset {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.palette-note {
+  margin: 15px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--input);
+  line-height: 1.6;
+}
+
+/* Інформаційний блок синхронізації */
+#appearancePage .panel:last-child {
+  border-style: dashed;
+}
+
+#appearancePage .panel:last-child p {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* Палітра для рожевої теми.
+   Значення надходять із palette.js */
+html[data-theme="pink"] {
+  --panel: var(--surface, #fff9fc);
+  --panel-light: color-mix(
+    in srgb,
+    var(--surface, #ead9e2),
+    var(--accent, #b76d91) 9%
+  );
+  --accent-strong: var(--accent, #b76d91);
+  --input: var(--surface, #fff9fc);
+}
+
+html[data-theme="pink"] body {
+  background-color: var(--bg, #f0e3e9);
+  color: var(--text, #493541);
+}
+
+html[data-theme="pink"] .account-tabs .account-tab.active {
+  background: linear-gradient(
+    135deg,
+    var(--accent, #b76d91),
+    color-mix(
+      in srgb,
+      var(--accent, #b76d91),
+      #75425f 22%
+    )
+  );
+  color: #fff;
+}
+
+html[data-theme="pink"] #appearancePage .palette-control {
+  background: var(--surface, #fff9fc);
+  color: var(--text, #493541);
+}
+
+/* Фокус клавіатури */
+.account-tabs .account-tab:focus-visible,
+#paletteReset:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+/* Планшети */
+@media (max-width: 760px) {
+  .account-tabs {
+    gap: 8px;
+  }
+
+  .account-tabs .account-tab {
+    font-size: 10px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
+/* Телефони */
+@media (max-width: 520px) {
+  .account-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0 20px;
+  }
+
+  .account-tabs .account-tab {
+    min-height: 46px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  #appearancePage .panel {
+    padding: 17px;
+  }
+
+  #appearancePage .theme-switch .theme-dot {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .palette-controls {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .palette-control {
+    min-height: 62px;
+  }
+
+  .theme-options {
+    gap: 8px;
+  }
+
+  .theme-option {
+    flex: 1 1 120px;
+  }
+}
+
+/* Дуже вузькі екрани */
+@media (max-width: 360px) {
+  .account-tabs .account-tab {
+    font-size: 9px;
+    padding: 9px 4px;
+  }
+
+  #appearancePage .panel {
+    padding: 14px;
+  }
+
+  .palette-control {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+
