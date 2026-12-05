@@ -1,343 +1,269 @@
 
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#17251f">
-<title>OFFLINE SAVINGS SHARED</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  background: #101914;
-  color: #edf3ed;
-  font-family: Arial, sans-serif;
-}
-
-/* ПОВЕРНЕННЯ НА ГОЛОВНУ */
-
-.back-navigation {
-  display: flex;
-  justify-content: flex-start;
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  padding-top: 5px;
-}
-
-.back-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  min-height: 42px;
-  padding: 0 17px;
-
-  color: #e5e9e1;
-  background: linear-gradient(145deg, #526246, #303b30);
-
-  border: 1px solid #82916d;
-  border-radius: 25px;
-
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
-
-  text-decoration: none;
-  box-shadow: 0 3px 10px rgba(0,0,0,.3);
-
-  transition: .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.back-button:active {
-  transform: scale(.95);
-  background: #405b45;
-}
-
-.back-arrow {
-  font-size: 19px;
-  line-height: 1;
-}
-
-/* ОСНОВНИЙ КОНТЕЙНЕР */
-
-.container {
-  width: 100%;
-  max-width: 440px;
-  margin: 25px auto 35px;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.logo {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #c5d6c5;
-}
-
-.subtitle {
-  color: #899b8d;
-  font-size: 13px;
-  margin-top: 9px;
-}
-
-.panel {
-  background: #1b2921;
-  border: 1px solid #34483a;
-  border-radius: 16px;
-  padding: 22px;
-}
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.tab {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid #435b49;
-  border-radius: 9px;
-  background: #24352a;
-  color: #c6d3c8;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.tab.active {
-  background: #607d62;
-  color: white;
-}
-
-h2 {
-  font-size: 20px;
-  margin: 0 0 20px;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  color: #aab9ac;
-  margin: 15px 0 7px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 9px;
-  border: 1px solid #405646;
-  background: #111c15;
-  color: white;
-  font-size: 16px;
-  outline: none;
-}
-
-input:focus {
-  border-color: #8ca98d;
-}
-
-.primary {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  border: none;
-  border-radius: 9px;
-  background: #789779;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.secondary {
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border: 1px solid #506755;
-  border-radius: 9px;
-  background: transparent;
-  color: #d6e2d7;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.message {
-  display: none;
-  padding: 12px;
-  margin-top: 16px;
-  border-radius: 9px;
-  background: #293b2e;
-  color: #d9e9da;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.message.error {
-  background: #482b2b;
-  color: #ffdada;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.user-email {
-  color: #b9cfba;
-  overflow-wrap: anywhere;
-  margin-bottom: 18px;
-}
-
-/* МОБІЛЬНА АДАПТАЦІЯ */
-
-@media (max-width: 480px) {
-  body {
-    padding: 14px;
-  }
-
-  .container {
-    margin-top: 22px;
-  }
-
-  .logo {
-    font-size: 27px;
-  }
-
-  .panel {
-    padding: 18px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171d19">
+  <title>OFFLINE SAVINGS — Кабінет</title>
+  <link rel="stylesheet" href="./shared.css">
 </head>
-
 <body>
 
-<!-- КНОПКА ПОВЕРНЕННЯ -->
+<div class="app">
 
-<div class="back-navigation">
-  <a href="./index.html" class="back-button">
-    <span class="back-arrow">←</span>
-    <span>НА ГОЛОВНУ</span>
-  </a>
-</div>
+  <a href="./index.html" class="back-button">← НА ГОЛОВНУ</a>
 
-<div class="container">
+  <header class="main-header">
+    <div class="brand-mark">OS</div>
+    <div>
+      <h1>OFFLINE SAVINGS</h1>
+      <p>SHARED WALLET SYSTEM</p>
+    </div>
+    <span class="online-mark">● SYSTEM</span>
+  </header>
 
-  <div class="header">
-    <div class="logo">OFFLINE SAVINGS</div>
-    <div class="subtitle">SHARED WALLET SYSTEM</div>
-  </div>
+  <div id="message" class="message" role="status"></div>
 
-  <div class="panel">
+  <!-- АВТОРИЗАЦІЯ -->
+  <section id="authPanel" class="auth-panel">
+    <div class="tabs">
+      <button id="loginTab" class="tab active" type="button">ВХІД</button>
+      <button id="registerTab" class="tab" type="button">РЕЄСТРАЦІЯ</button>
+    </div>
 
-    <div id="authPanel">
+    <form id="loginForm">
+      <div class="section-label">ACCOUNT ACCESS</div>
+      <h2>Вхід до системи</h2>
 
-      <div class="tabs">
-        <button class="tab active" id="loginTab" type="button">
-          Вхід
-        </button>
+      <label for="loginEmail">Електронна пошта</label>
+      <input id="loginEmail" type="email" autocomplete="email" required>
 
-        <button class="tab" id="registerTab" type="button">
-          Реєстрація
+      <label for="loginPassword">Пароль</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+      <button class="primary-button" type="submit">УВІЙТИ</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <div class="section-label">NEW ACCOUNT</div>
+      <h2>Створити обліковий запис</h2>
+
+      <label for="registerName">Ім'я учасника</label>
+      <input id="registerName" type="text" maxlength="40" autocomplete="name" required>
+
+      <label for="registerEmail">Електронна пошта</label>
+      <input id="registerEmail" type="email" autocomplete="email" required>
+
+      <label for="registerPassword">Пароль</label>
+      <input id="registerPassword" type="password" minlength="8" autocomplete="new-password" required>
+
+      <button class="primary-button" type="submit">СТВОРИТИ АКАУНТ</button>
+    </form>
+  </section>
+
+  <!-- ОСОБИСТИЙ КАБІНЕТ -->
+  <main id="accountPanel" class="hidden">
+
+    <section class="welcome-card">
+      <div class="section-label">PERSONAL ACCOUNT</div>
+      <h2 id="welcomeName">Мій кабінет</h2>
+      <p id="userEmail" class="muted"></p>
+      <span class="status-pill">● АКАУНТ АКТИВНИЙ</span>
+    </section>
+
+    <nav class="account-tabs">
+      <button class="account-tab active" data-page="profilePage" type="button">ПРОФІЛЬ</button>
+      <button class="account-tab" data-page="walletPage" type="button">ГАМАНЕЦЬ</button>
+      <button class="account-tab" data-page="securityPage" type="button">БЕЗПЕКА</button>
+    </nav>
+
+    <!-- ПРОФІЛЬ -->
+    <section id="profilePage" class="page active">
+      <div class="section-heading">
+        <div class="section-label">USER INFORMATION</div>
+        <h2>Мій профіль</h2>
+      </div>
+
+      <div class="panel">
+        <label for="profileName">Ім'я учасника</label>
+        <input id="profileName" type="text" maxlength="40">
+
+        <label for="profileEmail">Електронна пошта</label>
+        <input id="profileEmail" type="email" disabled>
+
+        <button id="saveProfileButton" class="primary-button" type="button">
+          ЗБЕРЕГТИ ПРОФІЛЬ
         </button>
       </div>
 
-      <form id="loginForm">
-        <h2>Вхід до системи</h2>
+      <div class="panel">
+        <div class="section-label">ACCOUNT DETAILS</div>
+        <div class="detail-row">
+          <span>Статус</span>
+          <strong>Активний</strong>
+        </div>
+        <div class="detail-row">
+          <span>Дата реєстрації</span>
+          <strong id="createdDate">—</strong>
+        </div>
+        <div class="detail-row">
+          <span>ID користувача</span>
+          <strong id="userIdShort">—</strong>
+        </div>
+      </div>
+    </section>
 
-        <label for="loginEmail">Електронна пошта</label>
-        <input
-          id="loginEmail"
-          type="email"
-          autocomplete="email"
-          required
-        >
+    <!-- СПІЛЬНИЙ ГАМАНЕЦЬ -->
+    <section id="walletPage" class="page">
+      <div class="section-heading">
+        <div class="section-label">SHARED FINANCE</div>
+        <h2>Спільний гаманець</h2>
+      </div>
 
-        <label for="loginPassword">Пароль</label>
-        <input
-          id="loginPassword"
-          type="password"
-          autocomplete="current-password"
-          required
-        >
+      <div id="noWalletPanel" class="panel">
+        <h3>ПІДКЛЮЧЕННЯ ДО ГАМАНЦЯ</h3>
+        <p class="muted">Створи новий гаманець або приєднайся до вже існуючого.</p>
 
-        <button class="primary" type="submit">
-          УВІЙТИ
+        <label for="newWalletName">Назва гаманця</label>
+        <input id="newWalletName" type="text" maxlength="60" placeholder="Наприклад, Сімейний бюджет">
+
+        <button id="createWalletButton" class="primary-button" type="button">
+          + СТВОРИТИ ГАМАНЕЦЬ
         </button>
-      </form>
 
-      <form id="registerForm" class="hidden">
-        <h2>Створення облікового запису</h2>
+        <div class="separator"><span>АБО</span></div>
 
-        <label for="registerName">Ім'я учасника</label>
-        <input
-          id="registerName"
-          type="text"
-          maxlength="40"
-          autocomplete="name"
-          required
-        >
+        <label for="inviteCode">Код запрошення</label>
+        <input id="inviteCode" type="text" placeholder="Введи код запрошення" autocomplete="off">
 
-        <label for="registerEmail">Електронна пошта</label>
-        <input
-          id="registerEmail"
-          type="email"
-          autocomplete="email"
-          required
-        >
-
-        <label for="registerPassword">Пароль</label>
-        <input
-          id="registerPassword"
-          type="password"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
-
-        <button class="primary" type="submit">
-          ЗАРЕЄСТРУВАТИСЯ
+        <button id="joinWalletButton" class="secondary-button" type="button">
+          ПРИЄДНАТИСЯ ДО ГАМАНЦЯ
         </button>
-      </form>
+      </div>
 
-    </div>
+      <div id="walletPanel" class="hidden">
+        <div class="wallet-card">
+          <div class="section-label">SHARED WALLET</div>
+          <h2 id="walletName">Спільний гаманець</h2>
 
-    <div id="accountPanel" class="hidden">
-      <h2>Ви увійшли в систему</h2>
+          <div class="wallet-balance">
+            <span>ЗАГАЛЬНИЙ БАЛАНС UAH</span>
+            <strong id="balanceUAH">0,00 ₴</strong>
+          </div>
 
-      <div class="user-email" id="userEmail"></div>
+          <div class="wallet-balance secondary-balance">
+            <span>ЗАГАЛЬНИЙ БАЛАНС USD</span>
+            <strong id="balanceUSD">0,00 $</strong>
+          </div>
 
-      <p>
-        Авторизація успішна. Наступний етап —
-        створення або приєднання до спільного гаманця.
-      </p>
+          <p class="wallet-note">UAH та USD обліковуються окремо.</p>
+        </div>
 
-      <button class="secondary" id="logoutButton" type="button">
-        ВИЙТИ З АКАУНТА
-      </button>
-    </div>
+        <div class="panel">
+          <div class="section-label">MEMBERS</div>
+          <h3>УЧАСНИКИ ГАМАНЦЯ</h3>
+          <div id="membersList" class="members-list">Завантаження...</div>
+        </div>
 
-    <div id="message" class="message"></div>
+        <div class="panel">
+          <div class="section-label">INVITATION</div>
+          <h3>ЗАПРОСИТИ УЧАСНИКА</h3>
+          <p class="muted">Створи одноразове запрошення. Воно діє 24 години.</p>
+          <button id="createInviteButton" class="primary-button" type="button">
+            СТВОРИТИ ЗАПРОШЕННЯ
+          </button>
+          <div id="inviteResult" class="invite-result hidden">
+            <label>Посилання запрошення</label>
+            <input id="inviteLink" type="text" readonly>
+            <button id="copyInviteButton" class="secondary-button" type="button">КОПІЮВАТИ ПОСИЛАННЯ</button>
+            <div id="qrCode" class="qr-code"></div>
+            <p class="muted">Або передай код запрошення:</p>
+            <strong id="inviteToken" class="invite-token"></strong>
+          </div>
+        </div>
 
-  </div>
+        <div class="panel">
+          <div class="section-label">TRANSACTIONS</div>
+          <h3>ОПЕРАЦІЇ З КОШТАМИ</h3>
+
+          <label for="transactionType">Тип операції</label>
+          <select id="transactionType">
+            <option value="deposit">Поповнення</option>
+            <option value="withdrawal">Зняття</option>
+          </select>
+
+          <label for="transactionCurrency">Валюта</label>
+          <select id="transactionCurrency">
+            <option value="UAH">UAH — гривня</option>
+            <option value="USD">USD — долар</option>
+          </select>
+
+          <label for="transactionAmount">Сума</label>
+          <input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00">
+
+          <label for="transactionComment">Коментар</label>
+          <input id="transactionComment" type="text" maxlength="200" placeholder="Призначення операції">
+
+          <button id="saveTransactionButton" class="primary-button" type="button">
+            ЗБЕРЕГТИ ОПЕРАЦІЮ
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="section-label">HISTORY</div>
+          <h3>ІСТОРІЯ ОПЕРАЦІЙ</h3>
+          <div id="transactionsList" class="transactions-list">
+            <div class="empty-state">Операцій поки немає</div>
+          </div>
+        </div>
+
+        <button id="refreshWalletButton" class="secondary-button" type="button">
+          ОНОВИТИ ДАНІ
+        </button>
+      </div>
+    </section>
+
+    <!-- БЕЗПЕКА -->
+    <section id="securityPage" class="page">
+      <div class="section-heading">
+        <div class="section-label">SECURITY CENTER</div>
+        <h2>Безпека</h2>
+      </div>
+
+      <div class="panel">
+        <h3>ЗМІНА ПАРОЛЯ</h3>
+
+        <label for="newPassword">Новий пароль</label>
+        <input id="newPassword" type="password" minlength="8" autocomplete="new-password">
+
+        <label for="confirmPassword">Повторити пароль</label>
+        <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password">
+
+        <button id="changePasswordButton" class="primary-button" type="button">
+          ЗМІНИТИ ПАРОЛЬ
+        </button>
+      </div>
+
+      <div class="panel danger-panel">
+        <h3>ЗАВЕРШЕННЯ СЕАНСУ</h3>
+        <p class="muted">Вийти з облікового запису на цьому пристрої.</p>
+        <button id="logoutButton" class="danger-button" type="button">
+          ВИЙТИ З АКАУНТА
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>OFFLINE SAVINGS</span>
+    <span>SHARED SYSTEM</span>
+  </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="./supabase.js"></script>
 <script src="./shared-auth.js"></script>
 
