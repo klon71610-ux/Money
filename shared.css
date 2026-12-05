@@ -1905,16 +1905,38 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
 
 /* =========================================
    OFFLINE SAVINGS — FAMILY TREE
+   TWO COLUMN DESKTOP LAYOUT
    ========================================= */
 
-.family-tree-section {
+/* Контейнер двох колонок */
+#accountPanel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 22px;
+}
+
+/* Особистий кабінет — ліва колонка */
+#accountPanel > .welcome-card {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* Дерево — права колонка */
+#accountPanel > .family-tree-section {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
   width: 100%;
-  margin-top: 28px;
-  padding: 20px 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
   box-sizing: border-box;
   border-radius: 22px;
-  background: rgba(35, 35, 31, 0.94);
-  border: 1px solid rgba(190, 157, 91, 0.35);
+  background: #23231f;
+  border: 1px solid rgba(190,157,91,.35);
   overflow: hidden;
 }
 
@@ -1945,7 +1967,6 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
 .family-tree-stage {
   position: relative;
   width: 100%;
-  max-width: 520px;
   margin: 0 auto;
   aspect-ratio: 380 / 265;
   overflow: hidden;
@@ -1955,11 +1976,11 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
 
 .family-tree-background {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  position: absolute;
-  inset: 0;
 }
 
 .family-tree-members,
@@ -1986,7 +2007,7 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
   object-fit: cover;
   border-radius: 50%;
   border: 2px solid #c5a66a;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 2px 12px rgba(0,0,0,.65);
   background: #292820;
 }
 
@@ -2022,31 +2043,29 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
   line-height: 1.5;
 }
 
-@media (max-width: 480px) {
-  .family-tree-section {
-    padding: 16px 9px;
-    margin-top: 22px;
-    border-radius: 18px;
+/* Планшети та телефони */
+@media (max-width: 700px) {
+  #accountPanel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #accountPanel > .welcome-card,
+  #accountPanel > .family-tree-section {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #accountPanel > .family-tree-section {
+    padding: 16px 12px;
   }
 
   .family-tree-heading h3 {
     font-size: 20px;
   }
-
-  .family-tree-stage {
-    border-radius: 12px;
-  }
-
-  .family-tree-person {
-    width: 36px;
-  }
-
-  .family-tree-person span {
-    font-size: 8px;
-  }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .family-tree-person {
     width: 30px;
   }
