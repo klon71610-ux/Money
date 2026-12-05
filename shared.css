@@ -1731,3 +1731,25 @@ textarea:focus-visible {
     font-size: 46%;
   }
 }
+
+/* PROFILE — РОЖЕВА КНОПКА РЕДАГУВАННЯ */
+
+html[data-theme="pink"] #profileSummary #editProfileButton {
+  background: linear-gradient(135deg, #d98eae, #bd6d92);
+  color: #ffffff;
+  border: 1px solid #b9688e;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(183, 109, 145, 0.25);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-theme="pink"] #profileSummary #editProfileButton:hover {
+  background: linear-gradient(135deg, #e5a2bd, #c7789c);
+  box-shadow: 0 7px 18px rgba(183, 109, 145, 0.32);
+}
+
+html[data-theme="pink"] #profileSummary #editProfileButton:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 7px rgba(183, 109, 145, 0.2);
+}
