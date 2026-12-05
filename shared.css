@@ -1697,11 +1697,11 @@ textarea:focus-visible {
 /* Мобільні пристрої */
 @media (max-width: 600px) {
   .main-header h1 {
-    font-size: 18px;
+    font-size: 10%;
   }
 
   .main-header p {
-    font-size: 11px;
+    font-size: 10%;
   }
 }
 
