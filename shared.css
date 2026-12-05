@@ -1711,3 +1711,23 @@ textarea:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* FOOTER — розмір шрифту у % */
+
+.app footer {
+  font-size: 85%;
+  line-height: 1.4;
+  gap: 8px;
+}
+
+.app footer span {
+  font-size: 85%;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 600px) {
+  .app footer,
+  .app footer span {
+    font-size: 40%;
+  }
+}
