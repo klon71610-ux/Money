@@ -1,20 +1,33 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="military">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#171d19">
+  <meta name="color-scheme" content="dark light">
   <title>OFFLINE SAVINGS — Кабінет</title>
   <link rel="stylesheet" href="./shared.css">
-</head>
-<body>
 
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem("offline_savings_theme_v1");
+        document.documentElement.dataset.theme =
+          theme === "pink" ? "pink" : "military";
+      } catch (error) {
+        document.documentElement.dataset.theme = "military";
+      }
+    })();
+  </script>
+</head>
+
+<body>
 <div class="app">
 
- <button class="back-button" type="button" onclick="window.location.href='./index.html'">
-  ← НА ГОЛОВНУ
-</button> 
+  <button id="backHomeButton" class="back-button" type="button">
+    ← НА ГОЛОВНУ
+  </button>
 
   <header class="main-header">
     <div class="brand-mark">OS</div>
@@ -76,7 +89,6 @@
       <span class="status-pill">● АКАУНТ АКТИВНИЙ</span>
     </section>
 
-    <!-- НАВІГАЦІЯ -->
     <nav class="account-tabs">
       <button class="account-tab active" data-page="profilePage" type="button">ПРОФІЛЬ</button>
       <button class="account-tab" data-page="walletPage" type="button">ГАМАНЕЦЬ</button>
@@ -91,9 +103,60 @@
         <h2>Мій профіль</h2>
       </div>
 
+      <!-- ТЕМИ -->
+      <div class="panel theme-panel">
+
+        <div class="section-label">INTERFACE DESIGN</div>
+        <h3>ОФОРМЛЕННЯ ДОДАТКА</h3>
+        <p class="muted">Обери кольорову тему для всього OFFLINE SAVINGS.</p>
+
+        <div class="theme-switcher">
+
+          <button
+            type="button"
+            class="theme-option"
+            data-theme-choice="military"
+            id="militaryThemeButton"
+            aria-pressed="true">
+
+            <span class="theme-preview military-preview">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+
+            <strong>ЧОЛОВІЧА</strong>
+            <small>Оливкова · графітова</small>
+          </button>
+
+          <button
+            type="button"
+            class="theme-option"
+            data-theme-choice="pink"
+            id="pinkThemeButton"
+            aria-pressed="false">
+
+            <span class="theme-preview pink-preview">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+
+            <strong>ЖІНОЧА</strong>
+            <small>Пудрова · рожева</small>
+          </button>
+
+        </div>
+
+        <p id="themeStatus" class="muted" aria-live="polite">
+          Обрана тема зберігається автоматично.
+        </p>
+
+      </div>
+
+      <!-- ДАНІ ПРОФІЛЮ -->
       <div class="panel">
 
-        <!-- КОМПАКТНИЙ ПРОФІЛЬ -->
         <div id="profileSummary" class="profile-summary hidden">
 
           <div class="detail-row">
@@ -106,35 +169,21 @@
             <strong id="profileEmailDisplay">—</strong>
           </div>
 
-          <button
-            id="editProfileButton"
-            class="secondary-button"
-            type="button">
+          <button id="editProfileButton" class="secondary-button" type="button">
             РЕДАГУВАТИ
           </button>
 
         </div>
 
-        <!-- ФОРМА РЕДАГУВАННЯ -->
         <div id="profileEditForm">
 
           <label for="profileName">Ім'я учасника</label>
-          <input
-            id="profileName"
-            type="text"
-            maxlength="40"
-            placeholder="Введи ім'я">
+          <input id="profileName" type="text" maxlength="40" placeholder="Введи ім'я">
 
           <label for="profileEmail">Електронна пошта</label>
-          <input
-            id="profileEmail"
-            type="email"
-            disabled>
+          <input id="profileEmail" type="email" disabled>
 
-          <button
-            id="saveProfileButton"
-            class="primary-button"
-            type="button">
+          <button id="saveProfileButton" class="primary-button" type="button">
             ЗБЕРЕГТИ ПРОФІЛЬ
           </button>
 
@@ -333,4 +382,3 @@
 
 </body>
 </html>
-
