@@ -1,56 +1,81 @@
 
+"use strict";
+
+/* =========================================
+   OFFLINE SAVINGS — SERVICE WORKER
+   VERSION 8
+   ========================================= */
+
 const CACHE_NAME = "offline-savings-v8";
 
 const APP_FILES = [
   "./",
   "./index.html",
-  "./style.css",
-  "./script.js",
   "./shared.html",
+  "./style.css",
   "./shared.css",
+  "./palette.js",
+  "./script.js",
   "./shared-auth.js",
   "./supabase.js",
   "./manifest.json"
 ];
 
-// Встановлення та кешування файлів
+/* =========================================
+   INSTALL — КЕШУВАННЯ ФАЙЛІВ
+   ========================================= */
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
       await Promise.all(
         APP_FILES.map(async (file) => {
           try {
             await cache.add(file);
           } catch (error) {
-            console.warn("Не вдалося кешувати:", file);
+            console.warn(
+              "Не вдалося кешувати файл:",
+              file,
+              error
+            );
           }
         })
       );
-    })
-  );
 
-  self.skipWaiting();
+      await self.skipWaiting();
+    })()
+  );
 });
 
-// Очищення старого кешу
+/* =========================================
+   ACTIVATE — ОЧИЩЕННЯ СТАРОГО КЕШУ
+   ========================================= */
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) =>
-            key.startsWith("offline-savings-") &&
-            key !== CACHE_NAME
-          )
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
+    (async () => {
+      const cacheNames = await caches.keys();
 
-  self.clients.claim();
+      await Promise.all(
+        cacheNames
+          .filter((name) =>
+            name.startsWith("offline-savings-") &&
+            name !== CACHE_NAME
+          )
+          .map((name) => caches.delete(name))
+      );
+
+      await self.clients.claim();
+    })()
+  );
 });
 
-// Робота без інтернету
+/* =========================================
+   FETCH — ОБРОБКА ЗАПИТІВ
+   ========================================= */
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
 
@@ -58,55 +83,113 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Зовнішні запити, зокрема НБУ, не перехоплюємо
+  // Не перехоплюємо сторонні запити:
+  // Supabase API, курси валют та інші сервіси.
   if (url.origin !== self.location.origin) return;
 
-  // Для HTML спочатку пробуємо мережу
+  /* =====================================
+     HTML — СПОЧАТКУ МЕРЕЖА
+     ===================================== */
+
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put("./index.html", copy);
-          });
+        try {
+          const response = await fetch(request);
+
+          if (response && response.ok) {
+            const cacheKey =
+              url.pathname.endsWith("/")
+                ? url.pathname
+                : url.pathname;
+
+            await cache.put(
+              cacheKey,
+              response.clone()
+            );
+          }
 
           return response;
-        })
-        .catch(async () => {
-          return (
-            await caches.match("./index.html") ||
-            await caches.match("./")
+
+        } catch (error) {
+          // Спочатку шукаємо саме запитану сторінку.
+          const cachedPage = await caches.match(
+            url.pathname
           );
-        })
+
+          if (cachedPage) return cachedPage;
+
+          // Якщо офлайн і запитана сторінка — кабінет.
+          if (url.pathname.endsWith("/shared.html")) {
+            const sharedPage = await caches.match(
+              "./shared.html"
+            );
+
+            if (sharedPage) return sharedPage;
+          }
+
+          // Для головної сторінки.
+          const homePage =
+            await caches.match("./index.html") ||
+            await caches.match("./");
+
+          if (homePage) return homePage;
+
+          return new Response(
+            "OFFLINE SAVINGS: сторінка недоступна без інтернету.",
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "text/plain; charset=utf-8"
+              }
+            }
+          );
+        }
+      })()
     );
 
     return;
   }
 
-  // Для CSS, JS та інших файлів — спочатку кеш
+  /* =====================================
+     CSS / JS / ЗОБРАЖЕННЯ — CACHE FIRST
+     ===================================== */
+
   event.respondWith(
-    caches.match(request).then(async (cached) => {
-      if (cached) return cached;
+    (async () => {
+      const cachedResponse = await caches.match(request);
+
+      if (cachedResponse) {
+        return cachedResponse;
+      }
 
       try {
         const response = await fetch(request);
 
-        if (response.ok) {
+        if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put(request, response.clone());
+
+          await cache.put(
+            request,
+            response.clone()
+          );
         }
 
         return response;
+
       } catch (error) {
-        return new Response("Немає підключення до інтернету", {
-          status: 503,
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8"
+        return new Response(
+          "Немає підключення до інтернету.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
           }
-        });
+        );
       }
-    })
+    })()
   );
 });
