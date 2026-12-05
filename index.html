@@ -1,29 +1,38 @@
+
 <!doctype html>
 <html lang="uk" data-theme="pink">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#202923">
+
+  <meta name="theme-color" content="#713d5b">
   <meta name="description" content="OFFLINE SAVINGS — особистий фінансовий простір для заощаджень, цілей і витрат.">
   <meta name="application-name" content="OFFLINE SAVINGS">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <title>OFFLINE SAVINGS — особистий кабінет</title>
+
   <link rel="manifest" href="./manifest.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
+
 <body>
   <main class="app">
+
+    <!-- HEADER -->
     <header class="header">
+
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">OS</div>
         <div>
@@ -31,110 +40,889 @@
           <p>Твій простір фінансової рівноваги</p>
         </div>
       </div>
+
       <div class="header-actions">
-        <div class="theme-switch" role="group" aria-label="Вибір оформлення">
-          <button class="theme-dot theme-dot-military active" type="button" data-theme-choice="military" aria-label="Графітова тема" title="Графітова тема"></button>
-          <button class="theme-dot theme-dot-pink" type="button" data-theme-choice="pink" aria-label="Рожева тема" title="Рожева тема"></button>
+
+        <!-- ВИБІР ТЕМИ ТА ПАЛІТРА -->
+        <div class="theme-controls">
+
+          <div class="theme-switch" role="group" aria-label="Вибір оформлення">
+
+            <button
+              class="theme-dot theme-dot-military"
+              type="button"
+              data-theme-choice="military"
+              aria-label="Графітова тема"
+              title="Графітова тема">
+            </button>
+
+            <button
+              class="theme-dot theme-dot-pink"
+              type="button"
+              data-theme-choice="pink"
+              aria-label="Жіноча тема"
+              title="Жіноча тема">
+            </button>
+
+          </div>
+
+          <button
+            class="palette-toggle"
+            id="paletteToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="themePalette">
+
+            ✦ Моя палітра
+
+          </button>
+
+          <!-- КОЛЬОРОВА ПАЛІТРА -->
+          <div class="theme-palette hidden" id="themePalette">
+
+            <div class="palette-heading">
+              <span class="palette-decoration">✦</span>
+              <h3>Моя кольорова палітра</h3>
+              <p>Створи власний настрій простору</p>
+            </div>
+
+            <label class="palette-color-row">
+              <span>Фон сторінки</span>
+              <input
+                type="color"
+                id="customBg"
+                value="#f0e3e9">
+            </label>
+
+            <label class="palette-color-row">
+              <span>Колір блоків</span>
+              <input
+                type="color"
+                id="customSurface"
+                value="#ead9e2">
+            </label>
+
+            <label class="palette-color-row">
+              <span>Колір кнопок</span>
+              <input
+                type="color"
+                id="customAccent"
+                value="#b76d91">
+            </label>
+
+            <label class="palette-color-row">
+              <span>Колір тексту</span>
+              <input
+                type="color"
+                id="customText"
+                value="#493541">
+            </label>
+
+            <button
+              type="button"
+              class="palette-reset"
+              id="resetPalette">
+
+              ↺ Повернути стандартні кольори
+
+            </button>
+
+          </div>
         </div>
-        <a class="shared-login-icon" href="./shared.html" aria-label="Спільний кабінет" title="Спільний кабінет">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+
+        <!-- СПІЛЬНИЙ КАБІНЕТ -->
+        <a
+          class="shared-login-icon"
+          href="./shared.html"
+          aria-label="Спільний кабінет"
+          title="Спільний кабінет">
+
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+
+          </svg>
+
         </a>
+
       </div>
     </header>
 
-    <div class="system-status"><i></i><span>Особистий фінансовий простір</span><span class="status-separator">·</span><span>Дані зберігаються на цьому пристрої</span></div>
+    <!-- СТАТУС -->
+    <div class="system-status">
+      <i></i>
+      <span>Особистий фінансовий простір</span>
+      <span class="status-separator">·</span>
+      <span>Дані зберігаються на цьому пристрої</span>
+    </div>
 
+    <!-- НАВІГАЦІЯ -->
     <nav class="tabs" aria-label="Розділи">
-      <button class="tab active" type="button" data-tab="dashboard">ОГЛЯД</button>
-      <button class="tab" type="button" data-tab="goals">ЦІЛІ</button>
-      <button class="tab" type="button" data-tab="expenses">ВИТРАТИ</button>
-      <button class="tab" type="button" data-tab="apartment">ДІМ</button>
-      <button class="tab" type="button" data-tab="history">ІСТОРІЯ</button>
+
+      <button class="tab active" type="button" data-tab="dashboard">
+        ОГЛЯД
+      </button>
+
+      <button class="tab" type="button" data-tab="goals">
+        ЦІЛІ
+      </button>
+
+      <button class="tab" type="button" data-tab="expenses">
+        ВИТРАТИ
+      </button>
+
+      <button class="tab" type="button" data-tab="apartment">
+        ДІМ
+      </button>
+
+      <button class="tab" type="button" data-tab="history">
+        ІСТОРІЯ
+      </button>
+
     </nav>
 
+    <!-- ==================================
+         ОГЛЯД
+    =================================== -->
     <section class="page active" id="dashboard">
-      <div class="heading"><div><div class="overline">PERSONAL FINANCE</div><h2>Твій фінансовий огляд</h2></div><span class="tag">ОСОБИСТИЙ</span></div>
+
+      <div class="heading">
+        <div>
+          <div class="overline">PERSONAL FINANCE</div>
+          <h2>Твій фінансовий огляд</h2>
+        </div>
+
+        <span class="tag">ОСОБИСТИЙ</span>
+      </div>
+
       <section class="capital-card">
-        <div class="card-top"><span class="card-symbol">✦</span><span class="capital-label">ЗАГАЛЬНИЙ КАПІТАЛ</span></div>
-        <div class="capital-value" id="totalCapital">0,00 $</div>
-        <div class="rate-row"><span>Курс USD / UAH</span><strong id="exchangeRate">Завантаження…</strong></div>
+
+        <div class="card-top">
+          <span class="card-symbol">✦</span>
+          <span class="capital-label">ЗАГАЛЬНИЙ КАПІТАЛ</span>
+        </div>
+
+        <div class="capital-value" id="totalCapital">
+          0,00 $
+        </div>
+
+        <div class="rate-row">
+          <span>Курс USD / UAH</span>
+          <strong id="exchangeRate">Завантаження…</strong>
+        </div>
+
       </section>
+
       <div class="balance-grid">
-        <button class="balance-card" id="openUahBalance" type="button"><span>ГРИВНЕВИЙ БАЛАНС</span><strong id="uahBalance">0,00 ₴</strong><small>Натисни для операцій</small></button>
-        <button class="balance-card" id="openUsdBalance" type="button"><span>ДОЛАРОВИЙ БАЛАНС</span><strong id="usdBalance">0,00 $</strong><small>Натисни для операцій</small></button>
-      </div>
-      <section class="panel"><div class="panel-heading"><div><div class="overline">SAVING PLAN</div><h3>Мої фінансові цілі</h3></div><button class="button button-main" id="newGoal" type="button">＋ НОВА ЦІЛЬ</button></div><div id="goalsList" class="goal-list"></div></section>
-    </section>
 
-    <section class="page" id="goals">
-      <div class="heading"><div><div class="overline">YOUR FUTURE</div><h2>Фінансові цілі</h2></div></div>
-      <section class="panel"><div class="panel-heading"><h3>Мої цілі та накопичення</h3><button class="button button-main" id="newGoalGoals" type="button">＋ СТВОРИТИ ЦІЛЬ</button></div><p class="empty">Усі цілі та прогрес відображаються на вкладці «Огляд».</p></section>
-    </section>
+        <button class="balance-card" id="openUahBalance" type="button">
+          <span>ГРИВНЕВИЙ БАЛАНС</span>
+          <strong id="uahBalance">0,00 ₴</strong>
+          <small>Натисни для операцій</small>
+        </button>
 
-    <section class="page" id="expenses">
-      <div class="heading"><div><div class="overline">SPENDING CONTROL</div><h2>Облік витрат</h2></div></div>
-      <div class="stats-grid">
-        <div class="stat-card"><span>СЬОГОДНІ</span><strong id="expenseToday">0,00 ₴</strong></div>
-        <div class="stat-card"><span>ЗА МІСЯЦЬ</span><strong id="expenseMonth">0,00 ₴</strong></div>
-        <div class="stat-card"><span>ЗА РІК</span><strong id="expenseYear">0,00 ₴</strong></div>
+        <button class="balance-card" id="openUsdBalance" type="button">
+          <span>ДОЛАРОВИЙ БАЛАНС</span>
+          <strong id="usdBalance">0,00 $</strong>
+          <small>Натисни для операцій</small>
+        </button>
+
       </div>
+
       <section class="panel">
-        <div class="overline">NEW EXPENSE</div><h3>Додати витрату</h3>
-        <form id="expenseForm" class="form-grid">
-          <input type="hidden" id="expenseId">
-          <label class="field full-field">Назва витрати<input id="expenseTitle" type="text" maxlength="120" placeholder="Наприклад, продукти" required></label>
-          <label class="field">Категорія<select id="expenseCategory" required><option value="Продукти">Продукти</option><option value="Транспорт">Транспорт</option><option value="Житло">Житло та комунальні</option><option value="Здоров'я">Здоров'я</option><option value="Покупки">Покупки</option><option value="Дозвілля">Дозвілля</option><option value="Інше">Інше</option></select></label>
-          <label class="field">Сума, ₴<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
-          <label class="field">Дата<input id="expenseDate" type="date" required></label>
-          <label class="field full-field">Коментар<textarea id="expenseComment" rows="2" maxlength="500" placeholder="Необов'язково"></textarea></label>
-          <button class="button button-main full" type="submit">ЗБЕРЕГТИ ВИТРАТУ</button>
-        </form>
+
+        <div class="panel-heading">
+
+          <div>
+            <div class="overline">SAVING PLAN</div>
+            <h3>Мої фінансові цілі</h3>
+          </div>
+
+          <button class="button button-main" id="newGoal" type="button">
+            ＋ НОВА ЦІЛЬ
+          </button>
+
+        </div>
+
+        <div id="goalsList" class="goal-list"></div>
+
       </section>
-      <section class="panel"><div class="panel-heading"><h3>Історія витрат</h3><label class="month">Місяць <input id="expenseMonthFilter" type="month"></label></div><div id="expensesList"></div></section>
+
     </section>
 
+    <!-- ==================================
+         ЦІЛІ
+    =================================== -->
+    <section class="page" id="goals">
+
+      <div class="heading">
+        <div>
+          <div class="overline">YOUR FUTURE</div>
+          <h2>Фінансові цілі</h2>
+        </div>
+      </div>
+
+      <section class="panel">
+
+        <div class="panel-heading">
+
+          <h3>Мої цілі та накопичення</h3>
+
+          <button
+            class="button button-main"
+            id="newGoalGoals"
+            type="button">
+
+            ＋ СТВОРИТИ ЦІЛЬ
+
+          </button>
+
+        </div>
+
+        <p class="empty">
+          Усі цілі та прогрес відображаються на вкладці «Огляд».
+        </p>
+
+      </section>
+
+    </section>
+
+    <!-- ==================================
+         ВИТРАТИ
+    =================================== -->
+    <section class="page" id="expenses">
+
+      <div class="heading">
+        <div>
+          <div class="overline">SPENDING CONTROL</div>
+          <h2>Облік витрат</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>СЬОГОДНІ</span>
+          <strong id="expenseToday">0,00 ₴</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ЗА МІСЯЦЬ</span>
+          <strong id="expenseMonth">0,00 ₴</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>ЗА РІК</span>
+          <strong id="expenseYear">0,00 ₴</strong>
+        </div>
+
+      </div>
+
+      <section class="panel">
+
+        <div class="overline">NEW EXPENSE</div>
+        <h3>Додати витрату</h3>
+
+        <form id="expenseForm" class="form-grid">
+
+          <input type="hidden" id="expenseId">
+
+          <label class="field full-field">
+            Назва витрати
+            <input
+              id="expenseTitle"
+              type="text"
+              maxlength="120"
+              placeholder="Наприклад, продукти"
+              required>
+          </label>
+
+          <label class="field">
+            Категорія
+
+            <select id="expenseCategory" required>
+              <option value="Продукти">Продукти</option>
+              <option value="Транспорт">Транспорт</option>
+              <option value="Житло">Житло та комунальні</option>
+              <option value="Здоров'я">Здоров'я</option>
+              <option value="Покупки">Покупки</option>
+              <option value="Дозвілля">Дозвілля</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Сума, ₴
+            <input
+              id="expenseAmount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required>
+          </label>
+
+          <label class="field">
+            Дата
+            <input id="expenseDate" type="date" required>
+          </label>
+
+          <label class="field full-field">
+            Коментар
+            <textarea
+              id="expenseComment"
+              rows="2"
+              maxlength="500"
+              placeholder="Необов'язково"></textarea>
+          </label>
+
+          <button class="button button-main full" type="submit">
+            ЗБЕРЕГТИ ВИТРАТУ
+          </button>
+
+        </form>
+
+      </section>
+
+      <section class="panel">
+
+        <div class="panel-heading">
+
+          <h3>Історія витрат</h3>
+
+          <label class="month">
+            Місяць
+            <input id="expenseMonthFilter" type="month">
+          </label>
+
+        </div>
+
+        <div id="expensesList"></div>
+
+      </section>
+
+    </section>
+
+    <!-- ==================================
+         ДІМ
+    =================================== -->
     <section class="page" id="apartment">
-      <div class="heading"><div><div class="overline">HOME BUDGET</div><h2>Витрати на дім</h2></div></div>
-      <section class="panel"><div class="panel-heading"><h3>Поточний місяць</h3><strong id="apartmentTotal">0,00 ₴</strong></div><form id="apartmentForm" class="form-grid"><input type="hidden" id="apartmentId"><label class="field">Категорія<select id="apartmentCategory"><option value="Квартира">Оренда / квартира</option><option value="Комунальні">Комунальні</option><option value="Побут">Побут</option><option value="Ремонт">Ремонт</option><option value="Інше">Інше</option></select></label><label class="field">Сума, ₴<input id="apartmentAmount" type="number" min="0.01" step="0.01" required></label><label class="field">Дата<input id="apartmentDate" type="date" required></label><label class="field full-field">Коментар<input id="apartmentComment" type="text" maxlength="300" placeholder="Необов'язково"></label><button class="button button-main full" type="submit">ДОДАТИ ЗАПИС</button></form></section>
-      <section class="panel"><div class="panel-heading"><h3>Історія витрат на дім</h3><label class="month">Місяць <input id="apartmentMonth" type="month"></label></div><div id="apartmentList"></div></section>
+
+      <div class="heading">
+        <div>
+          <div class="overline">HOME BUDGET</div>
+          <h2>Витрати на дім</h2>
+        </div>
+      </div>
+
+      <section class="panel">
+
+        <div class="panel-heading">
+          <h3>Поточний місяць</h3>
+          <strong id="apartmentTotal">0,00 ₴</strong>
+        </div>
+
+        <form id="apartmentForm" class="form-grid">
+
+          <input type="hidden" id="apartmentId">
+
+          <label class="field">
+            Категорія
+
+            <select id="apartmentCategory">
+              <option value="Квартира">Оренда / квартира</option>
+              <option value="Комунальні">Комунальні</option>
+              <option value="Побут">Побут</option>
+              <option value="Ремонт">Ремонт</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Сума, ₴
+            <input
+              id="apartmentAmount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required>
+          </label>
+
+          <label class="field">
+            Дата
+            <input id="apartmentDate" type="date" required>
+          </label>
+
+          <label class="field full-field">
+            Коментар
+            <input
+              id="apartmentComment"
+              type="text"
+              maxlength="300"
+              placeholder="Необов'язково">
+          </label>
+
+          <button class="button button-main full" type="submit">
+            ДОДАТИ ЗАПИС
+          </button>
+
+        </form>
+
+      </section>
+
+      <section class="panel">
+
+        <div class="panel-heading">
+
+          <h3>Історія витрат на дім</h3>
+
+          <label class="month">
+            Місяць
+            <input id="apartmentMonth" type="month">
+          </label>
+
+        </div>
+
+        <div id="apartmentList"></div>
+
+      </section>
+
     </section>
 
+    <!-- ==================================
+         ІСТОРІЯ
+    =================================== -->
     <section class="page" id="history">
-      <div class="heading"><div><div class="overline">ACTIVITY</div><h2>Історія операцій</h2></div></div>
-      <section class="panel"><h3>Останні операції</h3><div id="historyList"></div></section>
+
+      <div class="heading">
+        <div>
+          <div class="overline">ACTIVITY</div>
+          <h2>Історія операцій</h2>
+        </div>
+      </div>
+
+      <section class="panel">
+
+        <h3>Останні операції</h3>
+        <div id="historyList"></div>
+
+      </section>
+
     </section>
 
-    <footer class="app-footer"><span>OFFLINE SAVINGS</span><span>Фінанси під контролем</span></footer>
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>OFFLINE SAVINGS</span>
+      <span>Фінанси під контролем</span>
+    </footer>
+
   </main>
 
-  <div class="modal hidden" id="balanceModal" role="dialog" aria-modal="true" aria-labelledby="balanceModalTitle"><div class="modal-box"><div class="modal-heading"><h2 id="balanceModalTitle">ОПЕРАЦІЇ З БАЛАНСОМ</h2><button class="close" type="button" data-close="balanceModal" aria-label="Закрити">×</button></div><div class="balance-current"><span>ПОТОЧНИЙ БАЛАНС</span><strong id="balanceModalCurrent">0,00</strong></div><form id="balanceForm" class="form-grid"><input type="hidden" id="balanceCurrency"><label class="field full-field">Тип операції<select id="balanceAction"><option value="add">Поповнення</option><option value="take">Зняття</option></select></label><label class="field full-field"><span id="balanceAmountLabel">Сума</span><input id="balanceAmount" type="number" min="0.01" step="0.01" required></label><button class="button button-main full" type="submit">ПІДТВЕРДИТИ</button></form></div></div>
+  <!-- ==================================
+       МОДАЛЬНЕ ВІКНО БАЛАНСУ
+  =================================== -->
+  <div
+    class="modal hidden"
+    id="balanceModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="balanceModalTitle">
 
-  <div class="modal hidden" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle"><div class="modal-box"><div class="modal-heading"><h2 id="goalModalTitle">НОВА ЦІЛЬ</h2><button class="close" type="button" data-close="goalModal" aria-label="Закрити">×</button></div><form id="goalForm" class="form-grid"><input type="hidden" id="goalId"><label class="field full-field">Назва цілі<input id="goalName" type="text" maxlength="100" placeholder="Наприклад, подорож" required></label><label class="field full-field">Цільова сума, ₴<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><button class="button button-main full" type="submit">ЗБЕРЕГТИ ЦІЛЬ</button></form></div></div>
+    <div class="modal-box">
 
-  <div class="modal hidden" id="moneyModal" role="dialog" aria-modal="true" aria-labelledby="moneyModalTitle"><div class="modal-box"><div class="modal-heading"><h2 id="moneyModalTitle">ОПЕРАЦІЯ З ЦІЛЛЮ</h2><button class="close" type="button" data-close="moneyModal" aria-label="Закрити">×</button></div><form id="moneyForm" class="form-grid"><input type="hidden" id="moneyGoalId"><input type="hidden" id="moneyAction"><label class="field full-field">Сума, ₴<input id="moneyAmount" type="number" min="0.01" step="0.01" required></label><button class="button button-main full" type="submit">ПІДТВЕРДИТИ</button></form></div></div>
+      <div class="modal-heading">
 
+        <h2 id="balanceModalTitle">ОПЕРАЦІЇ З БАЛАНСОМ</h2>
+
+        <button
+          class="close"
+          type="button"
+          data-close="balanceModal"
+          aria-label="Закрити">
+
+          ×
+
+        </button>
+
+      </div>
+
+      <div class="balance-current">
+        <span>ПОТОЧНИЙ БАЛАНС</span>
+        <strong id="balanceModalCurrent">0,00</strong>
+      </div>
+
+      <form id="balanceForm" class="form-grid">
+
+        <input type="hidden" id="balanceCurrency">
+
+        <label class="field full-field">
+          Тип операції
+
+          <select id="balanceAction">
+            <option value="add">Поповнення</option>
+            <option value="take">Зняття</option>
+          </select>
+        </label>
+
+        <label class="field full-field">
+          <span id="balanceAmountLabel">Сума</span>
+
+          <input
+            id="balanceAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required>
+        </label>
+
+        <button class="button button-main full" type="submit">
+          ПІДТВЕРДИТИ
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==================================
+       МОДАЛЬНЕ ВІКНО ЦІЛІ
+  =================================== -->
+  <div
+    class="modal hidden"
+    id="goalModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="goalModalTitle">
+
+    <div class="modal-box">
+
+      <div class="modal-heading">
+
+        <h2 id="goalModalTitle">НОВА ЦІЛЬ</h2>
+
+        <button
+          class="close"
+          type="button"
+          data-close="goalModal"
+          aria-label="Закрити">
+
+          ×
+
+        </button>
+
+      </div>
+
+      <form id="goalForm" class="form-grid">
+
+        <input type="hidden" id="goalId">
+
+        <label class="field full-field">
+          Назва цілі
+
+          <input
+            id="goalName"
+            type="text"
+            maxlength="100"
+            placeholder="Наприклад, подорож"
+            required>
+        </label>
+
+        <label class="field full-field">
+          Цільова сума, ₴
+
+          <input
+            id="goalTarget"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required>
+        </label>
+
+        <button class="button button-main full" type="submit">
+          ЗБЕРЕГТИ ЦІЛЬ
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==================================
+       МОДАЛЬНЕ ВІКНО ОПЕРАЦІЇ З ЦІЛЛЮ
+  =================================== -->
+  <div
+    class="modal hidden"
+    id="moneyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="moneyModalTitle">
+
+    <div class="modal-box">
+
+      <div class="modal-heading">
+
+        <h2 id="moneyModalTitle">ОПЕРАЦІЯ З ЦІЛЛЮ</h2>
+
+        <button
+          class="close"
+          type="button"
+          data-close="moneyModal"
+          aria-label="Закрити">
+
+          ×
+
+        </button>
+
+      </div>
+
+      <form id="moneyForm" class="form-grid">
+
+        <input type="hidden" id="moneyGoalId">
+        <input type="hidden" id="moneyAction">
+
+        <label class="field full-field">
+          Сума, ₴
+
+          <input
+            id="moneyAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required>
+        </label>
+
+        <button class="button button-main full" type="submit">
+          ПІДТВЕРДИТИ
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==================================
+       ТЕМИ, ПАЛІТРА ТА PWA
+  =================================== -->
   <script>
     (() => {
       const root = document.documentElement;
-      const saved = localStorage.getItem('offline_savings_theme_v1');
-      if (saved === 'pink' || saved === 'military') root.dataset.theme = saved;
-      const update = () => document.querySelectorAll('[data-theme-choice]').forEach(btn => {
-        const active = btn.dataset.themeChoice === root.dataset.theme;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', String(active));
+
+      const THEME_KEY = "offline_savings_theme_v1";
+      const PALETTE_KEY = "offline_savings_custom_palette_v1";
+
+      const defaults = {
+        customBg: "#f0e3e9",
+        customSurface: "#ead9e2",
+        customAccent: "#b76d91",
+        customText: "#493541"
+      };
+
+      const variables = {
+        customBg: "--bg",
+        customSurface: "--surface",
+        customAccent: "--accent",
+        customText: "--text"
+      };
+
+      let customPalette = {};
+
+      try {
+        customPalette = JSON.parse(
+          localStorage.getItem(PALETTE_KEY) || "{}"
+        );
+
+        if (
+          !customPalette ||
+          typeof customPalette !== "object" ||
+          Array.isArray(customPalette)
+        ) {
+          customPalette = {};
+        }
+      } catch {
+        customPalette = {};
+      }
+
+      function validColor(value) {
+        return typeof value === "string" &&
+          /^#[0-9a-fA-F]{6}$/.test(value);
+      }
+
+      function applyPalette() {
+        Object.entries(variables).forEach(([id, variable]) => {
+          const input = document.getElementById(id);
+
+          const savedValue = customPalette[id];
+          const value = validColor(savedValue)
+            ? savedValue
+            : defaults[id];
+
+          if (input) {
+            input.value = value;
+          }
+
+          if (root.dataset.theme === "pink") {
+            root.style.setProperty(variable, value);
+          } else {
+            root.style.removeProperty(variable);
+          }
+        });
+      }
+
+      function updateThemeButtons() {
+        document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+          const active =
+            btn.dataset.themeChoice === root.dataset.theme;
+
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      function updateThemeColor() {
+        const meta = document.querySelector(
+          'meta[name="theme-color"]'
+        );
+
+        if (!meta) return;
+
+        meta.content =
+          root.dataset.theme === "pink"
+            ? "#713d5b"
+            : "#202923";
+      }
+
+      // Відновлення теми
+      const savedTheme = localStorage.getItem(THEME_KEY);
+
+      if (savedTheme === "pink" || savedTheme === "military") {
+        root.dataset.theme = savedTheme;
+      }
+
+      // Перемикання тем
+      document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const theme = btn.dataset.themeChoice;
+
+          if (theme !== "pink" && theme !== "military") return;
+
+          root.dataset.theme = theme;
+
+          localStorage.setItem(THEME_KEY, theme);
+
+          applyPalette();
+          updateThemeButtons();
+          updateThemeColor();
+        });
       });
-      document.querySelectorAll('[data-theme-choice]').forEach(btn => btn.addEventListener('click', () => {
-        root.dataset.theme = btn.dataset.themeChoice;
-        localStorage.setItem('offline_savings_theme_v1', root.dataset.theme);
-        document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === 'pink' ? '#713d5b' : '#202923';
-        update();
-      }));
-      update();
-      document.getElementById('newGoalGoals')?.addEventListener('click', () => document.getElementById('newGoal')?.click());
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+
+      // Відкриття палітри
+      const paletteToggle =
+        document.getElementById("paletteToggle");
+
+      const palettePanel =
+        document.getElementById("themePalette");
+
+      paletteToggle?.addEventListener("click", () => {
+        if (!palettePanel) return;
+
+        const willOpen =
+          palettePanel.classList.contains("hidden");
+
+        palettePanel.classList.toggle("hidden");
+
+        paletteToggle.setAttribute(
+          "aria-expanded",
+          String(willOpen)
+        );
+      });
+
+      // Зміна кольорів
+      Object.entries(variables).forEach(([id]) => {
+        const input = document.getElementById(id);
+
+        if (!input) return;
+
+        input.addEventListener("input", () => {
+          customPalette[id] = input.value;
+
+          try {
+            localStorage.setItem(
+              PALETTE_KEY,
+              JSON.stringify(customPalette)
+            );
+          } catch (error) {
+            console.error("Помилка збереження палітри:", error);
+          }
+
+          applyPalette();
+        });
+      });
+
+      // Скидання кольорів
+      document.getElementById("resetPalette")?.addEventListener(
+        "click",
+        () => {
+          customPalette = {};
+
+          localStorage.removeItem(PALETTE_KEY);
+
+          applyPalette();
+        }
+      );
+
+      // Закриття палітри при кліку поза нею
+      document.addEventListener("click", event => {
+        if (!palettePanel || !paletteToggle) return;
+
+        if (
+          !palettePanel.contains(event.target) &&
+          !paletteToggle.contains(event.target)
+        ) {
+          palettePanel.classList.add("hidden");
+          paletteToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Перехід до створення цілі
+      document.getElementById("newGoalGoals")?.addEventListener(
+        "click",
+        () => {
+          document.getElementById("newGoal")?.click();
+        }
+      );
+
+      // Ініціалізація
+      applyPalette();
+      updateThemeButtons();
+      updateThemeColor();
+
+      // PWA Service Worker
+      if (
+        "serviceWorker" in navigator &&
+        location.protocol.startsWith("http")
+      ) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./sw.js")
+            .catch(error => {
+              console.error("Помилка Service Worker:", error);
+            });
+        });
       }
     })();
   </script>
+
 </body>
 </html>
