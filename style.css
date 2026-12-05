@@ -1361,12 +1361,12 @@ html[data-theme="pink"] #profileSummary .profile-value {
 }
 /* Ширина поля дати */
 #expenseDate {
-  width: 90%;
+  width: 95%;
   max-width: 45%;
 }
 
 /* Ширина поля дати витрат на дім */
 #apartmentDate {
-  width: 90%;
+  width: 95%;
   max-width: 45%;
 }
