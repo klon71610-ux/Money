@@ -1,6 +1,10 @@
 
 "use strict";
 
+/* =========================================
+   OFFLINE SAVINGS — SHARED ACCOUNT
+   ========================================= */
+
 const client = window.supabaseClient;
 
 const $ = (id) => document.getElementById(id);
@@ -8,27 +12,41 @@ const $ = (id) => document.getElementById(id);
 let currentUser = null;
 let currentWallet = null;
 let currentProfile = null;
+let accountInitialized = false;
+
+/* =========================================
+   ПОВІДОМЛЕННЯ
+   ========================================= */
 
 function showMessage(text, error = false) {
   const box = $("message");
+  if (!box) return;
+
   box.textContent = text;
   box.className = "message show" + (error ? " error" : "");
-  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function clearMessage() {
-  $("message").textContent = "";
-  $("message").className = "message";
+  const box = $("message");
+  if (!box) return;
+
+  box.textContent = "";
+  box.className = "message";
 }
 
 function setBusy(button, busy, busyText = "ЗАЧЕКАЙ...") {
   if (!button) return;
+
   if (busy) {
-    button.dataset.oldText = button.textContent;
+    if (!button.dataset.oldText) {
+      button.dataset.oldText = button.textContent;
+    }
+
     button.disabled = true;
     button.textContent = busyText;
   } else {
     button.disabled = false;
+
     if (button.dataset.oldText) {
       button.textContent = button.dataset.oldText;
       delete button.dataset.oldText;
@@ -37,64 +55,123 @@ function setBusy(button, busy, busyText = "ЗАЧЕКАЙ...") {
 }
 
 function formatMoney(value, currency) {
-  const number = Number(value || 0);
   return new Intl.NumberFormat("uk-UA", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  }).format(number) + (currency === "USD" ? " $" : " ₴");
+  }).format(Number(value || 0)) +
+    (currency === "USD" ? " $" : " ₴");
 }
 
+/* =========================================
+   ПЕРЕМИКАННЯ СТОРІНОК
+   ========================================= */
+
+function openPage(pageId) {
+  const target = $(pageId);
+
+  if (!target || !target.classList.contains("page")) {
+    showMessage("Не знайдено потрібний розділ.", true);
+    return;
+  }
+
+  document.querySelectorAll(".account-tab").forEach((tab) => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.page === pageId
+    );
+  });
+
+  document.querySelectorAll(".page").forEach((page) => {
+    page.classList.toggle(
+      "active",
+      page.id === pageId
+    );
+  });
+
+  clearMessage();
+}
+
+/* Делегування натискань.
+   Працює незалежно від Supabase. */
+
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest(".account-tab");
+
+  if (!tab) return;
+
+  event.preventDefault();
+
+  const pageId = tab.dataset.page;
+
+  openPage(pageId);
+});
+
+/* =========================================
+   АВТОРИЗАЦІЯ — ВІКНА
+   ========================================= */
+
 function showLogin() {
-  $("loginForm").classList.remove("hidden");
-  $("registerForm").classList.add("hidden");
-  $("loginTab").classList.add("active");
-  $("registerTab").classList.remove("active");
+  $("loginForm")?.classList.remove("hidden");
+  $("registerForm")?.classList.add("hidden");
+
+  $("loginTab")?.classList.add("active");
+  $("registerTab")?.classList.remove("active");
+
   clearMessage();
 }
 
 function showRegister() {
-  $("registerForm").classList.remove("hidden");
-  $("loginForm").classList.add("hidden");
-  $("registerTab").classList.add("active");
-  $("loginTab").classList.remove("active");
+  $("registerForm")?.classList.remove("hidden");
+  $("loginForm")?.classList.add("hidden");
+
+  $("registerTab")?.classList.add("active");
+  $("loginTab")?.classList.remove("active");
+
   clearMessage();
 }
 
 function showAccount() {
-  $("authPanel").classList.add("hidden");
-  $("accountPanel").classList.remove("hidden");
-  $("userEmail").textContent = currentUser.email || "";
-  $("profileEmail").value = currentUser.email || "";
-  $("userIdShort").textContent = currentUser.id.slice(0, 8) + "…";
+  $("authPanel")?.classList.add("hidden");
+  $("accountPanel")?.classList.remove("hidden");
 
-  const created = currentUser.created_at
-    ? new Date(currentUser.created_at).toLocaleDateString("uk-UA")
-    : "—";
-  $("createdDate").textContent = created;
+  if (currentUser) {
+    $("userEmail").textContent = currentUser.email || "";
+    $("profileEmail").value = currentUser.email || "";
+
+    $("userIdShort").textContent =
+      currentUser.id.slice(0, 8) + "…";
+
+    $("createdDate").textContent =
+      currentUser.created_at
+        ? new Date(currentUser.created_at).toLocaleDateString("uk-UA")
+        : "—";
+  }
+
+  openPage("profilePage");
 }
 
 function showAuth() {
   currentUser = null;
   currentWallet = null;
   currentProfile = null;
-  $("accountPanel").classList.add("hidden");
-  $("authPanel").classList.remove("hidden");
-  $("walletPanel").classList.add("hidden");
-  $("noWalletPanel").classList.remove("hidden");
+  accountInitialized = false;
+
+  $("accountPanel")?.classList.add("hidden");
+  $("authPanel")?.classList.remove("hidden");
+
+  $("walletPanel")?.classList.add("hidden");
+  $("noWalletPanel")?.classList.remove("hidden");
+
   showLogin();
 }
 
-function openPage(pageId) {
-  document.querySelectorAll(".account-tab").forEach((button) => {
-    button.classList.toggle("active", button.dataset.page === pageId);
-  });
-
-  document.querySelectorAll(".page").forEach((page) => {
-    page.classList.toggle("active", page.id === pageId);
-  });
-}
+/* =========================================
+   ПРОФІЛЬ
+   ========================================= */
 
 async function loadProfile() {
+  if (!currentUser) return;
+
   const { data, error } = await client
     .from("profiles")
     .select("id, display_name, created_at")
@@ -103,7 +180,9 @@ async function loadProfile() {
 
   if (error) throw error;
 
-  if (!data) {
+  if (data) {
+    currentProfile = data;
+  } else {
     const name =
       currentUser.user_metadata?.display_name ||
       currentUser.email?.split("@")[0] ||
@@ -119,21 +198,26 @@ async function loadProfile() {
       .single();
 
     if (insertError) throw insertError;
+
     currentProfile = inserted;
-  } else {
-    currentProfile = data;
   }
 
-  const name = currentProfile.display_name || "Мій кабінет";
-  $("welcomeName").textContent = name;
-  $("profileName").value = currentProfile.display_name || "";
+  const name = currentProfile.display_name || "";
+
+  $("profileName").value = name;
+  $("welcomeName").textContent = name || "Мій кабінет";
 }
 
 async function saveProfile() {
+  if (!currentUser) {
+    showMessage("Спочатку увійди в акаунт.", true);
+    return;
+  }
+
   const name = $("profileName").value.trim();
 
   if (!name) {
-    showMessage("Введи ім'я користувача.", true);
+    showMessage("Введи ім'я учасника.", true);
     return;
   }
 
@@ -154,23 +238,38 @@ async function saveProfile() {
     if (error) throw error;
 
     currentProfile = data;
-    $("welcomeName").textContent = name;
 
-    await client.auth.updateUser({
-      data: { display_name: name }
+    const { error: authError } = await client.auth.updateUser({
+      data: {
+        display_name: name
+      }
     });
+
+    if (authError) throw authError;
+
+    $("welcomeName").textContent = name;
 
     showMessage("Профіль успішно збережено.");
   } catch (error) {
-    showMessage("Не вдалося зберегти профіль: " + error.message, true);
+    showMessage(
+      "Помилка збереження профілю: " + error.message,
+      true
+    );
   } finally {
     setBusy(button, false);
   }
 }
 
+/* =========================================
+   СПІЛЬНИЙ ГАМАНЕЦЬ
+   ========================================= */
+
 async function loadWallet() {
+  if (!currentUser) return;
+
   $("walletPanel").classList.add("hidden");
   $("noWalletPanel").classList.remove("hidden");
+
   currentWallet = null;
 
   const { data: memberships, error } = await client
@@ -200,6 +299,7 @@ async function loadWallet() {
   currentWallet = wallets[0];
 
   $("walletName").textContent = currentWallet.name;
+
   $("noWalletPanel").classList.add("hidden");
   $("walletPanel").classList.remove("hidden");
 
@@ -209,6 +309,10 @@ async function loadWallet() {
     loadTransactions()
   ]);
 }
+
+/* =========================================
+   БАЛАНС
+   ========================================= */
 
 async function loadWalletBalances() {
   if (!currentWallet) return;
@@ -227,13 +331,22 @@ async function loadWalletBalances() {
     const amount = Number(item.amount);
     const sign = item.type === "withdrawal" ? -1 : 1;
 
-    if (item.currency === "UAH") uah += amount * sign;
-    if (item.currency === "USD") usd += amount * sign;
+    if (item.currency === "UAH") {
+      uah += amount * sign;
+    }
+
+    if (item.currency === "USD") {
+      usd += amount * sign;
+    }
   });
 
   $("balanceUAH").textContent = formatMoney(uah, "UAH");
   $("balanceUSD").textContent = formatMoney(usd, "USD");
 }
+
+/* =========================================
+   УЧАСНИКИ
+   ========================================= */
 
 async function loadWalletMembers() {
   if (!currentWallet) return;
@@ -250,7 +363,7 @@ async function loadWalletMembers() {
   if (error) throw error;
 
   if (!members || members.length === 0) {
-    box.innerHTML = '<div class="empty-state">Учасників поки немає</div>';
+    box.textContent = "Учасників поки немає.";
     return;
   }
 
@@ -264,7 +377,10 @@ async function loadWalletMembers() {
   if (profilesError) throw profilesError;
 
   const profileMap = new Map(
-    (profiles || []).map((profile) => [profile.id, profile.display_name])
+    (profiles || []).map((item) => [
+      item.id,
+      item.display_name
+    ])
   );
 
   box.replaceChildren();
@@ -274,11 +390,13 @@ async function loadWalletMembers() {
     item.className = "member-item";
 
     const name = document.createElement("strong");
+
     name.textContent =
       profileMap.get(member.user_id) ||
       (member.user_id === currentUser.id ? "Я" : "Учасник");
 
     const small = document.createElement("small");
+
     small.textContent =
       (member.user_id === currentUser.id ? "Ваш акаунт" : "Учасник") +
       " · з " +
@@ -288,6 +406,10 @@ async function loadWalletMembers() {
     box.append(item);
   });
 }
+
+/* =========================================
+   ІСТОРІЯ ОПЕРАЦІЙ
+   ========================================= */
 
 async function loadTransactions() {
   if (!currentWallet) return;
@@ -305,13 +427,19 @@ async function loadTransactions() {
   if (error) throw error;
 
   if (!data || data.length === 0) {
-    box.innerHTML = '<div class="empty-state">Операцій поки немає</div>';
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "Операцій поки немає";
+    box.append(empty);
     return;
   }
 
-  const ids = [...new Set(data.map((item) => item.actor_id).filter(Boolean))];
+  const ids = [
+    ...new Set(data.map((item) => item.actor_id).filter(Boolean))
+  ];
 
   let profiles = [];
+
   if (ids.length) {
     const result = await client
       .from("profiles")
@@ -319,11 +447,15 @@ async function loadTransactions() {
       .in("id", ids);
 
     if (result.error) throw result.error;
+
     profiles = result.data || [];
   }
 
   const profileMap = new Map(
-    profiles.map((profile) => [profile.id, profile.display_name])
+    profiles.map((item) => [
+      item.id,
+      item.display_name
+    ])
   );
 
   data.forEach((transaction) => {
@@ -331,25 +463,33 @@ async function loadTransactions() {
     row.className = "transaction-item";
 
     const left = document.createElement("div");
+
     const title = document.createElement("strong");
     title.textContent =
-      transaction.type === "deposit" ? "Поповнення" : "Зняття";
+      transaction.type === "deposit"
+        ? "Поповнення"
+        : "Зняття";
 
     const small = document.createElement("small");
-    const date = new Date(transaction.created_at).toLocaleString("uk-UA");
+
     const author =
       profileMap.get(transaction.actor_id) ||
       (transaction.actor_id === currentUser.id ? "Я" : "Учасник");
 
     small.textContent =
-      author + " · " + date +
+      author +
+      " · " +
+      new Date(transaction.created_at).toLocaleString("uk-UA") +
       (transaction.comment ? " · " + transaction.comment : "");
 
     left.append(title, small);
 
     const amount = document.createElement("span");
     const positive = transaction.type === "deposit";
-    amount.className = "amount " + (positive ? "positive" : "negative");
+
+    amount.className =
+      "amount " + (positive ? "positive" : "negative");
+
     amount.textContent =
       (positive ? "+" : "−") +
       formatMoney(transaction.amount, transaction.currency);
@@ -359,11 +499,15 @@ async function loadTransactions() {
   });
 }
 
+/* =========================================
+   СТВОРЕННЯ ГАМАНЦЯ
+   ========================================= */
+
 async function createWallet() {
   const name = $("newWalletName").value.trim();
 
   if (!name) {
-    showMessage("Введи назву спільного гаманця.", true);
+    showMessage("Введи назву гаманця.", true);
     return;
   }
 
@@ -371,30 +515,39 @@ async function createWallet() {
   setBusy(button, true);
 
   try {
-    const { data, error } = await client.rpc("create_shared_wallet", {
+    const { error } = await client.rpc("create_shared_wallet", {
       wallet_name: name
     });
 
     if (error) throw error;
 
     await loadWallet();
+
     if (!currentWallet) {
-      throw new Error("Гаманець створено, але не вдалося завантажити його. Перевір членство в базі.");
+      throw new Error("Не вдалося завантажити створений гаманець.");
     }
+
+    $("newWalletName").value = "";
 
     showMessage("Спільний гаманець створено.");
   } catch (error) {
-    showMessage("Помилка створення гаманця: " + error.message, true);
+    showMessage("Помилка створення: " + error.message, true);
   } finally {
     setBusy(button, false);
   }
 }
 
+/* =========================================
+   ЗАПРОШЕННЯ
+   ========================================= */
+
 function extractInviteToken(data) {
   if (typeof data === "string") return data;
 
   if (Array.isArray(data)) {
-    if (data.length === 1) return extractInviteToken(data[0]);
+    if (data.length === 1) {
+      return extractInviteToken(data[0]);
+    }
     return "";
   }
 
@@ -413,7 +566,7 @@ function extractInviteToken(data) {
 
 async function createInvite() {
   if (!currentWallet) {
-    showMessage("Спочатку створи або відкрий спільний гаманець.", true);
+    showMessage("Спочатку створи гаманець.", true);
     return;
   }
 
@@ -430,9 +583,7 @@ async function createInvite() {
     const token = extractInviteToken(data);
 
     if (!token) {
-      throw new Error(
-        "Запрошення створене, але формат відповіді RPC невідомий. Перевір результат функції create_wallet_invite у Supabase."
-      );
+      throw new Error("Не вдалося отримати код запрошення з Supabase.");
     }
 
     const url = new URL("./shared.html", window.location.href);
@@ -453,12 +604,12 @@ async function createInvite() {
         correctLevel: QRCode.CorrectLevel.M
       });
     } else {
-      qr.textContent = "QR-код недоступний. Скопіюй посилання.";
+      qr.textContent = "QR-код недоступний.";
     }
 
-    showMessage("Запрошення створено. Воно має діяти 24 години.");
+    showMessage("Запрошення створено. Термін дії — 24 години.");
   } catch (error) {
-    showMessage("Не вдалося створити запрошення: " + error.message, true);
+    showMessage("Помилка запрошення: " + error.message, true);
   } finally {
     setBusy(button, false);
   }
@@ -476,7 +627,7 @@ async function joinWallet(tokenValue) {
   setBusy(button, true);
 
   try {
-    const { data, error } = await client.rpc("accept_wallet_invite", {
+    const { error } = await client.rpc("accept_wallet_invite", {
       invite_token: token
     });
 
@@ -485,21 +636,26 @@ async function joinWallet(tokenValue) {
     await loadWallet();
 
     if (!currentWallet) {
-      throw new Error("Запрошення прийняте, але гаманець не з'явився у списку. Перевір членство та політики доступу.");
+      throw new Error("Гаманець не з'явився після приєднання.");
     }
 
     $("inviteCode").value = "";
-    showMessage("Ти успішно приєднався до спільного гаманця.");
+
     openPage("walletPage");
+    showMessage("Ти приєднався до спільного гаманця.");
   } catch (error) {
-    showMessage("Не вдалося приєднатися: " + error.message, true);
+    showMessage("Помилка приєднання: " + error.message, true);
   } finally {
     setBusy(button, false);
   }
 }
 
+/* =========================================
+   ФІНАНСОВІ ОПЕРАЦІЇ
+   ========================================= */
+
 async function saveTransaction() {
-  if (!currentWallet) {
+  if (!currentWallet || !currentUser) {
     showMessage("Спільний гаманець не відкрито.", true);
     return;
   }
@@ -542,18 +698,22 @@ async function saveTransaction() {
 
     showMessage("Операцію збережено.");
   } catch (error) {
-    showMessage("Не вдалося зберегти операцію: " + error.message, true);
+    showMessage("Помилка операції: " + error.message, true);
   } finally {
     setBusy(button, false);
   }
 }
+
+/* =========================================
+   БЕЗПЕКА — ЗМІНА ПАРОЛЯ
+   ========================================= */
 
 async function changePassword() {
   const password = $("newPassword").value;
   const confirm = $("confirmPassword").value;
 
   if (password.length < 8) {
-    showMessage("Новий пароль має містити щонайменше 8 символів.", true);
+    showMessage("Пароль має містити мінімум 8 символів.", true);
     return;
   }
 
@@ -567,36 +727,49 @@ async function changePassword() {
 
   try {
     const { error } = await client.auth.updateUser({
-      password
+      password: password
     });
 
     if (error) throw error;
 
     $("newPassword").value = "";
     $("confirmPassword").value = "";
+
     showMessage("Пароль успішно змінено.");
   } catch (error) {
-    showMessage("Не вдалося змінити пароль: " + error.message, true);
+    showMessage("Помилка зміни пароля: " + error.message, true);
   } finally {
     setBusy(button, false);
   }
 }
 
+/* =========================================
+   КОПІЮВАННЯ ЗАПРОШЕННЯ
+   ========================================= */
+
 async function copyInvite() {
   const link = $("inviteLink").value;
+
   if (!link) return;
 
   try {
     await navigator.clipboard.writeText(link);
     showMessage("Посилання скопійовано.");
-  } catch {
+  } catch (error) {
     $("inviteLink").focus();
     $("inviteLink").select();
-    showMessage("Виділив посилання. Скопіюй його вручну.");
+
+    showMessage("Виділено посилання. Скопіюй його вручну.");
   }
 }
 
+/* =========================================
+   ЗАВАНТАЖЕННЯ КАБІНЕТУ
+   ========================================= */
+
 async function initializeAccount(user) {
+  if (!user) return;
+
   currentUser = user;
   showAccount();
 
@@ -604,134 +777,182 @@ async function initializeAccount(user) {
     await loadProfile();
     await loadWallet();
 
-    const invite = new URLSearchParams(window.location.search).get("invite");
+    const invite = new URLSearchParams(
+      window.location.search
+    ).get("invite");
+
     if (invite && !currentWallet) {
       $("inviteCode").value = invite;
       openPage("walletPage");
-      showMessage("Знайдено запрошення. Натисни «Приєднатися до гаманця».");
+
+      showMessage(
+        "Знайдено запрошення. Натисни «Приєднатися до гаманця»."
+      );
     }
+
+    accountInitialized = true;
   } catch (error) {
-    showMessage("Помилка завантаження кабінету: " + error.message, true);
+    showMessage(
+      "Помилка завантаження кабінету: " + error.message,
+      true
+    );
   }
 }
 
-// ПЕРЕМИКАННЯ АВТОРИЗАЦІЇ
+/* =========================================
+   ПОДІЇ ІНТЕРФЕЙСУ
+   ========================================= */
 
-$("loginTab").addEventListener("click", showLogin);
-$("registerTab").addEventListener("click", showRegister);
+function setupInterface() {
 
-document.querySelectorAll(".account-tab").forEach((button) => {
-  button.addEventListener("click", () => openPage(button.dataset.page));
-});
+  $("loginTab")?.addEventListener("click", showLogin);
+  $("registerTab")?.addEventListener("click", showRegister);
 
-// ВХІД
+  $("loginForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-$("loginForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  clearMessage();
-
-  const button = event.submitter;
-  setBusy(button, true);
-
-  try {
-    const { data, error } = await client.auth.signInWithPassword({
-      email: $("loginEmail").value.trim(),
-      password: $("loginPassword").value
-    });
-
-    if (error) throw error;
-
-    await initializeAccount(data.user);
-    showMessage("Вхід успішний.");
-  } catch (error) {
-    showMessage("Помилка входу: " + error.message, true);
-  } finally {
-    setBusy(button, false);
-  }
-});
-
-// РЕЄСТРАЦІЯ
-
-$("registerForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  clearMessage();
-
-  const button = event.submitter;
-  setBusy(button, true);
-
-  try {
-    const name = $("registerName").value.trim();
-    const email = $("registerEmail").value.trim();
-    const password = $("registerPassword").value;
-
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { display_name: name }
-      }
-    });
-
-    if (error) throw error;
-
-    if (data.session && data.user) {
-      await initializeAccount(data.user);
-      showMessage("Обліковий запис створено.");
-    } else {
-      showMessage("Реєстрацію створено. Перевір пошту та підтвердь адресу, після цього увійди.");
-      showLogin();
+    if (!client) {
+      showMessage("Supabase не підключений.", true);
+      return;
     }
 
-    $("registerForm").reset();
-  } catch (error) {
-    showMessage("Помилка реєстрації: " + error.message, true);
-  } finally {
-    setBusy(button, false);
-  }
-});
+    const button = event.submitter;
+    setBusy(button, true);
 
-// КНОПКИ КАБІНЕТУ
+    try {
+      const { data, error } = await client.auth.signInWithPassword({
+        email: $("loginEmail").value.trim(),
+        password: $("loginPassword").value
+      });
 
-$("saveProfileButton").addEventListener("click", saveProfile);
-$("createWalletButton").addEventListener("click", createWallet);
-$("joinWalletButton").addEventListener("click", () => joinWallet($("inviteCode").value));
-$("createInviteButton").addEventListener("click", createInvite);
-$("copyInviteButton").addEventListener("click", copyInvite);
-$("saveTransactionButton").addEventListener("click", saveTransaction);
-$("changePasswordButton").addEventListener("click", changePassword);
+      if (error) throw error;
 
-$("refreshWalletButton").addEventListener("click", async () => {
-  try {
-    await loadWallet();
-    showMessage("Дані оновлено.");
-  } catch (error) {
-    showMessage("Помилка оновлення: " + error.message, true);
-  }
-});
+      await initializeAccount(data.user);
 
-// ВИХІД
+      showMessage("Вхід успішний.");
+    } catch (error) {
+      showMessage("Помилка входу: " + error.message, true);
+    } finally {
+      setBusy(button, false);
+    }
+  });
 
-$("logoutButton").addEventListener("click", async () => {
-  try {
-    const { error } = await client.auth.signOut();
-    if (error) throw error;
-    showAuth();
-    showMessage("Вихід виконано.");
-  } catch (error) {
-    showMessage("Помилка виходу: " + error.message, true);
-  }
-});
+  $("registerForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-// ПОЧАТКОВА ПЕРЕВІРКА
+    if (!client) {
+      showMessage("Supabase не підключений.", true);
+      return;
+    }
+
+    const button = event.submitter;
+    setBusy(button, true);
+
+    try {
+      const name = $("registerName").value.trim();
+      const email = $("registerEmail").value.trim();
+      const password = $("registerPassword").value;
+
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        await initializeAccount(data.user);
+        showMessage("Обліковий запис створено.");
+      } else {
+        showMessage(
+          "Перевір пошту та підтвердь адресу, після цього увійди."
+        );
+        showLogin();
+      }
+
+      $("registerForm").reset();
+    } catch (error) {
+      showMessage("Помилка реєстрації: " + error.message, true);
+    } finally {
+      setBusy(button, false);
+    }
+  });
+
+  $("saveProfileButton")?.addEventListener("click", saveProfile);
+
+  $("createWalletButton")?.addEventListener("click", createWallet);
+
+  $("joinWalletButton")?.addEventListener("click", () => {
+    joinWallet($("inviteCode").value);
+  });
+
+  $("createInviteButton")?.addEventListener("click", createInvite);
+
+  $("copyInviteButton")?.addEventListener("click", copyInvite);
+
+  $("saveTransactionButton")?.addEventListener("click", saveTransaction);
+
+  $("changePasswordButton")?.addEventListener("click", changePassword);
+
+  $("refreshWalletButton")?.addEventListener("click", async () => {
+    if (!client || !currentUser) return;
+
+    const button = $("refreshWalletButton");
+    setBusy(button, true);
+
+    try {
+      await loadWallet();
+      showMessage("Дані оновлено.");
+    } catch (error) {
+      showMessage("Помилка оновлення: " + error.message, true);
+    } finally {
+      setBusy(button, false);
+    }
+  });
+
+  $("logoutButton")?.addEventListener("click", async () => {
+    if (!client) return;
+
+    const button = $("logoutButton");
+    setBusy(button, true);
+
+    try {
+      const { error } = await client.auth.signOut();
+
+      if (error) throw error;
+
+      showAuth();
+      showMessage("Вихід виконано.");
+    } catch (error) {
+      showMessage("Помилка виходу: " + error.message, true);
+    } finally {
+      setBusy(button, false);
+    }
+  });
+}
+
+/* =========================================
+   ЗАПУСК
+   ========================================= */
 
 async function initAuth() {
   if (!client) {
-    showMessage("Supabase не підключений. Перевір supabase.js.", true);
+    showAuth();
+    showMessage(
+      "Supabase не підключений. Перевір supabase.js.",
+      true
+    );
     return;
   }
 
   try {
     const { data, error } = await client.auth.getSession();
+
     if (error) throw error;
 
     if (data.session?.user) {
@@ -740,14 +961,34 @@ async function initAuth() {
       showAuth();
     }
   } catch (error) {
+    showAuth();
     showMessage("Помилка авторизації: " + error.message, true);
   }
 }
 
-client.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    showAuth();
-  }
-});
+function startApp() {
+  setupInterface();
 
-initAuth();
+  if (!client) {
+    showAuth();
+    showMessage(
+      "Не знайдено підключення Supabase. Перевір supabase.js.",
+      true
+    );
+    return;
+  }
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      showAuth();
+    }
+  });
+
+  initAuth();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startApp);
+} else {
+  startApp();
+}
