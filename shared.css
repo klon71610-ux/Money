@@ -1728,6 +1728,6 @@ textarea:focus-visible {
 @media (max-width: 600px) {
   .app footer,
   .app footer span {
-    font-size: 40%;
+    font-size: 43%;
   }
 }
