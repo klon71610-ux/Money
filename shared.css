@@ -1751,3 +1751,21 @@ html[data-theme="pink"] #profileSummary #editProfileButton:hover {
 html[data-theme="pink"] #profileSummary #editProfileButton:active {
   transform: scale(0.97);
 }
+/* ДАТА ВИТРАТ — РОЗМІР У % */
+
+input[type="date"] {
+  width: 85%;
+  height: 85%;
+  min-height: 0;
+  padding: 2%;
+  font-size: 85%;
+}
+
+@media (max-width: 600px) {
+  input[type="date"] {
+    width: 85%;
+    height: 80%;
+    padding: 2%;
+    font-size: 75%;
+  }
+}
