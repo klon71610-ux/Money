@@ -1754,7 +1754,7 @@ html[data-theme="pink"] #profileSummary #editProfileButton:active {
 /* ДАТА ВИТРАТ — РОЗМІР У % */
 
 input[type="date"] {
-  width: 85%;
+  width: 90%;
   height: 85%;
   min-height: 0;
   padding: 2%;
@@ -1763,7 +1763,7 @@ input[type="date"] {
 
 @media (max-width: 600px) {
   input[type="date"] {
-    width: 85%;
+    width: 90%;
     height: 80%;
     padding: 2%;
     font-size: 75%;
