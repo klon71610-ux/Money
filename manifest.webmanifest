@@ -1,0 +1,11 @@
+{
+  "name": "OFFLINE SAVINGS",
+  "short_name": "Savings",
+  "lang": "uk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eef3",
+  "theme_color": "#bd7899",
+  "description": "Особистий і спільний фінансовий простір."
+}
