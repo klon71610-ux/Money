@@ -2167,3 +2167,94 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
   }
 }
 
+/* =========================================
+   PERSONAL ACCOUNT — FAMILY TREE INSIDE
+========================================= */
+
+#accountPanel .account-top-grid {
+  display: block;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+#accountPanel .account-top-grid > .welcome-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#accountPanel .account-personal-column {
+  min-width: 0;
+}
+
+#accountPanel .family-tree-section {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#accountPanel .family-tree-heading {
+  margin-bottom: 12px;
+}
+
+#accountPanel .family-tree-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+#accountPanel .family-tree-background {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#accountPanel .family-tree-members,
+#accountPanel .family-tree-owner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#accountPanel .family-tree-message {
+  margin-top: 12px;
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+@media (max-width: 760px) {
+  #accountPanel .account-top-grid > .welcome-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+  }
+
+  #accountPanel .family-tree-section {
+    padding: 12px;
+  }
+}
+
+/* МАЛІ ЕКРАНИ */
+@media (max-width: 380px) {
+  #accountPanel .account-top-grid > .welcome-card {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  #accountPanel .family-tree-section {
+    padding: 8px;
+  }
+}
+
