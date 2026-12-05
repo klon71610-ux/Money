@@ -114,9 +114,7 @@ button {
   margin: 0 auto;
 }
 
-/* =====================================
-   HEADER
-   ===================================== */
+/* HEADER */
 
 .header,
 .shared-header {
@@ -176,64 +174,98 @@ button {
 }
 
 /* =====================================
-   THEME SWITCH
+   THEME SWITCH — КРУГЛІ КНОПКИ
    ===================================== */
 
 .theme-switch {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 7px;
 
-  padding: 4px 5px;
+  padding: 5px 7px;
 
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 30px;
 
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
-.theme-switch > span {
-  padding: 0 4px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .8px;
-}
+.theme-switch .theme-dot,
+.theme-switch button.theme-dot {
+  position: relative;
 
-.theme-switch button {
-  width: 27px;
-  height: 26px;
+  width: 29px;
+  height: 29px;
+  min-width: 29px;
+  min-height: 29px;
+
   padding: 0;
+  flex-shrink: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 2px solid rgba(255,255,255,.16);
+  border-radius: 50%;
 
-  border: 1px solid transparent;
-  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
 
-  background: transparent;
-  color: var(--muted);
-
-  font-size: 11px;
-  font-weight: 900;
-
-  transition: all var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
 }
 
-.theme-switch button.active {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-color: var(--accent);
+/* ГРАФІТОВА КНОПКА */
+
+.theme-dot-military {
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      #69746e 0%,
+      #343e38 42%,
+      #151c18 100%
+    );
+
+  border-color: #657169 !important;
 }
 
-.theme-switch button:active {
-  transform: scale(.92);
+/* РОЖЕВА КНОПКА */
+
+.theme-dot-pink {
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      #ffe8f0 0%,
+      #e9b9ce 48%,
+      #bd7899 100%
+    );
+
+  border-color: #e4b2c8 !important;
 }
 
-/* =====================================
-   BACK BUTTON
-   ===================================== */
+/* АКТИВНА ТЕМА */
+
+.theme-switch .theme-dot.active {
+  transform: scale(1.08);
+
+  border: 3px solid var(--accent-text) !important;
+
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 12px rgba(154,175,131,.45);
+}
+
+html[data-theme="pink"] .theme-switch .theme-dot.active {
+  box-shadow:
+    0 0 0 2px #c981a2,
+    0 0 12px rgba(201,129,162,.45);
+}
+
+.theme-switch .theme-dot:active {
+  transform: scale(.91);
+}
+
+/* BACK BUTTON */
 
 .back-button {
   min-height: 37px;
@@ -250,9 +282,7 @@ button {
   letter-spacing: .4px;
 }
 
-/* =====================================
-   MAIN LAYOUT
-   ===================================== */
+/* MAIN LAYOUT */
 
 main {
   width: 100%;
@@ -262,9 +292,7 @@ section {
   min-width: 0;
 }
 
-/* =====================================
-   TITLES
-   ===================================== */
+/* TITLES */
 
 h1,
 h2,
@@ -296,9 +324,7 @@ h3 {
   font-weight: 800;
 }
 
-/* =====================================
-   PANELS / CARDS
-   ===================================== */
+/* PANELS / CARDS */
 
 .panel,
 .card,
@@ -324,9 +350,7 @@ h3 {
   color: var(--accent);
 }
 
-/* =====================================
-   AUTH
-   ===================================== */
+/* AUTH */
 
 .auth-panel {
   max-width: 460px;
@@ -366,9 +390,7 @@ h3 {
   border-color: var(--accent);
 }
 
-/* =====================================
-   FORMS
-   ===================================== */
+/* FORMS */
 
 form {
   display: flex;
@@ -419,9 +441,7 @@ input:disabled {
   cursor: not-allowed;
 }
 
-/* =====================================
-   BUTTONS
-   ===================================== */
+/* BUTTONS */
 
 button {
   transition:
@@ -469,9 +489,7 @@ button:active {
   width: 100%;
 }
 
-/* =====================================
-   PROFILE
-   ===================================== */
+/* PROFILE */
 
 .profile-summary,
 .profile-info {
@@ -505,9 +523,7 @@ button:active {
   margin-top: 13px;
 }
 
-/* =====================================
-   THEME OPTIONS
-   ===================================== */
+/* THEME OPTIONS */
 
 .theme-options {
   display: flex;
@@ -537,9 +553,7 @@ button:active {
   color: var(--accent-text);
 }
 
-/* =====================================
-   WALLET BALANCE
-   ===================================== */
+/* WALLET BALANCE */
 
 .balance-grid {
   display: grid;
@@ -572,9 +586,7 @@ button:active {
   overflow-wrap: anywhere;
 }
 
-/* =====================================
-   MEMBERS
-   ===================================== */
+/* MEMBERS */
 
 .members-list,
 #membersList {
@@ -610,9 +622,7 @@ button:active {
   font-size: 10px;
 }
 
-/* =====================================
-   TRANSACTIONS
-   ===================================== */
+/* TRANSACTIONS */
 
 .transactions-list,
 #transactionsList {
@@ -651,9 +661,7 @@ button:active {
   color: var(--danger);
 }
 
-/* =====================================
-   GOALS
-   ===================================== */
+/* GOALS */
 
 .goal,
 .goal-item {
@@ -688,9 +696,7 @@ button:active {
   background: var(--accent);
 }
 
-/* =====================================
-   INVITES / QR
-   ===================================== */
+/* INVITES / QR */
 
 .invite-result {
   margin-top: 13px;
@@ -716,9 +722,7 @@ button:active {
   max-width: 100%;
 }
 
-/* =====================================
-   MESSAGES
-   ===================================== */
+/* MESSAGES */
 
 #message,
 .message {
@@ -744,9 +748,7 @@ button:active {
   color: var(--success);
 }
 
-/* =====================================
-   FOOTER
-   ===================================== */
+/* FOOTER */
 
 footer {
   display: flex;
@@ -763,9 +765,7 @@ footer {
   font-weight: 800;
 }
 
-/* =====================================
-   RESPONSIVE
-   ===================================== */
+/* RESPONSIVE */
 
 @media (min-width: 700px) {
   body {
@@ -812,17 +812,15 @@ footer {
   }
 
   .theme-switch {
-    gap: 2px;
-    padding: 3px;
+    gap: 6px;
+    padding: 4px 6px;
   }
 
-  .theme-switch > span {
-    font-size: 8px;
-  }
-
-  .theme-switch button {
-    width: 25px;
-    height: 25px;
+  .theme-switch .theme-dot {
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    min-height: 27px;
   }
 
   .panel,
@@ -842,9 +840,11 @@ footer {
 }
 
 @media (max-width: 360px) {
-  .theme-switch button {
-    width: 23px;
-    height: 24px;
+  .theme-switch .theme-dot {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    min-height: 25px;
   }
 
   .back-button {
@@ -857,9 +857,7 @@ footer {
   }
 }
 
-/* =====================================
-   ACCESSIBILITY
-   ===================================== */
+/* ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible,
@@ -877,3 +875,5 @@ select:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+   
