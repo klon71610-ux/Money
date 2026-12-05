@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html data-theme="pink" lang="uk">
 <head>
@@ -24,7 +23,6 @@
     (function () {
       try {
         const theme = localStorage.getItem("offline_savings_theme_v1");
-
         document.documentElement.dataset.theme =
           theme === "pink" ? "pink" : "military";
       } catch (error) {
@@ -35,273 +33,171 @@
 </head>
 
 <body>
-
 <div class="app">
 
-  <!-- ПОВЕРНЕННЯ НА ГОЛОВНУ -->
   <button class="back-button" id="backHomeButton" type="button">
     ← НА ГОЛОВНУ
   </button>
 
-  <!-- HEADER -->
   <header class="main-header">
-
     <div class="brand-mark">OS</div>
-
     <div>
       <h1>OFFLINE SAVINGS</h1>
       <p>SHARED WALLET SYSTEM</p>
     </div>
-
     <span class="online-mark">● SYSTEM</span>
-
   </header>
 
   <div class="message" id="message" role="status"></div>
 
-
-  <!-- =====================================
-       АВТОРИЗАЦІЯ
-  ====================================== -->
-
+  <!-- АВТОРИЗАЦІЯ -->
   <section class="auth-panel" id="authPanel">
-
     <div class="tabs">
-
-      <button class="tab active" id="loginTab" type="button">
-        ВХІД
-      </button>
-
-      <button class="tab" id="registerTab" type="button">
-        РЕЄСТРАЦІЯ
-      </button>
-
+      <button class="tab active" id="loginTab" type="button">ВХІД</button>
+      <button class="tab" id="registerTab" type="button">РЕЄСТРАЦІЯ</button>
     </div>
 
-
-    <!-- ВХІД -->
-
     <form id="loginForm">
-
       <div class="section-label">ACCOUNT ACCESS</div>
-
       <h2>Вхід до системи</h2>
 
       <label for="loginEmail">Електронна пошта</label>
-
-      <input
-        autocomplete="email"
-        id="loginEmail"
-        required
-        type="email"
-      >
+      <input autocomplete="email" id="loginEmail" required type="email">
 
       <label for="loginPassword">Пароль</label>
+      <input autocomplete="current-password" id="loginPassword" required type="password">
 
-      <input
-        autocomplete="current-password"
-        id="loginPassword"
-        required
-        type="password"
-      >
-
-      <button class="primary-button" type="submit">
-        УВІЙТИ
-      </button>
-
+      <button class="primary-button" type="submit">УВІЙТИ</button>
     </form>
 
-
-    <!-- РЕЄСТРАЦІЯ -->
-
     <form class="hidden" id="registerForm">
-
       <div class="section-label">NEW ACCOUNT</div>
-
       <h2>Створити обліковий запис</h2>
 
       <label for="registerName">Ім'я учасника</label>
-
-      <input
-        autocomplete="name"
-        id="registerName"
-        maxlength="40"
-        required
-        type="text"
-      >
+      <input autocomplete="name" id="registerName" maxlength="40" required type="text">
 
       <label for="registerEmail">Електронна пошта</label>
-
-      <input
-        autocomplete="email"
-        id="registerEmail"
-        required
-        type="email"
-      >
+      <input autocomplete="email" id="registerEmail" required type="email">
 
       <label for="registerPassword">Пароль</label>
+      <input autocomplete="new-password" id="registerPassword" minlength="8" required type="password">
 
-      <input
-        autocomplete="new-password"
-        id="registerPassword"
-        minlength="8"
-        required
-        type="password"
-      >
-
-      <button class="primary-button" type="submit">
-        СТВОРИТИ АКАУНТ
-      </button>
-
+      <button class="primary-button" type="submit">СТВОРИТИ АКАУНТ</button>
     </form>
-
   </section>
 
-
-  <!-- =====================================
-       ОСОБИСТИЙ КАБІНЕТ
-  ====================================== -->
-
+  <!-- ОСОБИСТИЙ КАБІНЕТ -->
   <main class="hidden" id="accountPanel">
 
-
-    <!-- PERSONAL ACCOUNT -->
-
     <div class="account-top-grid">
-
       <section class="welcome-card">
-
         <div class="section-label">PERSONAL ACCOUNT</div>
-
         <h2 id="welcomeName">Мій кабінет</h2>
-
         <p class="muted" id="userEmail"></p>
-
-        <span class="status-pill">
-          ● АКАУНТ АКТИВНИЙ
-        </span>
-
+        <span class="status-pill">● АКАУНТ АКТИВНИЙ</span>
       </section>
-
     </div>
 
-
-    <!-- =====================================
-         НАВІГАЦІЯ КАБІНЕТУ
-    ====================================== -->
-
+    <!-- НАВІГАЦІЯ -->
     <nav class="account-tabs" aria-label="Навігація кабінету">
-
-      <button
-        class="account-tab active"
-        data-page="profilePage"
-        type="button"
-      >
-        ПРОФІЛЬ
-      </button>
-
-      <button
-        class="account-tab"
-        data-page="walletPage"
-        type="button"
-      >
-        ГАМАНЕЦЬ
-      </button>
-
-      <button
-        class="account-tab"
-        data-page="familyTreePage"
-        type="button"
-      >
-        СІМЕЙНЕ ДЕРЕВО
-      </button>
-
-      <button
-        class="account-tab"
-        data-page="securityPage"
-        type="button"
-      >
-        БЕЗПЕКА
-      </button>
-
+      <button class="account-tab active" data-page="profilePage" type="button">ПРОФІЛЬ</button>
+      <button class="account-tab" data-page="walletPage" type="button">ГАМАНЕЦЬ</button>
+      <button class="account-tab" data-page="familyTreePage" type="button">СІМЕЙНЕ ДЕРЕВО</button>
+      <button class="account-tab" data-page="securityPage" type="button">БЕЗПЕКА</button>
     </nav>
 
-
-    <!-- =====================================
-         ПРОФІЛЬ
-    ====================================== -->
-
+    <!-- ПРОФІЛЬ -->
     <section class="page active" id="profilePage">
-
       <div class="section-heading">
-
-        <div class="section-label">
-          USER INFORMATION
-        </div>
-
+        <div class="section-label">USER INFORMATION</div>
         <h2>Мій профіль</h2>
-
       </div>
 
-
-      <!-- ПЕРЕМИКАЧ ТЕМИ -->
-
+      <!-- ТЕМА -->
       <div class="panel theme-panel">
-
         <div class="theme-panel-header">
-
           <div>
-            <div class="section-label">
-              INTERFACE DESIGN
-            </div>
-
+            <div class="section-label">INTERFACE DESIGN</div>
             <h3>ОФОРМЛЕННЯ</h3>
           </div>
 
           <div class="theme-switch">
+            <button aria-label="Графітова тема" class="theme-dot theme-dot-military"
+              data-theme-choice="military" id="militaryThemeButton"
+              title="Графітова тема" type="button"></button>
 
-            <button
-              aria-label="Графітова тема"
-              class="theme-dot theme-dot-military"
-              data-theme-choice="military"
-              id="militaryThemeButton"
-              title="Графітова тема"
-              type="button"
-            ></button>
-
-            <button
-              aria-label="Рожева тема"
-              class="theme-dot theme-dot-pink"
-              data-theme-choice="pink"
-              id="pinkThemeButton"
-              title="Рожева тема"
-              type="button"
-            ></button>
-
+            <button aria-label="Рожева тема" class="theme-dot theme-dot-pink"
+              data-theme-choice="pink" id="pinkThemeButton"
+              title="Рожева тема" type="button"></button>
           </div>
-
         </div>
 
-        <p
-          aria-live="polite"
-          class="muted"
-          id="themeStatus"
-        >
+        <p aria-live="polite" class="muted" id="themeStatus">
           Обрана тема зберігається автоматично.
         </p>
-
       </div>
 
+      <!-- ФОТО ПРОФІЛЮ -->
+      <div class="panel profile-photo-card">
+        <div class="section-label">PROFILE PHOTO</div>
+        <h3>МОЄ ФОТО</h3>
+
+        <div class="profile-photo-layout">
+          <div class="profile-photo-preview-wrap">
+            <img
+              id="profileAvatarPreview"
+              class="profile-avatar-preview"
+              src=""
+              alt="Фото профілю"
+              hidden
+            >
+            <div id="profileAvatarPlaceholder" class="profile-avatar-placeholder">
+              <span>OS</span>
+            </div>
+          </div>
+
+          <div class="profile-photo-info">
+            <p class="muted">
+              Додай фотографію, яка відображатиметься у сімейному дереві.
+            </p>
+
+            <input
+              type="file"
+              id="profileAvatarInput"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            >
+
+            <button
+              type="button"
+              id="chooseProfileAvatarButton"
+              class="secondary-button"
+            >
+              ОБРАТИ ФОТО
+            </button>
+
+            <button
+              type="button"
+              id="uploadProfileAvatarButton"
+              class="primary-button"
+              disabled
+            >
+              ЗБЕРЕГТИ ФОТО
+            </button>
+
+            <p id="profileAvatarMessage" class="profile-photo-message" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <p class="muted profile-photo-hint">
+          Формати JPG, PNG або WEBP. Максимальний розмір — 5 МБ.
+        </p>
+      </div>
 
       <!-- ДАНІ ПРОФІЛЮ -->
-
       <div class="panel">
-
-        <div
-          class="profile-summary hidden"
-          id="profileSummary"
-        >
-
+        <div class="profile-summary hidden" id="profileSummary">
           <div class="detail-row">
             <span>Ім'я учасника</span>
             <strong id="profileNameDisplay">—</strong>
@@ -312,60 +208,27 @@
             <strong id="profileEmailDisplay">—</strong>
           </div>
 
-          <button
-            class="secondary-button"
-            id="editProfileButton"
-            type="button"
-          >
+          <button class="secondary-button" id="editProfileButton" type="button">
             РЕДАГУВАТИ
           </button>
-
         </div>
-
 
         <div id="profileEditForm">
+          <label for="profileName">Ім'я учасника</label>
+          <input id="profileName" maxlength="40" placeholder="Введи ім'я" type="text">
 
-          <label for="profileName">
-            Ім'я учасника
-          </label>
+          <label for="profileEmail">Електронна пошта</label>
+          <input disabled id="profileEmail" type="email">
 
-          <input
-            id="profileName"
-            maxlength="40"
-            placeholder="Введи ім'я"
-            type="text"
-          >
-
-          <label for="profileEmail">
-            Електронна пошта
-          </label>
-
-          <input
-            disabled
-            id="profileEmail"
-            type="email"
-          >
-
-          <button
-            class="primary-button"
-            id="saveProfileButton"
-            type="button"
-          >
+          <button class="primary-button" id="saveProfileButton" type="button">
             ЗБЕРЕГТИ ПРОФІЛЬ
           </button>
-
         </div>
-
       </div>
 
-
       <!-- ДАНІ АКАУНТА -->
-
       <div class="panel">
-
-        <div class="section-label">
-          ACCOUNT DETAILS
-        </div>
+        <div class="section-label">ACCOUNT DETAILS</div>
 
         <div class="detail-row">
           <span>Статус</span>
@@ -381,346 +244,127 @@
           <span>ID користувача</span>
           <strong id="userIdShort">—</strong>
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================
-         СПІЛЬНИЙ ГАМАНЕЦЬ
-    ====================================== -->
-
+    <!-- СПІЛЬНИЙ ГАМАНЕЦЬ -->
     <section class="page" id="walletPage">
-
       <div class="section-heading">
-
-        <div class="section-label">
-          SHARED FINANCE
-        </div>
-
+        <div class="section-label">SHARED FINANCE</div>
         <h2>Спільний гаманець</h2>
-
       </div>
 
-
-      <!-- СТВОРЕННЯ АБО ПРИЄДНАННЯ -->
-
       <div class="panel" id="noWalletPanel">
-
         <h3>ПІДКЛЮЧЕННЯ ДО ГАМАНЦЯ</h3>
+        <p class="muted">Створи новий гаманець або приєднайся до вже існуючого.</p>
 
-        <p class="muted">
-          Створи новий гаманець або приєднайся до вже існуючого.
-        </p>
+        <label for="newWalletName">Назва гаманця</label>
+        <input id="newWalletName" maxlength="60" placeholder="Наприклад, Сімейний бюджет" type="text">
 
-        <label for="newWalletName">
-          Назва гаманця
-        </label>
-
-        <input
-          id="newWalletName"
-          maxlength="60"
-          placeholder="Наприклад, Сімейний бюджет"
-          type="text"
-        >
-
-        <button
-          class="primary-button"
-          id="createWalletButton"
-          type="button"
-        >
+        <button class="primary-button" id="createWalletButton" type="button">
           + СТВОРИТИ ГАМАНЕЦЬ
         </button>
 
-        <div class="separator">
-          <span>АБО</span>
-        </div>
+        <div class="separator"><span>АБО</span></div>
 
-        <label for="inviteCode">
-          Код запрошення
-        </label>
+        <label for="inviteCode">Код запрошення</label>
+        <input autocomplete="off" id="inviteCode" placeholder="Введи код запрошення" type="text">
 
-        <input
-          autocomplete="off"
-          id="inviteCode"
-          placeholder="Введи код запрошення"
-          type="text"
-        >
-
-        <button
-          class="secondary-button"
-          id="joinWalletButton"
-          type="button"
-        >
+        <button class="secondary-button" id="joinWalletButton" type="button">
           ПРИЄДНАТИСЯ ДО ГАМАНЦЯ
         </button>
-
       </div>
 
-
-      <!-- АКТИВНИЙ ГАМАНЕЦЬ -->
-
       <div class="hidden" id="walletPanel">
-
-
-        <!-- БАЛАНС -->
-
         <div class="wallet-card">
-
-          <div class="section-label">
-            SHARED WALLET
-          </div>
-
-          <h2 id="walletName">
-            Спільний гаманець
-          </h2>
+          <div class="section-label">SHARED WALLET</div>
+          <h2 id="walletName">Спільний гаманець</h2>
 
           <div class="wallet-balance">
-
             <span>ЗАГАЛЬНИЙ БАЛАНС UAH</span>
-
             <strong id="balanceUAH">0,00 ₴</strong>
-
           </div>
 
           <div class="wallet-balance secondary-balance">
-
             <span>ЗАГАЛЬНИЙ БАЛАНС USD</span>
-
             <strong id="balanceUSD">0,00 $</strong>
-
           </div>
 
-          <p class="wallet-note">
-            UAH та USD обліковуються окремо.
-          </p>
-
+          <p class="wallet-note">UAH та USD обліковуються окремо.</p>
         </div>
 
-
-        <!-- НАВІГАЦІЯ ГАМАНЦЯ -->
-
-        <nav
-          aria-label="Розділи гаманця"
-          class="wallet-tabs"
-          role="tablist"
-        >
-
-          <button
-            aria-controls="wallet-members"
-            aria-selected="true"
-            class="wallet-tab active"
-            data-wallet-tab="members"
-            role="tab"
-            type="button"
-          >
-            Учасники
-          </button>
-
-          <button
-            aria-controls="wallet-transactions"
-            aria-selected="false"
-            class="wallet-tab"
-            data-wallet-tab="transactions"
-            role="tab"
-            type="button"
-          >
-            Операції коштами
-          </button>
-
-          <button
-            aria-controls="wallet-expenses"
-            aria-selected="false"
-            class="wallet-tab"
-            data-wallet-tab="expenses"
-            role="tab"
-            type="button"
-          >
-            Спільні витрати
-          </button>
-
-          <button
-            aria-controls="wallet-balance"
-            aria-selected="false"
-            class="wallet-tab"
-            data-wallet-tab="balance"
-            role="tab"
-            type="button"
-          >
-            Баланс між учасниками
-          </button>
-
-          <button
-            aria-controls="wallet-expense-history"
-            aria-selected="false"
-            class="wallet-tab"
-            data-wallet-tab="expense-history"
-            role="tab"
-            type="button"
-          >
-            Історія витрат
-          </button>
-
-          <button
-            aria-controls="wallet-transaction-history"
-            aria-selected="false"
-            class="wallet-tab"
-            data-wallet-tab="transaction-history"
-            role="tab"
-            type="button"
-          >
-            Історія операцій
-          </button>
-
+        <nav aria-label="Розділи гаманця" class="wallet-tabs" role="tablist">
+          <button aria-controls="wallet-members" aria-selected="true" class="wallet-tab active" data-wallet-tab="members" role="tab" type="button">Учасники</button>
+          <button aria-controls="wallet-transactions" aria-selected="false" class="wallet-tab" data-wallet-tab="transactions" role="tab" type="button">Операції коштами</button>
+          <button aria-controls="wallet-expenses" aria-selected="false" class="wallet-tab" data-wallet-tab="expenses" role="tab" type="button">Спільні витрати</button>
+          <button aria-controls="wallet-balance" aria-selected="false" class="wallet-tab" data-wallet-tab="balance" role="tab" type="button">Баланс між учасниками</button>
+          <button aria-controls="wallet-expense-history" aria-selected="false" class="wallet-tab" data-wallet-tab="expense-history" role="tab" type="button">Історія витрат</button>
+          <button aria-controls="wallet-transaction-history" aria-selected="false" class="wallet-tab" data-wallet-tab="transaction-history" role="tab" type="button">Історія операцій</button>
         </nav>
 
-
-        <!-- УЧАСНИКИ -->
-
-        <section
-          class="wallet-tab-panel active"
-          data-wallet-panel="members"
-          id="wallet-members"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel active" data-wallet-panel="members" id="wallet-members" role="tabpanel">
           <div class="panel">
-
             <div class="section-label">MEMBERS</div>
-
             <h3>УЧАСНИКИ ГАМАНЦЯ</h3>
-
-            <div class="members-list" id="membersList">
-              Завантаження...
-            </div>
-
+            <div class="members-list" id="membersList">Завантаження...</div>
           </div>
 
-
-          <!-- ЗАПРОШЕННЯ -->
-
           <div class="panel">
-
             <div class="section-label">INVITATION</div>
-
             <h3>ЗАПРОСИТИ УЧАСНИКА</h3>
+            <p class="muted">Створи одноразове запрошення. Воно діє 24 години.</p>
 
-            <p class="muted">
-              Створи одноразове запрошення. Воно діє 24 години.
-            </p>
-
-            <button
-              class="primary-button"
-              id="createInviteButton"
-              type="button"
-            >
+            <button class="primary-button" id="createInviteButton" type="button">
               СТВОРИТИ ЗАПРОШЕННЯ
             </button>
 
             <div class="invite-result hidden" id="inviteResult">
-
               <label>Посилання запрошення</label>
-
               <input id="inviteLink" readonly type="text">
 
-              <button
-                class="secondary-button"
-                id="copyInviteButton"
-                type="button"
-              >
+              <button class="secondary-button" id="copyInviteButton" type="button">
                 КОПІЮВАТИ ПОСИЛАННЯ
               </button>
 
               <div class="qr-code" id="qrCode"></div>
-
-              <p class="muted">
-                Або передай код запрошення:
-              </p>
-
+              <p class="muted">Або передай код запрошення:</p>
               <strong class="invite-token" id="inviteToken"></strong>
-
             </div>
-
           </div>
-
         </section>
 
-
-        <!-- ОПЕРАЦІЇ -->
-
-        <section
-          class="wallet-tab-panel"
-          data-wallet-panel="transactions"
-          id="wallet-transactions"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel" data-wallet-panel="transactions" id="wallet-transactions" role="tabpanel">
           <div class="panel">
-
             <div class="section-label">TRANSACTIONS</div>
-
             <h3>ОПЕРАЦІЇ З КОШТАМИ</h3>
 
             <label for="transactionType">Тип операції</label>
-
             <select id="transactionType">
               <option value="deposit">Поповнення</option>
               <option value="withdrawal">Зняття</option>
             </select>
 
             <label for="transactionCurrency">Валюта</label>
-
             <select id="transactionCurrency">
               <option value="UAH">UAH — гривня</option>
               <option value="USD">USD — долар</option>
             </select>
 
             <label for="transactionAmount">Сума</label>
-
-            <input
-              id="transactionAmount"
-              min="0.01"
-              placeholder="0.00"
-              step="0.01"
-              type="number"
-            >
+            <input id="transactionAmount" min="0.01" placeholder="0.00" step="0.01" type="number">
 
             <label for="transactionComment">Коментар</label>
+            <input id="transactionComment" maxlength="200" placeholder="Призначення операції" type="text">
 
-            <input
-              id="transactionComment"
-              maxlength="200"
-              placeholder="Призначення операції"
-              type="text"
-            >
-
-            <button
-              class="primary-button"
-              id="saveTransactionButton"
-              type="button"
-            >
+            <button class="primary-button" id="saveTransactionButton" type="button">
               ЗБЕРЕГТИ ОПЕРАЦІЮ
             </button>
-
           </div>
-
         </section>
 
-
-        <!-- СПІЛЬНІ ВИТРАТИ -->
-
-        <section
-          class="wallet-tab-panel"
-          data-wallet-panel="expenses"
-          id="wallet-expenses"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel" data-wallet-panel="expenses" id="wallet-expenses" role="tabpanel">
           <div class="panel expenses-panel">
-
             <div class="section-label">SHARED EXPENSES</div>
-
             <h3>СПІЛЬНІ ВИТРАТИ</h3>
 
             <p class="muted">
@@ -729,7 +373,6 @@
             </p>
 
             <div class="expense-summary">
-
               <div class="expense-summary-card">
                 <span>ЗАГАЛЬНІ ВИТРАТИ UAH</span>
                 <strong id="expensesTotalUAH">0,00 ₴</strong>
@@ -739,24 +382,13 @@
                 <span>ЗАГАЛЬНІ ВИТРАТИ USD</span>
                 <strong id="expensesTotalUSD">0,00 $</strong>
               </div>
-
             </div>
 
-
             <form class="expense-form" id="sharedExpenseForm">
-
               <label for="sharedExpenseTitle">Назва витрати</label>
-
-              <input
-                id="sharedExpenseTitle"
-                maxlength="120"
-                placeholder="Наприклад, продукти"
-                required
-                type="text"
-              >
+              <input id="sharedExpenseTitle" maxlength="120" placeholder="Наприклад, продукти" required type="text">
 
               <label for="sharedExpenseCategory">Категорія</label>
-
               <select id="sharedExpenseCategory" required>
                 <option value="Продукти">Продукти</option>
                 <option value="Житло">Житло та комунальні</option>
@@ -768,332 +400,140 @@
               </select>
 
               <label for="sharedExpenseAmount">Сума</label>
-
-              <input
-                id="sharedExpenseAmount"
-                inputmode="decimal"
-                min="0.01"
-                placeholder="0.00"
-                required
-                step="0.01"
-                type="number"
-              >
+              <input id="sharedExpenseAmount" inputmode="decimal" min="0.01" placeholder="0.00" required step="0.01" type="number">
 
               <label for="sharedExpenseCurrency">Валюта</label>
-
               <select id="sharedExpenseCurrency">
                 <option value="UAH">UAH — гривня</option>
                 <option value="USD">USD — долар</option>
               </select>
 
-              <label for="sharedExpensePayer">
-                Хто фактично оплатив
-              </label>
-
+              <label for="sharedExpensePayer">Хто фактично оплатив</label>
               <select id="sharedExpensePayer" required>
                 <option value="">Завантаження учасників...</option>
               </select>
 
               <label for="sharedExpenseDate">Дата витрати</label>
+              <input id="sharedExpenseDate" required type="date">
 
-              <input
-                id="sharedExpenseDate"
-                required
-                type="date"
-              >
+              <label for="sharedExpenseNote">Коментар (необов'язково)</label>
+              <textarea id="sharedExpenseNote" maxlength="500" placeholder="Додаткова інформація" rows="2"></textarea>
 
-              <label for="sharedExpenseNote">
-                Коментар (необов'язково)
-              </label>
-
-              <textarea
-                id="sharedExpenseNote"
-                maxlength="500"
-                placeholder="Додаткова інформація"
-                rows="2"
-              ></textarea>
-
-              <button
-                class="primary-button expense-submit"
-                type="submit"
-              >
+              <button class="primary-button expense-submit" type="submit">
                 ＋ ДОДАТИ ВИТРАТУ
               </button>
-
             </form>
-
           </div>
-
         </section>
 
-
-        <!-- БАЛАНС МІЖ УЧАСНИКАМИ -->
-
-        <section
-          class="wallet-tab-panel"
-          data-wallet-panel="balance"
-          id="wallet-balance"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel" data-wallet-panel="balance" id="wallet-balance" role="tabpanel">
           <div class="expense-subsection">
-
             <div class="section-label">SETTLEMENT</div>
-
             <h3>БАЛАНС МІЖ УЧАСНИКАМИ</h3>
-
             <div class="expense-settlement" id="expenseSettlement">
               Додай першу витрату для розрахунку.
             </div>
-
           </div>
-
         </section>
 
-
-        <!-- ІСТОРІЯ ВИТРАТ -->
-
-        <section
-          class="wallet-tab-panel"
-          data-wallet-panel="expense-history"
-          id="wallet-expense-history"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel" data-wallet-panel="expense-history" id="wallet-expense-history" role="tabpanel">
           <div class="expense-subsection">
-
             <div class="section-label">EXPENSE HISTORY</div>
-
             <h3>ІСТОРІЯ ВИТРАТ</h3>
-
             <div class="shared-expenses-list" id="sharedExpensesList">
-
-              <div class="empty-state">
-                Витрат поки немає
-              </div>
-
+              <div class="empty-state">Витрат поки немає</div>
             </div>
-
           </div>
-
         </section>
 
-
-        <!-- ІСТОРІЯ ОПЕРАЦІЙ -->
-
-        <section
-          class="wallet-tab-panel"
-          data-wallet-panel="transaction-history"
-          id="wallet-transaction-history"
-          role="tabpanel"
-        >
-
+        <section class="wallet-tab-panel" data-wallet-panel="transaction-history" id="wallet-transaction-history" role="tabpanel">
           <div class="panel">
-
             <div class="section-label">HISTORY</div>
-
             <h3>ІСТОРІЯ ОПЕРАЦІЙ</h3>
-
             <div class="transactions-list" id="transactionsList">
-
-              <div class="empty-state">
-                Операцій поки немає
-              </div>
-
+              <div class="empty-state">Операцій поки немає</div>
             </div>
-
           </div>
-
         </section>
 
-
-        <!-- ОНОВЛЕННЯ ГАМАНЦЯ -->
-
-        <button
-          class="secondary-button"
-          id="refreshWalletButton"
-          type="button"
-        >
+        <button class="secondary-button" id="refreshWalletButton" type="button">
           ОНОВИТИ ДАНІ
         </button>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================
-         СІМЕЙНЕ ДЕРЕВО — ОКРЕМА ВКЛАДКА
-    ====================================== -->
-
+    <!-- СІМЕЙНЕ ДЕРЕВО -->
     <section class="page" id="familyTreePage">
-
       <div class="section-heading">
-
-        <div class="section-label">
-          OUR FAMILY
-        </div>
-
+        <div class="section-label">OUR FAMILY</div>
         <h2>Сімейне дерево</h2>
-
-        <p class="muted">
-          Наша спільна історія та фінансові цілі
-        </p>
-
+        <p class="muted">Наша спільна історія та фінансові цілі</p>
       </div>
 
-
       <div class="panel family-tree-panel">
-
         <div class="family-tree-heading">
-
           <h3>НАША СІМ'Я</h3>
-
-          <p class="muted">
-            Учасники активного спільного гаманця
-          </p>
-
+          <p class="muted">Учасники активного спільного гаманця</p>
         </div>
 
-
         <div class="family-tree-stage" id="familyTreeStage">
-
-          <!-- ОРИГІНАЛЬНЕ ЗОБРАЖЕННЯ -->
-
           <img
             class="family-tree-background"
             src="assets/family-tree-base.jpeg"
             alt="Сімейне дерево"
           >
 
-          <!-- ФОТО УЧАСНИКІВ -->
-
-          <div
-            class="family-tree-members"
-            id="familyTreeMembers"
-          ></div>
-
-          <!-- ФОТО ВЛАСНИКА ГАМАНЦЯ -->
-
-          <div
-            class="family-tree-owner"
-            id="familyTreeOwner"
-          ></div>
-
+          <div class="family-tree-members" id="familyTreeMembers"></div>
+          <div class="family-tree-owner" id="familyTreeOwner"></div>
         </div>
 
-
-        <div
-          class="family-tree-message"
-          id="familyTreeMessage"
-          aria-live="polite"
-        >
+        <div class="family-tree-message" id="familyTreeMessage" aria-live="polite">
           Учасники спільного гаманця з'являться тут
         </div>
-
       </div>
-
     </section>
 
-
-    <!-- =====================================
-         БЕЗПЕКА
-    ====================================== -->
-
+    <!-- БЕЗПЕКА -->
     <section class="page" id="securityPage">
-
       <div class="section-heading">
-
         <div class="section-label">SECURITY CENTER</div>
-
         <h2>Безпека</h2>
-
       </div>
 
-
-      <!-- ЗМІНА ПАРОЛЯ -->
-
       <div class="panel">
-
         <h3>ЗМІНА ПАРОЛЯ</h3>
 
         <label for="newPassword">Новий пароль</label>
-
-        <input
-          autocomplete="new-password"
-          id="newPassword"
-          minlength="8"
-          type="password"
-        >
+        <input autocomplete="new-password" id="newPassword" minlength="8" type="password">
 
         <label for="confirmPassword">Повторити пароль</label>
+        <input autocomplete="new-password" id="confirmPassword" minlength="8" type="password">
 
-        <input
-          autocomplete="new-password"
-          id="confirmPassword"
-          minlength="8"
-          type="password"
-        >
-
-        <button
-          class="primary-button"
-          id="changePasswordButton"
-          type="button"
-        >
+        <button class="primary-button" id="changePasswordButton" type="button">
           ЗМІНИТИ ПАРОЛЬ
         </button>
-
       </div>
-
-
-      <!-- ВИХІД -->
 
       <div class="panel danger-panel">
-
         <h3>ЗАВЕРШЕННЯ СЕАНСУ</h3>
+        <p class="muted">Вийти з облікового запису на цьому пристрої.</p>
 
-        <p class="muted">
-          Вийти з облікового запису на цьому пристрої.
-        </p>
-
-        <button
-          class="danger-button"
-          id="logoutButton"
-          type="button"
-        >
+        <button class="danger-button" id="logoutButton" type="button">
           ВИЙТИ З АКАУНТА
         </button>
-
       </div>
-
     </section>
-
   </main>
 
-
-  <!-- FOOTER -->
-
   <footer>
-
     <span>OFFLINE SAVINGS</span>
-
     <span>SHARED SYSTEM</span>
-
   </footer>
-
 </div>
 
-
-<!-- =====================================
-     ПІДКЛЮЧЕННЯ СКРИПТІВ
-====================================== -->
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-
 <script src="./supabase.js"></script>
-
 <script src="./shared-auth.js"></script>
 
 </body>
