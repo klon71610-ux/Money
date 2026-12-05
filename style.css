@@ -1279,3 +1279,40 @@ html[data-theme="pink"] body { background:radial-gradient(ellipse at 12% 0%,rgba
 html[data-theme="pink"] .panel,html[data-theme="pink"] .stat-card,html[data-theme="pink"] .balance-card { border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
 html[data-theme="pink"] .button-main { background:linear-gradient(135deg,#c987a7,#ad668b); box-shadow:0 8px 20px rgba(164,91,128,.20); }
 html[data-theme="pink"] input,html[data-theme="pink"] select,html[data-theme="pink"] textarea { border-radius:14px; }
+/* Кнопка повернення на головну */
+.back-home,
+.back-to-home,
+a[href="index.html"] {
+    margin-top: 16px;
+}
+
+/* MILITARY — категорії та вибрані елементи */
+html[data-theme="military"] select,
+html[data-theme="military"] option,
+html[data-theme="military"] select:focus {
+    background-color: #303b32;
+    color: #e5eadf;
+    border-color: #687761;
+}
+
+html[data-theme="military"] select:focus {
+    box-shadow: 0 0 0 3px rgba(104, 119, 97, 0.25);
+}
+
+/* FEMININE — затемнені картки */
+html[data-theme="pink"] {
+    --surface: #f0e2e8;
+    --surface-2: #e8d5df;
+    --surface-3: #dfc5d3;
+    --input: #f6eaf0;
+    --border: #d5b9c8;
+    --shadow: 0 12px 30px rgba(90, 55, 75, 0.14);
+}
+
+html[data-theme="pink"] .card,
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .modal,
+html[data-theme="pink"] .wallet-card {
+    background: var(--surface);
+    border-color: var(--border);
+}
