@@ -1799,3 +1799,17 @@ html[data-theme="pink"] .account td {
     }
   }
 }
+/* PERSONAL ACCOUNT — BACK HOME BUTTON */
+#backHomeButton {
+  display: block;
+  margin-top: 28px;
+  margin-bottom: 24px;
+}
+
+/* iPhone + Android */
+@media (max-width: 768px) {
+  #backHomeButton {
+    margin-top: 36px;
+    margin-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+}
