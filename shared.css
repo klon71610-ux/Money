@@ -1813,3 +1813,14 @@ html[data-theme="pink"] .account td {
     margin-bottom: calc(30px + env(safe-area-inset-bottom));
   }
 }
+
+/* PERSONAL ACCOUNT BACKGROUND TEST */
+html[data-theme="pink"] body {
+  background: #E8C9D5 !important;
+}
+
+html[data-theme="pink"] body main,
+html[data-theme="pink"] body .page,
+html[data-theme="pink"] body .container {
+  background: #E8C9D5 !important;
+}
