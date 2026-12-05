@@ -1648,6 +1648,176 @@ html[data-theme="military"] .palette-toggle {
   *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
+     
+/* =================================
+   PROFILE COLOR PALETTE
+================================= */
+
+.palette-profile-panel {
+  position: relative;
+  overflow: visible;
+}
+
+.palette-center {
+  display: flex;
+  justify-content: center;
+  padding: 22px 0;
+}
+
+.palette-round-button {
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--border, #bda5b1);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%,
+      rgba(255,255,255,.4),
+      transparent 55%),
+    var(--accent, #b76d91);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0,0,0,.17);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.palette-round-button:hover {
+  transform: scale(1.06) rotate(-5deg);
+  box-shadow: 0 16px 34px rgba(0,0,0,.22);
+}
+
+.palette-round-button span {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.palette-round-button small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.palette-menu {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  margin-top: 8px;
+  border: 1px solid var(--border, #bda5b1);
+  border-radius: 20px;
+  background: var(--surface, #ead9e2);
+  animation: paletteAppear .2s ease;
+}
+
+.palette-menu.open {
+  display: flex;
+}
+
+.palette-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg, #f0e3e9);
+  color: var(--text, #493541);
+  cursor: pointer;
+}
+
+.palette-option span:nth-child(2) {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.palette-option-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent, #b76d91);
+  color: white;
+  font-weight: 700;
+}
+
+.palette-option input[type="color"] {
+  width: 42px;
+  height: 36px;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.palette-reset-button {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border, #bda5b1);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text, #493541);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.palette-reset-button:hover {
+  background: rgba(128,128,128,.12);
+}
+
+@keyframes paletteAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html[data-theme="military"] .palette-round-button {
+  background: linear-gradient(145deg, #718477, #39483e);
+  border-color: #849488;
+}
+
+html[data-theme="military"] .palette-menu {
+  background: #29342d;
+  border-color: #526258;
+}
+
+html[data-theme="military"] .palette-option {
+  background: #354239;
+  color: #edf1eb;
+}
+
+html[data-theme="military"] .palette-option-icon {
+  background: #657a69;
+}
+
+html[data-theme="military"] .palette-reset-button {
+  color: #edf1eb;
+  border-color: #647468;
+}
+
+@media (max-width: 480px) {
+  .palette-round-button {
+    width: 96px;
+    height: 96px;
+  }
+
+  .palette-menu {
+    padding: 12px;
+  }
+}
+
   }
 }
 
