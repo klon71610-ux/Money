@@ -1353,3 +1353,9 @@ html[data-theme="pink"] #profileSummary .profile-value {
     padding: 12px;
   }
 }
+#expenseMonthFilter,
+#apartmentMonth {
+  width: 95%;
+  max-width: 95%;
+  min-width: 0;
+}
