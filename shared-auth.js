@@ -1,5 +1,4 @@
 
-
 "use strict";
 
 /* =========================================
@@ -16,6 +15,11 @@ let accountInitialized = false;
 
 const FAMILY_PHOTOS_BUCKET = "family-photos";
 const FAMILY_PHOTO_URL_TTL = 60 * 60;
+const MAX_PROFILE_PHOTO_SIZE = 5 * 1024 * 1024;
+
+let selectedProfileAvatar = null;
+let profileAvatarPreviewUrl = null;
+let familyTreeRequestId = 0;
 
 /* =========================================
    ТЕМИ ОФОРМЛЕННЯ
@@ -82,7 +86,6 @@ const FAMILY_PHOTO_URL_TTL = 60 * 60;
   }
 })();
 
-
 /* =========================================
    ВКЛАДКИ СПІЛЬНОГО ГАМАНЦЯ
    ========================================= */
@@ -111,7 +114,6 @@ function activateWalletTab(tabName) {
     panel.hidden = !active;
   });
 }
-
 
 /* =========================================
    ПОВІДОМЛЕННЯ
@@ -160,7 +162,6 @@ function formatMoney(value, currency) {
   }).format(Number(value || 0)) + (currency === "USD" ? " $" : " ₴");
 }
 
-
 /* =========================================
    ПЕРЕМИКАННЯ СТОРІНОК
    ========================================= */
@@ -200,7 +201,6 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   openPage(tab.dataset.page);
 });
-
 
 /* =========================================
    АВТОРИЗАЦІЯ — ВІКНА
@@ -258,7 +258,22 @@ function showAuth() {
   currentWallet = null;
   currentProfile = null;
   accountInitialized = false;
+  selectedProfileAvatar = null;
 
+  if (profileAvatarPreviewUrl) {
+    URL.revokeObjectURL(profileAvatarPreviewUrl);
+    profileAvatarPreviewUrl = null;
+  }
+
+  if ($("profileAvatarInput")) {
+    $("profileAvatarInput").value = "";
+  }
+
+  if ($("uploadProfileAvatarButton")) {
+    $("uploadProfileAvatarButton").disabled = true;
+  }
+
+  setProfileAvatarPreview(null);
   clearFamilyTree();
 
   $("accountPanel")?.classList.add("hidden");
@@ -273,6 +288,218 @@ function showAuth() {
   showLogin();
 }
 
+/* =========================================
+   ФОТО ПРОФІЛЮ
+   ========================================= */
+
+function showProfileAvatarMessage(message, error = false) {
+  const box = $("profileAvatarMessage");
+  if (!box) return;
+
+  box.textContent = message;
+  box.classList.toggle("error", error);
+}
+
+function setProfileAvatarPreview(url) {
+  const image = $("profileAvatarPreview");
+  const placeholder = $("profileAvatarPlaceholder");
+
+  if (image) {
+    if (url) {
+      image.src = url;
+      image.hidden = false;
+    } else {
+      image.removeAttribute("src");
+      image.hidden = true;
+    }
+  }
+
+  if (placeholder) {
+    placeholder.hidden = Boolean(url);
+  }
+}
+
+async function loadProfileAvatar() {
+  if (!currentProfile?.avatar_path) {
+    setProfileAvatarPreview(null);
+    return;
+  }
+
+  try {
+    const { data, error } = await client.storage
+      .from(FAMILY_PHOTOS_BUCKET)
+      .createSignedUrl(
+        currentProfile.avatar_path,
+        FAMILY_PHOTO_URL_TTL
+      );
+
+    if (error) throw error;
+
+    setProfileAvatarPreview(data?.signedUrl || null);
+  } catch (error) {
+    console.warn("Не вдалося завантажити фото профілю:", error);
+    setProfileAvatarPreview(null);
+  }
+}
+
+function selectProfileAvatar(event) {
+  const file = event.target.files?.[0];
+
+  if (!file) return;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    showProfileAvatarMessage(
+      "Дозволені формати: JPG, PNG або WEBP.",
+      true
+    );
+
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > MAX_PROFILE_PHOTO_SIZE) {
+    showProfileAvatarMessage(
+      "Фото має бути не більше 5 МБ.",
+      true
+    );
+
+    event.target.value = "";
+    return;
+  }
+
+  selectedProfileAvatar = file;
+
+  if (profileAvatarPreviewUrl) {
+    URL.revokeObjectURL(profileAvatarPreviewUrl);
+  }
+
+  profileAvatarPreviewUrl = URL.createObjectURL(file);
+  setProfileAvatarPreview(profileAvatarPreviewUrl);
+
+  const uploadButton = $("uploadProfileAvatarButton");
+
+  if (uploadButton) {
+    uploadButton.disabled = false;
+  }
+
+  showProfileAvatarMessage("Фото готове до завантаження.");
+}
+
+async function uploadProfileAvatar() {
+  if (!currentUser) {
+    showProfileAvatarMessage("Спочатку увійди в акаунт.", true);
+    return;
+  }
+
+  if (!selectedProfileAvatar) {
+    showProfileAvatarMessage("Спочатку вибери фотографію.", true);
+    return;
+  }
+
+  const button = $("uploadProfileAvatarButton");
+  setBusy(button, true, "ЗАВАНТАЖЕННЯ...");
+
+  const file = selectedProfileAvatar;
+
+  const extensionMap = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const extension = extensionMap[file.type];
+
+  if (!extension) {
+    showProfileAvatarMessage("Непідтримуваний формат фото.", true);
+    setBusy(button, false);
+    return;
+  }
+
+  const newPath =
+    `${currentUser.id}/avatar-${crypto.randomUUID()}.${extension}`;
+
+  const oldPath = currentProfile?.avatar_path || null;
+
+  try {
+    const { error: uploadError } = await client.storage
+      .from(FAMILY_PHOTOS_BUCKET)
+      .upload(newPath, file, {
+        contentType: file.type,
+        cacheControl: "3600",
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data, error: updateError } = await client
+      .from("profiles")
+      .update({
+        avatar_path: newPath,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", currentUser.id)
+      .select("id, display_name, created_at, avatar_path")
+      .single();
+
+    if (updateError) {
+      await client.storage
+        .from(FAMILY_PHOTOS_BUCKET)
+        .remove([newPath]);
+
+      throw updateError;
+    }
+
+    currentProfile = data;
+    selectedProfileAvatar = null;
+
+    if (profileAvatarPreviewUrl) {
+      URL.revokeObjectURL(profileAvatarPreviewUrl);
+      profileAvatarPreviewUrl = null;
+    }
+
+    if ($("profileAvatarInput")) {
+      $("profileAvatarInput").value = "";
+    }
+
+    if ($("uploadProfileAvatarButton")) {
+      $("uploadProfileAvatarButton").disabled = true;
+    }
+
+    await loadProfileAvatar();
+
+    if (currentWallet) {
+      await loadFamilyTree();
+    }
+
+    if (oldPath && oldPath !== newPath) {
+      const { error: removeError } = await client.storage
+        .from(FAMILY_PHOTOS_BUCKET)
+        .remove([oldPath]);
+
+      if (removeError) {
+        console.warn("Старе фото не видалено:", removeError);
+      }
+    }
+
+    showProfileAvatarMessage("Фотографію успішно оновлено.");
+
+  } catch (error) {
+    console.error("Помилка завантаження фото:", error);
+
+    showProfileAvatarMessage(
+      "Не вдалося завантажити фото: " + error.message,
+      true
+    );
+  } finally {
+    setBusy(button, false);
+  }
+}
 
 /* =========================================
    ПРОФІЛЬ — ВІДОБРАЖЕННЯ
@@ -342,7 +569,7 @@ async function loadProfile() {
         id: currentUser.id,
         display_name: name
       })
-      .select()
+      .select("id, display_name, created_at, avatar_path")
       .single();
 
     if (insertError) throw insertError;
@@ -355,8 +582,8 @@ async function loadProfile() {
   }
 
   showProfileSummary();
+  await loadProfileAvatar();
 }
-
 
 /* =========================================
    ПРОФІЛЬ — ЗБЕРЕЖЕННЯ
@@ -386,7 +613,7 @@ async function saveProfile() {
         display_name: name,
         updated_at: new Date().toISOString()
       })
-      .select()
+      .select("id, display_name, created_at, avatar_path")
       .single();
 
     if (error) throw error;
@@ -399,7 +626,7 @@ async function saveProfile() {
 
     currentProfile = {
       ...data,
-      avatar_path: currentProfile?.avatar_path || null
+      avatar_path: data.avatar_path || null
     };
 
     if ($("welcomeName")) {
@@ -421,12 +648,9 @@ async function saveProfile() {
   }
 }
 
-
 /* =========================================
    СІМЕЙНЕ ДЕРЕВО — ДОПОМІЖНІ ФУНКЦІЇ
    ========================================= */
-
-let familyTreeRequestId = 0;
 
 function clearFamilyTree(message = "Сімейне дерево поки недоступне.") {
   const membersBox = $("familyTreeMembers");
@@ -511,9 +735,7 @@ async function getFamilyTreeProfiles(walletId) {
     (members || []).map((member) => member.user_id).filter(Boolean)
   )];
 
-  if (!memberIds.length) {
-    return [];
-  }
+  if (!memberIds.length) return [];
 
   const { data: profiles, error: profilesError } = await client
     .from("profiles")
@@ -568,7 +790,6 @@ async function addFamilySignedUrls(profiles) {
     }
   }));
 }
-
 
 /* =========================================
    СІМЕЙНЕ ДЕРЕВО — РЕНДЕРИНГ
@@ -640,11 +861,6 @@ async function loadFamilyTree() {
 
     membersBox.replaceChildren();
 
-    /*
-      Розташування учасників навколо крони.
-      Координати задаються у відсотках від контейнера.
-    */
-
     const positions = [
       { left: 50, top: 15 },
       { left: 25, top: 28 },
@@ -663,7 +879,6 @@ async function loadFamilyTree() {
     otherMembers.forEach((profile, index) => {
       const person = createFamilyPerson(profile, false);
       const position = positions[index % positions.length];
-
       const extraRow = Math.floor(index / positions.length);
 
       person.style.left = position.left + "%";
@@ -691,7 +906,6 @@ async function loadFamilyTree() {
     );
   }
 }
-
 
 /* =========================================
    СПІЛЬНИЙ ГАМАНЕЦЬ
@@ -746,7 +960,6 @@ async function loadWallet() {
   await loadFamilyTree();
 }
 
-
 /* =========================================
    БАЛАНС
    ========================================= */
@@ -772,10 +985,14 @@ async function loadWalletBalances() {
     if (item.currency === "USD") usd += amount * sign;
   });
 
-  if ($("balanceUAH")) $("balanceUAH").textContent = formatMoney(uah, "UAH");
-  if ($("balanceUSD")) $("balanceUSD").textContent = formatMoney(usd, "USD");
-}
+  if ($("balanceUAH")) {
+    $("balanceUAH").textContent = formatMoney(uah, "UAH");
+  }
 
+  if ($("balanceUSD")) {
+    $("balanceUSD").textContent = formatMoney(usd, "USD");
+  }
+}
 
 /* =========================================
    УЧАСНИКИ
@@ -836,7 +1053,6 @@ async function loadWalletMembers() {
     box.append(item);
   });
 }
-
 
 /* =========================================
    ІСТОРІЯ ОПЕРАЦІЙ
@@ -924,9 +1140,8 @@ async function loadTransactions() {
   });
 }
 
-
 /* =========================================
-   СПІЛЬНІ ВИТРАТИ — ДВА УЧАСНИКИ
+   СПІЛЬНІ ВИТРАТИ
    ========================================= */
 
 function expenseLocalDate() {
@@ -1235,7 +1450,6 @@ async function saveSharedExpense(event) {
   }
 }
 
-
 /* =========================================
    СТВОРЕННЯ ГАМАНЦЯ
    ========================================= */
@@ -1273,7 +1487,6 @@ async function createWallet() {
     setBusy(button, false);
   }
 }
-
 
 /* =========================================
    ЗАПРОШЕННЯ
@@ -1388,7 +1601,6 @@ async function joinWallet(tokenValue) {
   }
 }
 
-
 /* =========================================
    ФІНАНСОВІ ОПЕРАЦІЇ
    ========================================= */
@@ -1444,7 +1656,6 @@ async function saveTransaction() {
   }
 }
 
-
 /* =========================================
    БЕЗПЕКА — ЗМІНА ПАРОЛЯ
    ========================================= */
@@ -1483,7 +1694,6 @@ async function changePassword() {
   }
 }
 
-
 /* =========================================
    КОПІЮВАННЯ ЗАПРОШЕННЯ
    ========================================= */
@@ -1501,7 +1711,6 @@ async function copyInvite() {
     showMessage("Виділено посилання. Скопіюй його вручну.");
   }
 }
-
 
 /* =========================================
    ЗАВАНТАЖЕННЯ КАБІНЕТУ
@@ -1534,7 +1743,6 @@ async function initializeAccount(user) {
     showMessage("Помилка завантаження кабінету: " + error.message, true);
   }
 }
-
 
 /* =========================================
    ПОДІЇ ІНТЕРФЕЙСУ
@@ -1629,6 +1837,21 @@ function setupInterface() {
   });
 
   $("saveProfileButton")?.addEventListener("click", saveProfile);
+
+  $("chooseProfileAvatarButton")?.addEventListener("click", () => {
+    $("profileAvatarInput")?.click();
+  });
+
+  $("profileAvatarInput")?.addEventListener(
+    "change",
+    selectProfileAvatar
+  );
+
+  $("uploadProfileAvatarButton")?.addEventListener(
+    "click",
+    uploadProfileAvatar
+  );
+
   $("createWalletButton")?.addEventListener("click", createWallet);
 
   $("joinWalletButton")?.addEventListener("click", () => {
@@ -1685,7 +1908,6 @@ function setupInterface() {
   });
 }
 
-
 /* =========================================
    АВТОРИЗАЦІЯ
    ========================================= */
@@ -1737,7 +1959,6 @@ function startApp() {
   initAuth();
 }
 
-
 /* =========================================
    ПОВЕРНЕННЯ НА ГОЛОВНУ
    ========================================= */
@@ -1751,7 +1972,6 @@ if (backHomeButton) {
     );
   });
 }
-
 
 /* =========================================
    ЗАПУСК
