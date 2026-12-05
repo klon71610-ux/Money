@@ -1,17 +1,27 @@
 
-
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-theme="military">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#151c18">
 <title>OFFLINE SAVINGS</title>
+
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./style.css">
-</head>
-<body>
 
+<script>
+(function () {
+  try {
+    const theme = localStorage.getItem("offline_savings_theme_v1");
+    document.documentElement.dataset.theme =
+      theme === "pink" ? "pink" : "military";
+  } catch (e) {}
+})();
+</script>
+</head>
+
+<body>
 <div class="app">
 
   <header class="header">
@@ -24,6 +34,13 @@
     </div>
 
     <div class="header-actions">
+
+      <div class="theme-switch">
+        <span>ФОН</span>
+        <button type="button" data-theme-choice="military" aria-label="Чоловічий фон">Ч</button>
+        <button type="button" data-theme-choice="pink" aria-label="Жіночий фон">Ж</button>
+      </div>
+
       <a href="./shared.html"
          class="shared-login-icon"
          aria-label="Вхід у спільну скарбничку"
@@ -50,7 +67,6 @@
   <main>
 
     <section class="page active" id="savings">
-
       <div class="heading">
         <div>
           <span class="overline">FINANCIAL CONTROL</span>
@@ -107,7 +123,6 @@
     </section>
 
     <section class="page" id="expenses">
-
       <div class="heading">
         <div>
           <span class="overline">EXPENSE CONTROL</span>
@@ -171,7 +186,6 @@
     </section>
 
     <section class="page" id="apartment">
-
       <div class="heading">
         <div>
           <span class="overline">HOME MANAGEMENT</span>
@@ -220,7 +234,6 @@
 
       <div id="apartmentList" class="stack"></div>
     </section>
-
   </main>
 
   <footer>
@@ -229,14 +242,12 @@
   </footer>
 </div>
 
-<!-- GOAL MODAL -->
 <div class="modal hidden" id="goalModal">
   <div class="modal-box">
     <div class="modal-heading">
       <h2 id="goalModalTitle">НОВА ЦІЛЬ</h2>
       <button class="close" data-close="goalModal">✕</button>
     </div>
-
     <form id="goalForm">
       <input type="hidden" id="goalId">
       <label for="goalName">Назва цілі</label>
@@ -248,14 +259,12 @@
   </div>
 </div>
 
-<!-- GOAL MONEY MODAL -->
 <div class="modal hidden" id="moneyModal">
   <div class="modal-box">
     <div class="modal-heading">
       <h2 id="moneyModalTitle">ОПЕРАЦІЯ</h2>
       <button class="close" data-close="moneyModal">✕</button>
     </div>
-
     <form id="moneyForm">
       <input type="hidden" id="moneyGoalId">
       <input type="hidden" id="moneyAction">
@@ -266,7 +275,6 @@
   </div>
 </div>
 
-<!-- BALANCE MODAL -->
 <div class="modal hidden" id="balanceModal">
   <div class="modal-box">
     <div class="modal-heading">
@@ -281,16 +289,13 @@
 
     <form id="balanceForm">
       <input type="hidden" id="balanceCurrency">
-
       <label for="balanceAction">Тип операції</label>
       <select id="balanceAction">
         <option value="add">Поповнити баланс (+)</option>
         <option value="take">Зняти кошти (−)</option>
       </select>
-
       <label id="balanceAmountLabel" for="balanceAmount">Сума</label>
       <input id="balanceAmount" type="number" min="0.01" step="0.01" required placeholder="Введіть суму">
-
       <button class="button button-main full" type="submit">ПІДТВЕРДИТИ ОПЕРАЦІЮ</button>
     </form>
   </div>
@@ -301,13 +306,46 @@
 <script src="./supabase.js"></script>
 
 <script>
+(function () {
+  const key = "offline_savings_theme_v1";
+
+  function setTheme(theme) {
+    const selected = theme === "pink" ? "pink" : "military";
+    document.documentElement.dataset.theme = selected;
+
+    try {
+      localStorage.setItem(key, selected);
+    } catch (e) {}
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+      const active = button.dataset.themeChoice === selected;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.content = selected === "pink" ? "#f5eaf0" : "#151c18";
+    }
+  }
+
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      setTheme(button.dataset.themeChoice);
+    });
+  });
+
+  setTheme(document.documentElement.dataset.theme);
+})();
+</script>
+
+<script>
 window.addEventListener("load", async () => {
   try {
     const { data, error } =
       await window.supabaseClient.auth.getSession();
 
     if (error) throw error;
-
     console.log("SUPABASE CONNECTED", data);
   } catch (error) {
     console.error("SUPABASE ERROR:", error);
