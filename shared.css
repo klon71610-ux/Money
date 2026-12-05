@@ -1,357 +1,1000 @@
 
-<!DOCTYPE html>
-<html lang="uk" data-theme="military">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#151c18">
-<title>OFFLINE SAVINGS</title>
 
-<link rel="manifest" href="./manifest.json">
-<link rel="stylesheet" href="./style.css">
+/* =====================================
+   OFFLINE SAVINGS — COMPLETE STYLE
+   ===================================== */
 
-<script>
-(function () {
-  try {
-    const theme = localStorage.getItem("offline_savings_theme_v1");
-    document.documentElement.dataset.theme =
-      theme === "pink" ? "pink" : "military";
-  } catch (e) {}
-})();
-</script>
-</head>
+:root {
+  color-scheme: dark;
 
-<body>
-<div class="app">
+  --bg: #151c18;
+  --surface: #202923;
+  --surface-2: #29352e;
+  --surface-3: #313e35;
 
-  <header class="header">
-    <div class="brand">
-      <div class="brand-icon">OS</div>
-      <div>
-        <h1>Моя скарбничка</h1>
-        <p>Мої Ґроши - без ґрошей ми ніхто!</p>
-      </div>
-    </div>
+  --text: #edf1e9;
+  --muted: #9da99e;
+  --border: #3b493e;
 
-    <div class="header-actions">
+  --accent: #9aaf83;
+  --accent-strong: #718d62;
+  --accent-text: #101810;
 
-      <div class="theme-switch">
-        <span>ФОН</span>
-        <button type="button" data-theme-choice="military" aria-label="Чоловічий фон">Ч</button>
-        <button type="button" data-theme-choice="pink" aria-label="Жіночий фон">Ж</button>
-      </div>
+  --danger: #bd5e58;
+  --success: #83a982;
 
-      <a href="./shared.html"
-         class="shared-login-icon"
-         aria-label="Вхід у спільну скарбничку"
-         title="Вхід у спільну скарбничку">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="3.5"/>
-          <path d="M4.5 20c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>
-        </svg>
-        <span>ВХІД</span>
-      </a>
+  --input: #19221c;
+  --shadow: 0 12px 35px rgba(0,0,0,.22);
 
-      <div class="system-status">
-        <i></i> ONLINE / LOCAL
-      </div>
-    </div>
-  </header>
+  --radius: 15px;
+  --transition: .22s ease;
+}
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="savings">СКАРБНИЧКА</button>
-    <button class="tab" data-tab="expenses">ВИТРАТИ</button>
-    <button class="tab" data-tab="apartment">КВАРТИРА</button>
-  </nav>
+/* РОЖЕВА ТЕМА */
 
-  <main>
+html[data-theme="pink"] {
+  color-scheme: light;
 
-    <section class="page active" id="savings">
-      <div class="heading">
-        <div>
-          <span class="overline">FINANCIAL CONTROL</span>
-          <h2>Мій капітал</h2>
-        </div>
-        <span class="tag">01 / SAVINGS</span>
-      </div>
+  --bg: #f5edf1;
+  --surface: #fff9fb;
+  --surface-2: #f4e5ec;
+  --surface-3: #ecd6e1;
 
-      <div class="capital-card">
-        <div class="card-top">
-          <span>ЗАГАЛЬНИЙ КАПІТАЛ</span>
-          <span class="card-symbol">◈</span>
-        </div>
-        <div class="capital-value" id="totalCapital">0.00 $</div>
-        <div class="capital-label">TOTAL ASSETS</div>
-        <div class="rate-row">
-          <span>КУРС НБУ USD</span>
-          <strong id="exchangeRate">—</strong>
-        </div>
-      </div>
+  --text: #493541;
+  --muted: #927887;
+  --border: #e5ccd8;
 
-      <div class="balance-grid">
-        <button class="balance-card" type="button" id="openUahBalance">
-          <span>UAH / ГРИВНЯ</span>
-          <strong id="uahBalance">0 ₴</strong>
-          <small>НАТИСНІТЬ ДЛЯ ОПЕРАЦІЙ</small>
-        </button>
+  --accent: #c981a2;
+  --accent-strong: #b76d91;
+  --accent-text: #ffffff;
 
-        <button class="balance-card" type="button" id="openUsdBalance">
-          <span>USD / ДОЛАР</span>
-          <strong id="usdBalance">0 $</strong>
-          <small>НАТИСНІТЬ ДЛЯ ОПЕРАЦІЙ</small>
-        </button>
-      </div>
+  --danger: #c15c75;
+  --success: #6e9c83;
 
-      <div class="heading">
-        <div>
-          <span class="overline">TARGET OPERATIONS</span>
-          <h2>Мої цілі</h2>
-        </div>
-        <button class="button button-main" id="newGoal">+ ЦІЛЬ</button>
-      </div>
+  --input: #fffdfd;
+  --shadow: 0 12px 35px rgba(116,70,91,.10);
+}
 
-      <div id="goalsList" class="stack"></div>
+/* ОСНОВА */
 
-      <div class="heading">
-        <div>
-          <span class="overline">TRANSACTION HISTORY</span>
-          <h2>Історія</h2>
-        </div>
-      </div>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
-      <div id="historyList" class="stack"></div>
-    </section>
+html {
+  min-height: 100%;
+  background: var(--bg);
+  transition: background var(--transition);
+}
 
-    <section class="page" id="expenses">
-      <div class="heading">
-        <div>
-          <span class="overline">EXPENSE CONTROL</span>
-          <h2>Витрати</h2>
-        </div>
-        <span class="tag">02 / EXPENSES</span>
-      </div>
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding:
+    env(safe-area-inset-top)
+    14px
+    env(safe-area-inset-bottom);
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>СЬОГОДНІ</span>
-          <strong id="expenseToday">0 ₴</strong>
-        </div>
-        <div class="stat-card">
-          <span>МІСЯЦЬ</span>
-          <strong id="expenseMonth">0 ₴</strong>
-        </div>
-        <div class="stat-card">
-          <span>РІК</span>
-          <strong id="expenseYear">0 ₴</strong>
-        </div>
-      </div>
+  background: var(--bg);
+  color: var(--text);
 
-      <div class="panel">
-        <h3>НОВА ВИТРАТА</h3>
-        <form id="expenseForm">
-          <input type="hidden" id="expenseId">
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 
-          <label for="expenseTitle">Назва</label>
-          <input id="expenseTitle" required placeholder="Назва витрати">
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
 
-          <label for="expenseCategory">Категорія</label>
-          <select id="expenseCategory">
-            <option>Продукти</option>
-            <option>Транспорт</option>
-            <option>Покупки</option>
-            <option>Здоров'я</option>
-            <option>Розваги</option>
-            <option>Інше</option>
-          </select>
+button,
+input,
+select {
+  font: inherit;
+}
 
-          <label for="expenseAmount">Сума (₴)</label>
-          <input id="expenseAmount" type="number" min="0.01" step="0.01" required>
+button {
+  cursor: pointer;
+}
 
-          <label for="expenseDate">Дата</label>
-          <input id="expenseDate" type="date" required>
+.app {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
 
-          <label for="expenseComment">Коментар</label>
-          <input id="expenseComment" placeholder="Необов'язково">
+/* =====================================
+   HEADER
+   ===================================== */
 
-          <button class="button button-main full" type="submit">ЗБЕРЕГТИ ВИТРАТУ</button>
-        </form>
-      </div>
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
 
-      <div class="heading">
-        <h2>Записи</h2>
-        <input class="month" id="expenseMonthFilter" type="month">
-      </div>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
 
-      <div id="expensesList" class="stack"></div>
-    </section>
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
 
-    <section class="page" id="apartment">
-      <div class="heading">
-        <div>
-          <span class="overline">HOME MANAGEMENT</span>
-          <h2>Квартира</h2>
-        </div>
-        <span class="tag">03 / HOME</span>
-      </div>
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-      <div class="capital-card home-card">
-        <span class="overline">ВИТРАТИ ЗА МІСЯЦЬ</span>
-        <div class="capital-value" id="apartmentTotal">0 ₴</div>
-        <div class="rate-row">
-          <span>ОБРАНИЙ МІСЯЦЬ</span>
-          <input class="month" id="apartmentMonth" type="month">
-        </div>
-      </div>
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
 
-      <div class="panel">
-        <h3>НОВИЙ ЗАПИС</h3>
-        <form id="apartmentForm">
-          <input type="hidden" id="apartmentId">
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
 
-          <label for="apartmentCategory">Категорія</label>
-          <select id="apartmentCategory">
-            <option>Оренда квартири</option>
-            <option>Світло</option>
-            <option>Газ</option>
-            <option>Вода</option>
-            <option>Опалення</option>
-            <option>Квартира</option>
-            <option>Інтернет</option>
-          </select>
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 850;
+  letter-spacing: .4px;
+}
 
-          <label for="apartmentAmount">Сума (₴)</label>
-          <input id="apartmentAmount" type="number" min="0.01" step="0.01" required>
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
 
-          <label for="apartmentDate">Дата</label>
-          <input id="apartmentDate" type="date" required>
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-wrap: wrap;
+}
 
-          <label for="apartmentComment">Коментар</label>
-          <input id="apartmentComment" placeholder="Необов'язково">
+/* =====================================
+   THEME SWITCH
+   ===================================== */
 
-          <button class="button button-main full" type="submit">ЗБЕРЕГТИ ЗАПИС</button>
-        </form>
-      </div>
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 
-      <div id="apartmentList" class="stack"></div>
-    </section>
-  </main>
+  padding: 4px 5px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
 
-  <footer>
-    <span>Нам потрібні ґроши</span>
-    <span>Верніть нам наші ґроши / 2027</span>
-  </footer>
-</div>
+  background: var(--surface);
+  white-space: nowrap;
+}
 
-<div class="modal hidden" id="goalModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <h2 id="goalModalTitle">НОВА ЦІЛЬ</h2>
-      <button class="close" data-close="goalModal">✕</button>
-    </div>
-    <form id="goalForm">
-      <input type="hidden" id="goalId">
-      <label for="goalName">Назва цілі</label>
-      <input id="goalName" required>
-      <label for="goalTarget">Необхідна сума (₴)</label>
-      <input id="goalTarget" type="number" min="0.01" step="0.01" required>
-      <button class="button button-main full" type="submit">ЗБЕРЕГТИ</button>
-    </form>
-  </div>
-</div>
+.theme-switch > span {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
 
-<div class="modal hidden" id="moneyModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <h2 id="moneyModalTitle">ОПЕРАЦІЯ</h2>
-      <button class="close" data-close="moneyModal">✕</button>
-    </div>
-    <form id="moneyForm">
-      <input type="hidden" id="moneyGoalId">
-      <input type="hidden" id="moneyAction">
-      <label for="moneyAmount">Сума (₴)</label>
-      <input id="moneyAmount" type="number" min="0.01" step="0.01" required>
-      <button class="button button-main full" type="submit">ПІДТВЕРДИТИ</button>
-    </form>
-  </div>
-</div>
+.theme-switch button {
+  width: 27px;
+  height: 26px;
+  padding: 0;
 
-<div class="modal hidden" id="balanceModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <h2 id="balanceModalTitle">ОПЕРАЦІЯ</h2>
-      <button class="close" data-close="balanceModal">✕</button>
-    </div>
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    <div class="balance-current">
-      <span>ПОТОЧНИЙ БАЛАНС</span>
-      <strong id="balanceModalCurrent">0 ₴</strong>
-    </div>
+  border: 1px solid transparent;
+  border-radius: 6px;
 
-    <form id="balanceForm">
-      <input type="hidden" id="balanceCurrency">
-      <label for="balanceAction">Тип операції</label>
-      <select id="balanceAction">
-        <option value="add">Поповнити баланс (+)</option>
-        <option value="take">Зняти кошти (−)</option>
-      </select>
-      <label id="balanceAmountLabel" for="balanceAmount">Сума</label>
-      <input id="balanceAmount" type="number" min="0.01" step="0.01" required placeholder="Введіть суму">
-      <button class="button button-main full" type="submit">ПІДТВЕРДИТИ ОПЕРАЦІЮ</button>
-    </form>
-  </div>
-</div>
+  background: transparent;
+  color: var(--muted);
 
-<script src="./script.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
+  font-size: 11px;
+  font-weight: 900;
 
-<script>
-(function () {
-  const key = "offline_savings_theme_v1";
+  transition: all var(--transition);
+}
 
-  function setTheme(theme) {
-    const selected = theme === "pink" ? "pink" : "military";
-    document.documentElement.dataset.theme = selected;
+.theme-switch button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
 
-    try {
-      localStorage.setItem(key, selected);
-    } catch (e) {}
+.theme-switch button:active {
+  transform: scale(.92);
+}
 
-    document.querySelectorAll("[data-theme-choice]").forEach(button => {
-      const active = button.dataset.themeChoice === selected;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
+/* ВХІД */
 
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.content = selected === "pink" ? "#f5eaf0" : "#151c18";
-    }
+.shared-login-icon {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .6px;
+}
+
+.shared-login-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shared-login-icon:active {
+  color: var(--accent);
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.system-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+/* =====================================
+   NAVIGATION
+   ===================================== */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 15px 0 20px;
+}
+
+.tab {
+  min-height: 43px;
+  padding: 10px 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  background: var(--surface);
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .4px;
+
+  transition: all var(--transition);
+}
+
+.tab.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.tab:active {
+  transform: scale(.98);
+}
+
+/* =====================================
+   PAGES
+   ===================================== */
+
+.page {
+  display: none;
+  animation: pageIn .2s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
   }
 
-  document.querySelectorAll("[data-theme-choice]").forEach(button => {
-    button.addEventListener("click", () => {
-      setTheme(button.dataset.themeChoice);
-    });
-  });
-
-  setTheme(document.documentElement.dataset.theme);
-})();
-</script>
-
-<script>
-window.addEventListener("load", async () => {
-  try {
-    const { data, error } =
-      await window.supabaseClient.auth.getSession();
-
-    if (error) throw error;
-    console.log("SUPABASE CONNECTED", data);
-  } catch (error) {
-    console.error("SUPABASE ERROR:", error);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-});
-</script>
+}
 
-</body>
-</html>
+/* =====================================
+   HEADINGS
+   ===================================== */
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.heading h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.4px;
+}
+
+.overline {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =====================================
+   CAPITAL CARD
+   ===================================== */
+
+.capital-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 20px;
+  margin-bottom: 13px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--surface-2),
+      var(--surface)
+    );
+
+  box-shadow: var(--shadow);
+}
+
+.capital-card::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  right: -75px;
+  top: -90px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.card-symbol {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.capital-value {
+  margin-top: 17px;
+  font-size: clamp(32px, 8vw, 43px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  overflow-wrap: anywhere;
+}
+
+.capital-label {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.rate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding-top: 13px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rate-row strong {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* =====================================
+   BALANCE GRID
+   ===================================== */
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.balance-card {
+  min-width: 0;
+  padding: 16px 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+
+  transition: all var(--transition);
+}
+
+.balance-card:active {
+  transform: scale(.98);
+  border-color: var(--accent);
+}
+
+.balance-card span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.balance-card strong {
+  max-width: 100%;
+  color: var(--accent);
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.balance-card small {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+/* =====================================
+   PANELS
+   ===================================== */
+
+.panel {
+  padding: 17px;
+  margin-bottom: 17px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  margin: 0 0 17px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =====================================
+   FORMS
+   ===================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+label {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .3px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+
+  background: var(--input);
+  color: var(--text);
+
+  font-size: 14px;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: .7;
+}
+
+input[type="date"],
+input[type="month"] {
+  color-scheme: inherit;
+}
+
+.month {
+  max-width: 165px;
+  min-height: 38px;
+  font-size: 12px;
+}
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+
+.button {
+  min-height: 43px;
+  padding: 11px 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .7px;
+
+  transition: all var(--transition);
+}
+
+.button:active {
+  transform: scale(.98);
+}
+
+.button-main {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.button-main:active {
+  background: var(--accent-strong);
+}
+
+.full {
+  width: 100%;
+  margin-top: 9px;
+}
+
+/* =====================================
+   STACK / LISTS
+   ===================================== */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.stack:empty::before {
+  content: "ПОКИ ЩО НЕМАЄ ЗАПИСІВ";
+  display: block;
+  padding: 20px 12px;
+
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+
+  color: var(--muted);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+/* =====================================
+   STATISTICS
+   ===================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 13px 9px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .6px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--accent);
+  font-size: clamp(14px, 4vw, 19px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   MODALS
+   ===================================== */
+
+.modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+  animation: modalIn .2s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.close {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  font-size: 15px;
+}
+
+/* =====================================
+   BALANCE MODAL
+   ===================================== */
+
+.balance-current {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 14px;
+  margin-bottom: 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface-2);
+}
+
+.balance-current span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.balance-current strong {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 20px 0 25px;
+  margin-top: 20px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+/* =====================================
+   RESPONSIVE
+   ===================================== */
+
+@media (min-width: 700px) {
+  body {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .header {
+    padding-top: 25px;
+    padding-bottom: 24px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+  }
+
+  .heading h2 {
+    font-size: 24px;
+  }
+
+  .capital-card {
+    padding: 27px;
+  }
+
+  .panel {
+    padding: 23px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .brand h1 {
+    font-size: 13px;
+  }
+
+  .brand p {
+    max-width: 145px;
+    font-size: 8px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .system-status {
+    display: none;
+  }
+
+  .theme-switch {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .theme-switch > span {
+    font-size: 8px;
+    padding: 0 2px;
+  }
+
+  .theme-switch button {
+    width: 25px;
+    height: 25px;
+  }
+
+  .shared-login-icon {
+    gap: 2px;
+    font-size: 8px;
+  }
+
+  .shared-login-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .tabs {
+    gap: 5px;
+  }
+
+  .tab {
+    font-size: 9px;
+    min-height: 40px;
+  }
+
+  .heading h2 {
+    font-size: 18px;
+  }
+
+  .capital-card {
+    padding: 17px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  footer {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand p {
+    display: none;
+  }
+
+  .brand h1 {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .shared-login-icon span {
+    display: none;
+  }
+
+  .theme-switch button {
+    width: 23px;
+    height: 24px;
+  }
+
+  .balance-card {
+    padding: 12px 9px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+   ===================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
