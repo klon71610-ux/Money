@@ -2074,3 +2074,96 @@ html[data-theme="pink"] body #accountPanel .welcome-card .status-pill {
     font-size: 7px;
   }
 }
+
+/* =========================================
+   OFFLINE SAVINGS
+   PERSONAL ACCOUNT + FAMILY TREE
+========================================= */
+
+#accountPanel .account-top-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr);
+  align-items: stretch;
+  gap: 22px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+#accountPanel .account-top-grid > .welcome-card,
+#accountPanel .account-top-grid > .family-tree-section {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#accountPanel .account-top-grid > .welcome-card {
+  align-self: start;
+  min-height: 190px;
+}
+
+#accountPanel .account-top-grid > .family-tree-section {
+  display: block;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 22px;
+}
+
+#accountPanel .family-tree-heading {
+  margin-bottom: 14px;
+}
+
+#accountPanel .family-tree-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+#accountPanel .family-tree-background {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#accountPanel .family-tree-members,
+#accountPanel .family-tree-owner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#accountPanel .family-tree-message {
+  margin-top: 12px;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+@media (max-width: 760px) {
+  #accountPanel .account-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #accountPanel .account-top-grid > .welcome-card {
+    min-height: auto;
+  }
+
+  #accountPanel .account-top-grid > .family-tree-section {
+    padding: 14px;
+  }
+}
+
+/* МАЛІ ЕКРАНИ */
+@media (max-width: 380px) {
+  #accountPanel .account-top-grid {
+    gap: 12px;
+  }
+
+  #accountPanel .account-top-grid > .family-tree-section {
+    padding: 10px;
+    border-radius: 16px;
+  }
+}
+
