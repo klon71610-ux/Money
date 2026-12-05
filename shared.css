@@ -1769,3 +1769,44 @@ input[type="date"] {
     font-size: 75%;
   }
 }
+
+/* =====================================
+   WALLET — SMALLER TEXT
+===================================== */
+
+/* Назви функцій гаманця */
+.wallet-tab {
+  font-size: 9px;
+}
+
+/* Заголовки розділів */
+#wallet-balance h3,
+#wallet-expense-history h3,
+#wallet-transaction-history h3 {
+  font-size: 11px;
+}
+
+/* Баланс між учасниками */
+#expenseSettlement {
+  font-size: 12px;
+}
+
+#expenseSettlement strong {
+  font-size: 12px;
+}
+
+/* Історія витрат */
+#sharedExpensesList {
+  font-size: 12px;
+}
+
+/* Історія операцій */
+#transactionsList {
+  font-size: 12px;
+}
+
+/* Деталі та додатковий текст */
+#sharedExpensesList small,
+#transactionsList small {
+  font-size: 10px;
+}
