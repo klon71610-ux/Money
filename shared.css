@@ -603,4 +603,13 @@ footer {
     flex-wrap: wrap;
   }
 }
-
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+}
