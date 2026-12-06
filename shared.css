@@ -2130,3 +2130,18 @@ html[data-theme="pink"] .wallet-balance > strong {
     margin: 12px 0 10px !important;
   }
 }
+/* Загальний капітал — праворуч, зменшений шрифт */
+
+.wallet-total-capital > span {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  text-align: right !important;
+  width: auto !important;
+  margin-left: auto !important;
+
+  font-size: 8px !important;
+  letter-spacing: 1.2px !important;
+  line-height: 1.2 !important;
+  font-weight: 800 !important;
+}
