@@ -1477,6 +1477,6 @@ html[data-theme="military"] {
 /* Компактний розмір кнопки та календаря */
 .month button,
 .month input[type="month"] {
-  transform: scale(0.96);
+  transform: scale(0.955);
   transform-origin: center;
 }
