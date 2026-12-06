@@ -1478,10 +1478,10 @@ html[data-theme="military"] {
 .month button,
 .month input[type="month"] {
   transform: scale(0.955);
-  transform-origin: left-center;
+  transform-origin: left;
 }
 /* Календар дати у формі витрат */
 #expenseDate {
   transform: scale(0.955);
-  transform-origin: left-center;
+  transform-origin: left;
 }
