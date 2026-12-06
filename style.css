@@ -1439,3 +1439,210 @@ label.field:has(#expenseDate) {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
+
+/* =========================================
+   OFFLINE SAVINGS
+   UNIVERSAL BUTTON DESIGN
+   PINK + MILITARY THEMES
+========================================= */
+
+/* Загальні параметри */
+:root {
+  --btn-radius: 16px;
+  --btn-height: 48px;
+  --btn-font: 700;
+  --btn-transition: .22s ease;
+}
+
+/* Рожева тема */
+html[data-theme="pink"] {
+  --btn-bg: linear-gradient(135deg, #bd7899, #965575);
+  --btn-bg-hover: linear-gradient(135deg, #ca86a7, #a36585);
+  --btn-text: #ffffff;
+  --btn-border: rgba(255,255,255,.18);
+  --btn-shadow: 0 5px 15px rgba(135,67,101,.20);
+  --btn-shadow-active: 0 2px 7px rgba(135,67,101,.18);
+}
+
+/* Графітова тема */
+html[data-theme="military"] {
+  --btn-bg: linear-gradient(135deg, #46534b, #29352e);
+  --btn-bg-hover: linear-gradient(135deg, #58665d, #35443a);
+  --btn-text: #ffffff;
+  --btn-border: rgba(255,255,255,.12);
+  --btn-shadow: 0 5px 15px rgba(20,30,24,.22);
+  --btn-shadow-active: 0 2px 7px rgba(20,30,24,.18);
+}
+
+/* Усі звичайні кнопки */
+button,
+.button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: var(--btn-height);
+  padding: 12px 20px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: var(--btn-font);
+  letter-spacing: .045em;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  transition:
+    background var(--btn-transition),
+    transform var(--btn-transition),
+    box-shadow var(--btn-transition),
+    opacity var(--btn-transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover */
+@media (hover: hover) {
+  button:hover,
+  .button:hover,
+  input[type="button"]:hover,
+  input[type="submit"]:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--btn-shadow);
+  }
+}
+
+/* Натискання */
+button:active,
+.button:active,
+input[type="button"]:active,
+input[type="submit"]:active {
+  transform: scale(.97);
+  box-shadow: var(--btn-shadow-active);
+}
+
+/* Фокус */
+button:focus-visible,
+.button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: 3px solid rgba(190,120,155,.35);
+  outline-offset: 3px;
+}
+
+/* Головні кнопки */
+.button-main {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-radius: var(--btn-radius);
+}
+
+/* Кнопки вкладок */
+.tabs .tab {
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 10px 15px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* Активна вкладка */
+.tabs .tab.active {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border);
+  box-shadow: var(--btn-shadow);
+}
+
+/* Кнопки балансу */
+.balance-card {
+  width: 100%;
+  border-radius: 18px;
+  text-align: left;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+/* Кнопки перемикання теми */
+.theme-switch .theme-dot {
+  min-height: 28px;
+  min-width: 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* Іконка спільного кабінету */
+.shared-login-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: var(--btn-shadow);
+  text-decoration: none;
+}
+
+/* Кнопки закриття модальних вікон */
+.modal .close {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 5px;
+  border-radius: 13px;
+}
+
+/* Кнопки на всю ширину */
+.button.full,
+button.full {
+  width: 100%;
+}
+
+/* Заблоковані кнопки */
+button:disabled,
+.button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Мобільна адаптація */
+@media (max-width: 600px) {
+  button,
+  .button,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 46px;
+    padding: 11px 15px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  .tabs .tab {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .balance-card {
+    min-height: 100px;
+  }
+}
+
+/* Зменшення анімації за системними налаштуваннями */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .button,
+  input[type="button"],
+  input[type="submit"] {
+    transition: none;
+  }
+}
