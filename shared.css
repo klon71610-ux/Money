@@ -2175,3 +2175,12 @@ html[data-theme="pink"] .wallet-balance > strong {
   margin-top: 14px !important;
   width: 100% !important;
 }
+#sharedExpenseDate {
+  width: 95% !important;
+  max-width: 95% !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  box-sizing: border-box !important;
+}
