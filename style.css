@@ -1425,3 +1425,9 @@ html[data-theme="pink"] #profileSummary .profile-value {
 #sharedExpensesList .settlement-even {
   font-size: 4px !important;
 }
+/* Кнопка дати в історії виплат */
+#expenseDate {
+  width: 96.5% !important;
+  max-width: 96.5% !important;
+  box-sizing: border-box !important;
+}
