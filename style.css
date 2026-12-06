@@ -1384,3 +1384,11 @@ html[data-theme="pink"] #profileSummary .profile-value {
   width: 97%;
   max-width: 100%;
 }
+/* ІСТОРІЯ ВИПЛАТ — ШРИФТ 8px */
+#transactionsList,
+#transactionsList .transaction-item,
+#transactionsList .transaction-item strong,
+#transactionsList .transaction-item small,
+#transactionsList .transaction-item span {
+  font-size: 8px !important;
+}
