@@ -2184,11 +2184,36 @@ html[data-theme="pink"] .wallet-balance > strong {
   font-size: 12px !important;
   box-sizing: border-box !important;
 }
-/* ІСТОРІЯ ВИПЛАТ — ШРИФТ 8px */
-#transactionsList,
-#transactionsList .transaction-item,
-#transactionsList .transaction-item strong,
-#transactionsList .transaction-item small,
-#transactionsList .transaction-item span {
+/* =========================================
+   OFFLINE SAVINGS — КОМПАКТНА ІСТОРІЯ ВИТРАТ
+   ========================================= */
+
+#sharedExpensesList,
+#sharedExpensesList .shared-expense-item {
   font-size: 8px !important;
+  line-height: 1.25 !important;
+}
+
+#sharedExpensesList .shared-expense-details,
+#sharedExpensesList .shared-expense-amount {
+  font-size: 8px !important;
+}
+
+#sharedExpensesList .shared-expense-details strong {
+  font-size: 8px !important;
+}
+
+#sharedExpensesList .shared-expense-details small {
+  font-size: 6px !important;
+  line-height: 1.3 !important;
+}
+
+#sharedExpensesList button {
+  font-size: 7px !important;
+  padding: 4px 7px !important;
+}
+
+#sharedExpensesList .settlement-final,
+#sharedExpensesList .settlement-even {
+  font-size: 7px !important;
 }
