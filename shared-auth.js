@@ -1887,3 +1887,28 @@ if (document.readyState === "loading") {
 } else {
   startApp();
 }
+/* =========================================
+   OFFLINE SAVINGS — AUTO RESET ZOOM
+   ========================================= */
+
+(() => {
+  "use strict";
+
+  function resetZoom() {
+    const viewport = document.querySelector('meta[name="viewport"]');
+
+    if (viewport) {
+      viewport.setAttribute(
+        "content",
+        "width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+      );
+    }
+  }
+
+  document.addEventListener("touchend", resetZoom, { passive: true });
+  document.addEventListener("gestureend", resetZoom, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) resetZoom();
+  });
+})();
