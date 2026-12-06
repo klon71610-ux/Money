@@ -1593,3 +1593,140 @@ input[type="date"] {
     align-items: flex-start;
   }
 }
+
+/* =========================================
+   OFFLINE SAVINGS — NBU USD TOTAL BALANCE
+   Загальний баланс у доларах
+   ========================================= */
+
+.wallet-usd-equivalent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 17px 18px;
+  margin-top: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(154, 175, 131, .35);
+  border-radius: 17px;
+  background: linear-gradient(
+    135deg,
+    rgba(113, 141, 98, .19),
+    rgba(32, 41, 35, .88)
+  );
+  box-shadow: var(--shadow-soft);
+}
+
+.wallet-usd-equivalent::before {
+  content: "";
+  position: absolute;
+  top: -35px;
+  right: -25px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: rgba(154, 175, 131, .10);
+  pointer-events: none;
+}
+
+.wallet-usd-equivalent-title {
+  position: relative;
+  z-index: 1;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  line-height: 1.4;
+}
+
+.wallet-usd-equivalent-value {
+  position: relative;
+  z-index: 1;
+  color: var(--text);
+  font-size: clamp(23px, 5vw, 31px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -.6px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.wallet-usd-equivalent-rate {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* PINK THEME */
+
+html[data-theme="pink"] .wallet-usd-equivalent {
+  border: 1px solid rgba(128, 83, 111, .28);
+  background: linear-gradient(
+    135deg,
+    #d3a6ba,
+    #c697ae
+  );
+  box-shadow:
+    0 9px 22px rgba(128, 83, 111, .13),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+html[data-theme="pink"] .wallet-usd-equivalent::before {
+  background: rgba(255, 255, 255, .12);
+}
+
+html[data-theme="pink"] .wallet-usd-equivalent-title {
+  color: #80536f;
+}
+
+html[data-theme="pink"] .wallet-usd-equivalent-value {
+  color: #493541;
+}
+
+html[data-theme="pink"] .wallet-usd-equivalent-rate {
+  color: #76586b;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .wallet-usd-equivalent {
+    gap: 7px;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 15px;
+  }
+
+  .wallet-usd-equivalent-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .wallet-usd-equivalent-value {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+
+  .wallet-usd-equivalent-rate {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wallet-usd-equivalent {
+    padding: 13px;
+  }
+
+  .wallet-usd-equivalent-value {
+    font-size: 21px;
+  }
+
+  .wallet-usd-equivalent-rate {
+    font-size: 9px;
+  }
+}
