@@ -3,6 +3,7 @@
 
 /* =========================================
    OFFLINE SAVINGS — SHARED AUTH
+   Баланси UAH / USD + загальний капітал USD
    Реальні імена учасників у всьому гаманці
    ========================================= */
 
@@ -13,6 +14,228 @@ let currentUser = null;
 let currentWallet = null;
 let currentProfile = null;
 let accountInitialized = false;
+
+/* =========================================
+   КУРС НБУ — USD / UAH
+   ========================================= */
+
+const NBU_USD_API =
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json";
+
+const NBU_USD_CACHE_KEY = "offline_savings_nbu_usd_rate_v1";
+
+let nbuUsdRate = null;
+let nbuUsdDate = null;
+let nbuRateLoadPromise = null;
+
+function getLocalDateKey() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function formatNbuDate(value) {
+  if (!value) return "Дата невідома";
+
+  const text = String(value);
+
+  // Формат НБУ: DD.MM.YYYY
+  const dmy = text.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+
+  if (dmy) {
+    return `${dmy[1]}.${dmy[2]}.${dmy[3]}`;
+  }
+
+  // Формат: YYYYMMDD
+  const ymd = text.match(/^(\d{4})(\d{2})(\d{2})$/);
+
+  if (ymd) {
+    return `${ymd[3]}.${ymd[2]}.${ymd[1]}`;
+  }
+
+  const parsed = new Date(text);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return text;
+  }
+
+  return parsed.toLocaleDateString("uk-UA");
+}
+
+function formatNbuRate(value) {
+  return new Intl.NumberFormat("uk-UA", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4
+  }).format(value);
+}
+
+function readNbuRateCache() {
+  try {
+    const raw = localStorage.getItem(NBU_USD_CACHE_KEY);
+
+    if (!raw) return null;
+
+    const cached = JSON.parse(raw);
+
+    if (
+      !cached ||
+      !Number.isFinite(Number(cached.rate)) ||
+      Number(cached.rate) <= 0
+    ) {
+      return null;
+    }
+
+    return cached;
+  } catch (error) {
+    console.warn("Не вдалося прочитати кеш курсу НБУ:", error);
+    return null;
+  }
+}
+
+function saveNbuRateCache(rate, date) {
+  try {
+    localStorage.setItem(
+      NBU_USD_CACHE_KEY,
+      JSON.stringify({
+        rate,
+        date,
+        fetchedOn: getLocalDateKey()
+      })
+    );
+  } catch (error) {
+    console.warn("Не вдалося зберегти курс НБУ:", error);
+  }
+}
+
+function renderNbuCapitalInfo() {
+  const rateElement = $("walletNbuRate");
+  const dateElement = $("walletNbuDate");
+
+  if (rateElement) {
+    rateElement.textContent = Number.isFinite(nbuUsdRate)
+      ? `${formatNbuRate(nbuUsdRate)} ₴`
+      : "Курс недоступний";
+  }
+
+  if (dateElement) {
+    dateElement.textContent = nbuUsdDate
+      ? `Офіційний курс НБУ · ${formatNbuDate(nbuUsdDate)}`
+      : "Не вдалося отримати курс НБУ";
+  }
+
+  renderTotalUsdCapital();
+}
+
+async function loadNbuUsdRate() {
+  if (nbuRateLoadPromise) {
+    return nbuRateLoadPromise;
+  }
+
+  nbuRateLoadPromise = (async () => {
+    const cached = readNbuRateCache();
+
+    if (cached) {
+      nbuUsdRate = Number(cached.rate);
+      nbuUsdDate = cached.date || null;
+
+      renderNbuCapitalInfo();
+    }
+
+    // Якщо курс уже завантажувався сьогодні,
+    // використовуємо кеш без повторного запиту.
+    if (cached?.fetchedOn === getLocalDateKey()) {
+      return;
+    }
+
+    try {
+      const response = await fetch(NBU_USD_API, {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Помилка API НБУ: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      if (!Array.isArray(result) || !result.length) {
+        throw new Error("НБУ не повернув дані про курс USD.");
+      }
+
+      const usd = result.find((item) => item.cc === "USD") || result[0];
+
+      const rate = Number(usd.rate);
+
+      if (!Number.isFinite(rate) || rate <= 0) {
+        throw new Error("Отримано некоректний курс USD.");
+      }
+
+      nbuUsdRate = rate;
+      nbuUsdDate = usd.exchangedate || null;
+
+      saveNbuRateCache(nbuUsdRate, nbuUsdDate);
+
+      renderNbuCapitalInfo();
+
+    } catch (error) {
+      console.warn("Не вдалося завантажити курс НБУ:", error);
+
+      // Якщо є старий кеш, продовжуємо розрахунок за ним.
+      // Якщо кешу немає — загальний капітал буде недоступний.
+      renderNbuCapitalInfo();
+    }
+  })();
+
+  try {
+    await nbuRateLoadPromise;
+  } finally {
+    nbuRateLoadPromise = null;
+  }
+}
+
+/* =========================================
+   ЗАГАЛЬНИЙ КАПІТАЛ У USD
+   USD + UAH / курс НБУ
+   ========================================= */
+
+function renderTotalUsdCapital() {
+  const totalElement = $("walletTotalUSD");
+  const breakdownElement = $("walletTotalUSDBreakdown");
+
+  if (!totalElement) return;
+
+  const uah = Number(window.sharedWalletBalanceUAH || 0);
+  const usd = Number(window.sharedWalletBalanceUSD || 0);
+
+  if (!Number.isFinite(nbuUsdRate) || nbuUsdRate <= 0) {
+    totalElement.textContent = "—";
+
+    if (breakdownElement) {
+      breakdownElement.textContent =
+        "Очікуємо доступний курс НБУ для перерахунку";
+    }
+
+    return;
+  }
+
+  const uahInUsd = uah / nbuUsdRate;
+  const totalUsd = usd + uahInUsd;
+
+  totalElement.textContent = formatMoney(totalUsd, "USD");
+
+  if (breakdownElement) {
+    breakdownElement.textContent =
+      `${formatMoney(usd, "USD")} + ` +
+      `${formatMoney(uah, "UAH")} ÷ ${formatNbuRate(nbuUsdRate)}`;
+  }
+}
 
 /* =========================================
    ТЕМИ
@@ -298,6 +521,14 @@ function showAuth() {
   currentProfile = null;
   accountInitialized = false;
 
+  window.sharedWalletBalanceUAH = 0;
+  window.sharedWalletBalanceUSD = 0;
+
+  $("balanceUAH") && ($("balanceUAH").textContent = formatMoney(0, "UAH"));
+  $("balanceUSD") && ($("balanceUSD").textContent = formatMoney(0, "USD"));
+
+  renderTotalUsdCapital();
+
   $("accountPanel")?.classList.add("hidden");
   $("authPanel")?.classList.remove("hidden");
 
@@ -478,7 +709,12 @@ async function loadWallet() {
 
   if (error) throw error;
 
-  if (!memberships || memberships.length === 0) return;
+  if (!memberships || memberships.length === 0) {
+    window.sharedWalletBalanceUAH = 0;
+    window.sharedWalletBalanceUSD = 0;
+    renderTotalUsdCapital();
+    return;
+  }
 
   const walletIds = memberships.map((item) => item.wallet_id);
 
@@ -508,7 +744,7 @@ async function loadWallet() {
 }
 
 /* =========================================
-   БАЛАНС
+   БАЛАНСИ UAH / USD
    ========================================= */
 
 async function loadWalletBalances() {
@@ -528,17 +764,35 @@ async function loadWalletBalances() {
     const amount = Number(item.amount);
     const sign = item.type === "withdrawal" ? -1 : 1;
 
-    if (item.currency === "UAH") uah += amount * sign;
-    if (item.currency === "USD") usd += amount * sign;
+    if (!Number.isFinite(amount)) return;
+
+    if (item.currency === "UAH") {
+      uah += amount * sign;
+    }
+
+    if (item.currency === "USD") {
+      usd += amount * sign;
+    }
   });
 
+  // Зберігаємо фактичні баланси окремо.
+  window.sharedWalletBalanceUAH = uah;
+  window.sharedWalletBalanceUSD = usd;
+
+  // Гривневий баланс.
   if ($("balanceUAH")) {
     $("balanceUAH").textContent = formatMoney(uah, "UAH");
   }
 
+  // Доларовий баланс.
   if ($("balanceUSD")) {
     $("balanceUSD").textContent = formatMoney(usd, "USD");
   }
+
+  // Завантажуємо курс НБУ та рахуємо загальний капітал.
+  await loadNbuUsdRate();
+
+  renderTotalUsdCapital();
 }
 
 /* =========================================
@@ -578,8 +832,6 @@ async function loadWalletMembers() {
 
   const profileMap = createProfileMap(profiles || []);
 
-  // Додаємо актуальне ім’я поточного користувача,
-  // навіть якщо його профіль ще не повернувся із запиту.
   if (currentUser && currentProfile?.display_name) {
     profileMap.set(currentUser.id, currentProfile.display_name);
   }
