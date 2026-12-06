@@ -383,8 +383,35 @@
             <strong id="balanceUSD">0,00 $</strong>
           </div>
 
+          <!-- ЕКВІВАЛЕНТ UAH У USD ЗА КУРСОМ НБУ -->
+          <div
+            class="wallet-usd-equivalent"
+            id="walletUsdEquivalent"
+            aria-live="polite"
+          >
+            <div class="wallet-usd-equivalent-title">
+              ЕКВІВАЛЕНТ БАЛАНСУ В USD
+            </div>
+
+            <strong
+              class="wallet-usd-equivalent-value"
+              id="walletUsdValue"
+            >
+              Завантаження...
+            </strong>
+
+            <p
+              class="wallet-usd-equivalent-rate"
+              id="walletUsdRate"
+            >
+              Отримуємо курс НБУ...
+            </p>
+          </div>
+
           <p class="wallet-note">
-            UAH та USD обліковуються окремо.
+            UAH та USD обліковуються окремо. Доларовий еквівалент
+            розраховується лише для гривневого балансу за курсом НБУ
+            та не є окремими коштами на рахунку.
           </p>
 
         </div>
