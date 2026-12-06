@@ -2,7 +2,8 @@
 "use strict";
 
 /* =========================================
-   OFFLINE SAVINGS — SHARED ACCOUNT
+   OFFLINE SAVINGS — SHARED AUTH
+   Реальні імена учасників у всьому гаманці
    ========================================= */
 
 const client = window.supabaseClient;
@@ -14,7 +15,7 @@ let currentProfile = null;
 let accountInitialized = false;
 
 /* =========================================
-   ТЕМИ ОФОРМЛЕННЯ
+   ТЕМИ
    ========================================= */
 
 (function () {
@@ -49,9 +50,7 @@ let accountInitialized = false;
     const meta = document.querySelector('meta[name="theme-color"]');
 
     if (meta) {
-      meta.content = selected === "pink"
-        ? "#f5edf1"
-        : "#151c18";
+      meta.content = selected === "pink" ? "#f5edf1" : "#151c18";
     }
   }
 
@@ -82,34 +81,15 @@ let accountInitialized = false;
   }
 })();
 
-
 /* =========================================
-   ВКЛАДКИ СПІЛЬНОГО ГАМАНЦЯ
-   ========================================= */
-function activateWalletTab(tabName) {
-  const valid = new Set(["members", "transactions", "expenses", "balance", "expense-history", "transaction-history"]);
-  if (!valid.has(tabName)) return;
-  document.querySelectorAll("[data-wallet-tab]").forEach((button) => {
-    const active = button.dataset.walletTab === tabName;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", String(active));
-  });
-  document.querySelectorAll("[data-wallet-panel]").forEach((panel) => {
-    const active = panel.dataset.walletPanel === tabName;
-    panel.classList.toggle("active", active);
-    panel.hidden = !active;
-  });
-}
-
-/* =========================================
-   ПОВІДОМЛЕННЯ
+   ДОПОМІЖНІ ФУНКЦІЇ
    ========================================= */
 
-function showMessage(text, error = false) {
+function showMessage(message, error = false) {
   const box = $("message");
   if (!box) return;
 
-  box.textContent = text;
+  box.textContent = message;
   box.className = "message show" + (error ? " error" : "");
 }
 
@@ -145,138 +125,53 @@ function formatMoney(value, currency) {
   return new Intl.NumberFormat("uk-UA", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
-  }).format(Number(value || 0)) +
-    (currency === "USD" ? " $" : " ₴");
+  }).format(Number(value || 0)) + (currency === "USD" ? " $" : " ₴");
 }
 
-
+function getErrorMessage(error) {
+  return error?.message || "Невідома помилка";
+}
 
 /* =========================================
-   ОФІЦІЙНИЙ КУРС USD / UAH — НБУ
-   Інформаційний блок. Не конвертує баланси.
+   ІМЕНА УЧАСНИКІВ
    ========================================= */
-const NBU_USD_CACHE_KEY = "offline_savings_nbu_usd_rate_v1";
-const NBU_USD_API = "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json";
-let nbuUsdRate = null;
-let nbuUsdDate = "";
-let nbuUsdSource = "";
 
-function readNbuRateCache() {
-  try {
-    const raw = localStorage.getItem(NBU_USD_CACHE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || !Number.isFinite(Number(parsed.rate)) || Number(parsed.rate) <= 0) return null;
-    return parsed;
-  } catch (error) {
-    console.warn("Не вдалося прочитати кеш курсу НБУ:", error);
-    return null;
-  }
-}
+function getWalletMemberName(userId, profileMap = new Map()) {
+  if (!userId) return "Ім’я не вказано";
 
-function saveNbuRateCache(rate, date) {
-  try {
-    localStorage.setItem(NBU_USD_CACHE_KEY, JSON.stringify({
-      rate: Number(rate),
-      date: String(date || ""),
-      cachedAt: new Date().toISOString()
-    }));
-  } catch (error) {
-    console.warn("Не вдалося зберегти кеш курсу НБУ:", error);
-  }
-}
+  const savedName = profileMap.get(userId);
 
-function formatNbuDate(value) {
-  if (!value) return "дата не вказана";
-  const text = String(value);
-  const match = text.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
-  if (match) return `${match[1]}.${match[2]}.${match[3]}`;
-  const date = new Date(text);
-  if (Number.isNaN(date.getTime())) return text;
-  return new Intl.DateTimeFormat("uk-UA", {
-    day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Kyiv"
-  }).format(date);
-}
-
-function formatNbuRate(value) {
-  return new Intl.NumberFormat("uk-UA", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 4
-  }).format(Number(value));
-}
-
-function renderNbuRateInfo() {
-  const rateElement = $("walletNbuRate");
-  const dateElement = $("walletNbuDate");
-  if (!rateElement || !dateElement) return;
-
-  if (!Number.isFinite(Number(nbuUsdRate)) || Number(nbuUsdRate) <= 0) {
-    rateElement.textContent = "Курс тимчасово недоступний";
-    dateElement.textContent = "Не вдалося отримати офіційний курс НБУ";
-    return;
+  if (typeof savedName === "string" && savedName.trim()) {
+    return savedName.trim();
   }
 
-  rateElement.textContent = `1 USD = ${formatNbuRate(nbuUsdRate)} ₴`;
-  dateElement.textContent = `Офіційний курс НБУ · ${formatNbuDate(nbuUsdDate)}${nbuUsdSource === "cache" ? " · збережений курс" : ""}`;
-}
+  if (userId === currentUser?.id) {
+    const ownName =
+      currentProfile?.display_name ||
+      currentUser?.user_metadata?.display_name ||
+      currentUser?.email?.split("@")[0];
 
-async function loadNbuUsdRate(forceRefresh = false) {
-  const cached = readNbuRateCache();
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Kyiv" });
-  const cachedAtDay = cached?.cachedAt
-    ? new Date(cached.cachedAt).toLocaleDateString("en-CA", { timeZone: "Europe/Kyiv" })
-    : "";
-
-  if (cached) {
-    nbuUsdRate = Number(cached.rate);
-    nbuUsdDate = cached.date || "";
-    nbuUsdSource = "cache";
-    renderNbuRateInfo();
-  } else {
-    renderNbuRateInfo();
-  }
-
-  if (!forceRefresh && cached && cachedAtDay === today) return;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const response = await fetch(NBU_USD_API, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-    const payload = await response.json();
-    const item = Array.isArray(payload) ? payload[0] : null;
-    const rate = Number(item?.rate);
-    const date = item?.exchangedate || "";
-    if (!Number.isFinite(rate) || rate <= 0) throw new Error("Некоректна відповідь НБУ");
-
-    nbuUsdRate = rate;
-    nbuUsdDate = date;
-    nbuUsdSource = "network";
-    saveNbuRateCache(rate, date);
-    renderNbuRateInfo();
-  } catch (error) {
-    console.warn("Не вдалося оновити курс НБУ:", error);
-    if (!cached) {
-      nbuUsdRate = null;
-      nbuUsdDate = "";
-      nbuUsdSource = "";
+    if (ownName && String(ownName).trim()) {
+      return String(ownName).trim();
     }
-    renderNbuRateInfo();
-  } finally {
-    clearTimeout(timeout);
   }
+
+  return "Ім’я не вказано";
 }
 
+function createProfileMap(profiles = []) {
+  return new Map(
+    profiles.map((profile) => [
+      profile.id,
+      typeof profile.display_name === "string"
+        ? profile.display_name.trim()
+        : ""
+    ])
+  );
+}
 
 /* =========================================
-   ПЕРЕМИКАННЯ СТОРІНОК
+   НАВІГАЦІЯ КАБІНЕТУ
    ========================================= */
 
 function openPage(pageId) {
@@ -288,7 +183,10 @@ function openPage(pageId) {
   }
 
   document.querySelectorAll(".account-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.page === pageId);
+    const active = tab.dataset.page === pageId;
+
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
   });
 
   document.querySelectorAll(".page").forEach((page) => {
@@ -310,6 +208,37 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   openPage(tab.dataset.page);
 });
+
+/* =========================================
+   ВКЛАДКИ ГАМАНЦЯ
+   ========================================= */
+
+function activateWalletTab(tabName) {
+  const valid = new Set([
+    "members",
+    "transactions",
+    "expenses",
+    "balance",
+    "expense-history",
+    "transaction-history"
+  ]);
+
+  if (!valid.has(tabName)) return;
+
+  document.querySelectorAll("[data-wallet-tab]").forEach((button) => {
+    const active = button.dataset.walletTab === tabName;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+
+  document.querySelectorAll("[data-wallet-panel]").forEach((panel) => {
+    const active = panel.dataset.walletPanel === tabName;
+
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+  });
+}
 
 /* =========================================
    АВТОРИЗАЦІЯ — ВІКНА
@@ -354,10 +283,9 @@ function showAccount() {
     }
 
     if ($("createdDate")) {
-      $("createdDate").textContent =
-        currentUser.created_at
-          ? new Date(currentUser.created_at).toLocaleDateString("uk-UA")
-          : "—";
+      $("createdDate").textContent = currentUser.created_at
+        ? new Date(currentUser.created_at).toLocaleDateString("uk-UA")
+        : "—";
     }
   }
 
@@ -383,7 +311,7 @@ function showAuth() {
 }
 
 /* =========================================
-   ПРОФІЛЬ — ВІДОБРАЖЕННЯ
+   ПРОФІЛЬ
    ========================================= */
 
 function showProfileSummary() {
@@ -415,13 +343,11 @@ function showProfileEditor() {
   $("profileEditForm")?.classList.remove("hidden");
 
   if ($("profileName")) {
-    $("profileName").value =
-      currentProfile?.display_name || "";
+    $("profileName").value = currentProfile?.display_name || "";
   }
 
   if ($("profileEmail")) {
-    $("profileEmail").value =
-      currentUser?.email || "";
+    $("profileEmail").value = currentUser?.email || "";
   }
 
   clearMessage();
@@ -452,7 +378,7 @@ async function loadProfile() {
         id: currentUser.id,
         display_name: name
       })
-      .select()
+      .select("id, display_name, created_at")
       .single();
 
     if (insertError) throw insertError;
@@ -468,17 +394,13 @@ async function loadProfile() {
   showProfileSummary();
 }
 
-/* =========================================
-   ПРОФІЛЬ — ЗБЕРЕЖЕННЯ
-   ========================================= */
-
 async function saveProfile() {
   if (!currentUser) {
     showMessage("Спочатку увійди в акаунт.", true);
     return;
   }
 
-  const name = $("profileName").value.trim();
+  const name = $("profileName")?.value.trim();
 
   if (!name) {
     showMessage("Введи ім'я учасника.", true);
@@ -496,15 +418,13 @@ async function saveProfile() {
         display_name: name,
         updated_at: new Date().toISOString()
       })
-      .select()
+      .select("id, display_name, created_at")
       .single();
 
     if (error) throw error;
 
     const { error: authError } = await client.auth.updateUser({
-      data: {
-        display_name: name
-      }
+      data: { display_name: name }
     });
 
     if (authError) throw authError;
@@ -516,11 +436,20 @@ async function saveProfile() {
     }
 
     showProfileSummary();
+
+    if (currentWallet) {
+      await Promise.all([
+        loadWalletMembers(),
+        loadTransactions(),
+        loadSharedExpenses()
+      ]);
+    }
+
     showMessage("Профіль успішно збережено.");
 
   } catch (error) {
     showMessage(
-      "Помилка збереження профілю: " + error.message,
+      "Помилка збереження профілю: " + getErrorMessage(error),
       true
     );
   } finally {
@@ -563,17 +492,18 @@ async function loadWallet() {
 
   currentWallet = wallets[0];
 
-  $("walletName").textContent = currentWallet.name;
+  if ($("walletName")) {
+    $("walletName").textContent = currentWallet.name;
+  }
 
-  $("noWalletPanel").classList.add("hidden");
-  $("walletPanel").classList.remove("hidden");
+  $("noWalletPanel")?.classList.add("hidden");
+  $("walletPanel")?.classList.remove("hidden");
 
   await Promise.all([
     loadWalletBalances(),
     loadWalletMembers(),
     loadTransactions(),
-    loadSharedExpenses(),
-    loadNbuUsdRate()
+    loadSharedExpenses()
   ]);
 }
 
@@ -602,8 +532,13 @@ async function loadWalletBalances() {
     if (item.currency === "USD") usd += amount * sign;
   });
 
-  $("balanceUAH").textContent = formatMoney(uah, "UAH");
-  $("balanceUSD").textContent = formatMoney(usd, "USD");
+  if ($("balanceUAH")) {
+    $("balanceUAH").textContent = formatMoney(uah, "UAH");
+  }
+
+  if ($("balanceUSD")) {
+    $("balanceUSD").textContent = formatMoney(usd, "USD");
+  }
 }
 
 /* =========================================
@@ -614,13 +549,16 @@ async function loadWalletMembers() {
   if (!currentWallet) return;
 
   const box = $("membersList");
+  if (!box) return;
+
   box.textContent = "Завантаження...";
 
   const { data: members, error } = await client
     .from("wallet_members")
     .select("user_id, joined_at")
     .eq("wallet_id", currentWallet.id)
-    .is("left_at", null);
+    .is("left_at", null)
+    .order("joined_at", { ascending: true });
 
   if (error) throw error;
 
@@ -638,12 +576,13 @@ async function loadWalletMembers() {
 
   if (profilesError) throw profilesError;
 
-  const profileMap = new Map(
-    (profiles || []).map((item) => [
-      item.id,
-      item.display_name
-    ])
-  );
+  const profileMap = createProfileMap(profiles || []);
+
+  // Додаємо актуальне ім’я поточного користувача,
+  // навіть якщо його профіль ще не повернувся із запиту.
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   box.replaceChildren();
 
@@ -652,17 +591,21 @@ async function loadWalletMembers() {
     item.className = "member-item";
 
     const name = document.createElement("strong");
+    const isCurrentUser = member.user_id === currentUser?.id;
 
     name.textContent =
-      profileMap.get(member.user_id) ||
-      (member.user_id === currentUser.id ? "Я" : "Учасник");
+      getWalletMemberName(member.user_id, profileMap) +
+      (isCurrentUser ? " (я)" : "");
 
     const small = document.createElement("small");
 
+    const joinedDate = member.joined_at
+      ? new Date(member.joined_at).toLocaleDateString("uk-UA")
+      : "—";
+
     small.textContent =
-      (member.user_id === currentUser.id ? "Ваш акаунт" : "Учасник") +
-      " · з " +
-      new Date(member.joined_at).toLocaleDateString("uk-UA");
+      (isCurrentUser ? "Ваш акаунт" : "Учасник гаманця") +
+      " · з " + joinedDate;
 
     item.append(name, small);
     box.append(item);
@@ -677,6 +620,8 @@ async function loadTransactions() {
   if (!currentWallet) return;
 
   const box = $("transactionsList");
+  if (!box) return;
+
   box.replaceChildren();
 
   const { data, error } = await client
@@ -709,23 +654,20 @@ async function loadTransactions() {
       .in("id", ids);
 
     if (result.error) throw result.error;
-
     profiles = result.data || [];
   }
 
-  const profileMap = new Map(
-    profiles.map((item) => [
-      item.id,
-      item.display_name
-    ])
-  );
+  const profileMap = createProfileMap(profiles);
+
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   data.forEach((transaction) => {
     const row = document.createElement("div");
     row.className = "transaction-item";
 
     const left = document.createElement("div");
-
     const title = document.createElement("strong");
 
     title.textContent =
@@ -733,9 +675,10 @@ async function loadTransactions() {
 
     const small = document.createElement("small");
 
-    const author =
-      profileMap.get(transaction.actor_id) ||
-      (transaction.actor_id === currentUser.id ? "Я" : "Учасник");
+    const author = getWalletMemberName(
+      transaction.actor_id,
+      profileMap
+    );
 
     small.textContent =
       author +
@@ -749,7 +692,6 @@ async function loadTransactions() {
     const positive = transaction.type === "deposit";
 
     amount.className = "amount " + (positive ? "positive" : "negative");
-
     amount.textContent =
       (positive ? "+" : "−") +
       formatMoney(transaction.amount, transaction.currency);
@@ -759,25 +701,28 @@ async function loadTransactions() {
   });
 }
 
-
 /* =========================================
-   СПІЛЬНІ ВИТРАТИ — ДВА УЧАСНИКИ
+   СПІЛЬНІ ВИТРАТИ
    ========================================= */
 
 function expenseLocalDate() {
   const now = new Date();
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+
   return local.toISOString().slice(0, 10);
 }
 
 async function getExpenseMembers() {
-  if (!currentWallet) return { members: [], profileMap: new Map() };
+  if (!currentWallet) {
+    return { members: [], profileMap: new Map() };
+  }
 
   const { data: members, error } = await client
     .from("wallet_members")
-    .select("user_id")
+    .select("user_id, joined_at")
     .eq("wallet_id", currentWallet.id)
-    .is("left_at", null);
+    .is("left_at", null)
+    .order("joined_at", { ascending: true });
 
   if (error) throw error;
 
@@ -794,11 +739,14 @@ async function getExpenseMembers() {
     profiles = result.data || [];
   }
 
-  const profileMap = new Map(
-    profiles.map((profile) => [profile.id, profile.display_name || "Учасник"])
-  );
+  const profileMap = createProfileMap(profiles);
+
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   const payerSelect = $("sharedExpensePayer");
+
   if (payerSelect) {
     const previous = payerSelect.value;
     payerSelect.replaceChildren();
@@ -806,35 +754,49 @@ async function getExpenseMembers() {
     (members || []).forEach((member) => {
       const option = document.createElement("option");
       option.value = member.user_id;
+
+      const name = getWalletMemberName(member.user_id, profileMap);
+
       option.textContent = member.user_id === currentUser?.id
-        ? (profileMap.get(member.user_id) || "Я") + " (я)"
-        : profileMap.get(member.user_id) || "Учасник";
+        ? name + " (я)"
+        : name;
+
       payerSelect.append(option);
     });
 
-    if (memberIds.includes(previous)) payerSelect.value = previous;
-    else if (currentUser && memberIds.includes(currentUser.id)) payerSelect.value = currentUser.id;
+    if (memberIds.includes(previous)) {
+      payerSelect.value = previous;
+    } else if (currentUser && memberIds.includes(currentUser.id)) {
+      payerSelect.value = currentUser.id;
+    }
   }
 
   return { members: members || [], profileMap };
 }
 
 function expenseName(userId, profileMap) {
-  if (userId === currentUser?.id) return (profileMap.get(userId) || "Я") + " (я)";
-  return profileMap.get(userId) || "Учасник";
+  const name = getWalletMemberName(userId, profileMap);
+
+  return userId === currentUser?.id
+    ? name + " (я)"
+    : name;
 }
 
 function addExpenseText(parent, tag, className, textValue) {
   const node = document.createElement(tag);
+
   if (className) node.className = className;
+
   node.textContent = textValue;
   parent.append(node);
+
   return node;
 }
 
 function renderExpenseSettlement(expenses, members, profileMap) {
   const box = $("expenseSettlement");
   if (!box) return;
+
   box.replaceChildren();
 
   if (!members.length) {
@@ -844,51 +806,87 @@ function renderExpenseSettlement(expenses, members, profileMap) {
 
   ["UAH", "USD"].forEach((currency) => {
     const rows = expenses.filter((item) => item.currency === currency);
-    const total = rows.reduce((sum, item) => sum + Number(item.amount), 0);
+
+    const total = rows.reduce(
+      (sum, item) => sum + Number(item.amount),
+      0
+    );
+
     const share = total / members.length;
+
     const section = document.createElement("section");
     section.className = "settlement-currency";
 
-    addExpenseText(section, "strong", "", currency === "UAH" ? "Гривня (UAH)" : "Долар (USD)");
-    addExpenseText(section, "p", "", "Загалом: " + formatMoney(total, currency));
-    addExpenseText(section, "p", "", "Частка кожного: " + formatMoney(share, currency));
+    addExpenseText(
+      section,
+      "strong",
+      "",
+      currency === "UAH" ? "Гривня (UAH)" : "Долар (USD)"
+    );
+
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Загалом: " + formatMoney(total, currency)
+    );
+
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Частка кожного: " + formatMoney(share, currency)
+    );
 
     members.forEach((member) => {
       const paid = rows
         .filter((item) => item.paid_by === member.user_id)
         .reduce((sum, item) => sum + Number(item.amount), 0);
+
       const difference = paid - share;
+
       addExpenseText(
         section,
         "p",
         "",
         expenseName(member.user_id, profileMap) +
           " — оплатив(ла): " + formatMoney(paid, currency) +
-          "; баланс внеску: " + (difference >= 0 ? "+" : "−") +
+          "; баланс внеску: " +
+          (difference >= 0 ? "+" : "−") +
           formatMoney(Math.abs(difference), currency)
       );
     });
 
     if (members.length === 2) {
       const first = members[0];
+
       const firstPaid = rows
         .filter((item) => item.paid_by === first.user_id)
         .reduce((sum, item) => sum + Number(item.amount), 0);
+
       const difference = firstPaid - share;
 
       if (Math.abs(difference) >= 0.01) {
         const debtor = difference > 0 ? members[1] : members[0];
         const creditor = difference > 0 ? members[0] : members[1];
+
         addExpenseText(
           section,
           "p",
           "settlement-final",
-          expenseName(debtor.user_id, profileMap) + " компенсує " +
-            expenseName(creditor.user_id, profileMap) + ": " +
+          expenseName(debtor.user_id, profileMap) +
+            " компенсує " +
+            expenseName(creditor.user_id, profileMap) +
+            ": " +
             formatMoney(Math.abs(difference), currency)
         );
       } else {
-        addExpenseText(section, "p", "settlement-even", "Витрати розподілені порівну.");
+        addExpenseText(
+          section,
+          "p",
+          "settlement-even",
+          "Витрати розподілені порівну."
+        );
       }
     }
 
@@ -920,18 +918,29 @@ async function loadSharedExpenses() {
   const totalUAH = expenses
     .filter((item) => item.currency === "UAH")
     .reduce((sum, item) => sum + Number(item.amount), 0);
+
   const totalUSD = expenses
     .filter((item) => item.currency === "USD")
     .reduce((sum, item) => sum + Number(item.amount), 0);
 
-  if ($("expensesTotalUAH")) $("expensesTotalUAH").textContent = formatMoney(totalUAH, "UAH");
-  if ($("expensesTotalUSD")) $("expensesTotalUSD").textContent = formatMoney(totalUSD, "USD");
+  if ($("expensesTotalUAH")) {
+    $("expensesTotalUAH").textContent = formatMoney(totalUAH, "UAH");
+  }
+
+  if ($("expensesTotalUSD")) {
+    $("expensesTotalUSD").textContent = formatMoney(totalUSD, "USD");
+  }
 
   renderExpenseSettlement(expenses, members, profileMap);
   list.replaceChildren();
 
   if (!expenses.length) {
-    addExpenseText(list, "div", "empty-state", "Витрат поки немає. Додай першу спільну витрату.");
+    addExpenseText(
+      list,
+      "div",
+      "empty-state",
+      "Витрат поки немає. Додай першу спільну витрату."
+    );
     return;
   }
 
@@ -943,17 +952,28 @@ async function loadSharedExpenses() {
     details.className = "shared-expense-details";
 
     addExpenseText(details, "strong", "", expense.title);
+
     addExpenseText(
       details,
       "small",
       "",
-      expense.category + " · оплатив(ла): " + expenseName(expense.paid_by, profileMap) +
-        " · " + new Date(expense.expense_date + "T00:00:00").toLocaleDateString("uk-UA")
+      expense.category +
+        " · оплатив(ла): " + expenseName(expense.paid_by, profileMap) +
+        " · " +
+        new Date(expense.expense_date + "T00:00:00").toLocaleDateString("uk-UA")
     );
 
-    if (expense.note) addExpenseText(details, "small", "expense-note", expense.note);
+    if (expense.note) {
+      addExpenseText(details, "small", "expense-note", expense.note);
+    }
 
-    addExpenseText(row, "strong", "shared-expense-amount", formatMoney(expense.amount, expense.currency));
+    addExpenseText(
+      row,
+      "strong",
+      "shared-expense-amount",
+      formatMoney(expense.amount, expense.currency)
+    );
+
     row.prepend(details);
     list.append(row);
   });
@@ -973,12 +993,21 @@ async function saveSharedExpense(event) {
   const paidBy = $("sharedExpensePayer").value;
   const expenseDate = $("sharedExpenseDate").value;
 
-  if (!title || !paidBy || !expenseDate || !Number.isFinite(amount) || amount <= 0) {
+  if (
+    !title ||
+    !paidBy ||
+    !expenseDate ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
     showMessage("Перевір назву, платника, дату та суму витрати.", true);
     return;
   }
 
-  const button = $("sharedExpenseForm").querySelector('button[type="submit"]');
+  const button = $("sharedExpenseForm").querySelector(
+    'button[type="submit"]'
+  );
+
   setBusy(button, true, "ЗБЕРЕЖЕННЯ...");
 
   try {
@@ -1000,22 +1029,27 @@ async function saveSharedExpense(event) {
 
     $("sharedExpenseForm").reset();
     $("sharedExpenseDate").value = expenseLocalDate();
+
     await loadSharedExpenses();
+
     showMessage("Спільну витрату збережено.");
+
   } catch (error) {
-    showMessage("Не вдалося зберегти витрату: " + error.message, true);
+    showMessage(
+      "Не вдалося зберегти витрату: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
 }
-
 
 /* =========================================
    СТВОРЕННЯ ГАМАНЦЯ
    ========================================= */
 
 async function createWallet() {
-  const name = $("newWalletName").value.trim();
+  const name = $("newWalletName")?.value.trim();
 
   if (!name) {
     showMessage("Введи назву гаманця.", true);
@@ -1039,10 +1073,14 @@ async function createWallet() {
     }
 
     $("newWalletName").value = "";
+
     showMessage("Спільний гаманець створено.");
 
   } catch (error) {
-    showMessage("Помилка створення: " + error.message, true);
+    showMessage(
+      "Помилка створення: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1056,7 +1094,10 @@ function extractInviteToken(data) {
   if (typeof data === "string") return data;
 
   if (Array.isArray(data)) {
-    if (data.length === 1) return extractInviteToken(data[0]);
+    if (data.length === 1) {
+      return extractInviteToken(data[0]);
+    }
+
     return "";
   }
 
@@ -1098,28 +1139,40 @@ async function createInvite() {
     const url = new URL("./shared.html", window.location.href);
     url.searchParams.set("invite", token);
 
-    $("inviteToken").textContent = token;
-    $("inviteLink").value = url.toString();
-    $("inviteResult").classList.remove("hidden");
+    if ($("inviteToken")) {
+      $("inviteToken").textContent = token;
+    }
+
+    if ($("inviteLink")) {
+      $("inviteLink").value = url.toString();
+    }
+
+    $("inviteResult")?.classList.remove("hidden");
 
     const qr = $("qrCode");
-    qr.replaceChildren();
 
-    if (window.QRCode) {
-      new QRCode(qr, {
-        text: url.toString(),
-        width: 180,
-        height: 180,
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    } else {
-      qr.textContent = "QR-код недоступний.";
+    if (qr) {
+      qr.replaceChildren();
+
+      if (window.QRCode) {
+        new QRCode(qr, {
+          text: url.toString(),
+          width: 180,
+          height: 180,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qr.textContent = "QR-код недоступний.";
+      }
     }
 
     showMessage("Запрошення створено. Термін дії — 24 години.");
 
   } catch (error) {
-    showMessage("Помилка запрошення: " + error.message, true);
+    showMessage(
+      "Помилка запрошення: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1150,12 +1203,16 @@ async function joinWallet(tokenValue) {
     }
 
     $("inviteCode").value = "";
+
     openPage("walletPage");
 
     showMessage("Ти приєднався до спільного гаманця.");
 
   } catch (error) {
-    showMessage("Помилка приєднання: " + error.message, true);
+    showMessage(
+      "Помилка приєднання: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1210,7 +1267,10 @@ async function saveTransaction() {
     showMessage("Операцію збережено.");
 
   } catch (error) {
-    showMessage("Помилка операції: " + error.message, true);
+    showMessage(
+      "Помилка операції: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1250,7 +1310,10 @@ async function changePassword() {
     showMessage("Пароль успішно змінено.");
 
   } catch (error) {
-    showMessage("Помилка зміни пароля: " + error.message, true);
+    showMessage(
+      "Помилка зміни пароля: " + getErrorMessage(error),
+      true
+    );
   } finally {
     setBusy(button, false);
   }
@@ -1261,12 +1324,15 @@ async function changePassword() {
    ========================================= */
 
 async function copyInvite() {
-  const link = $("inviteLink").value;
+  const link = $("inviteLink")?.value;
+
   if (!link) return;
 
   try {
     await navigator.clipboard.writeText(link);
+
     showMessage("Посилання скопійовано.");
+
   } catch (error) {
     $("inviteLink").focus();
     $("inviteLink").select();
@@ -1276,13 +1342,14 @@ async function copyInvite() {
 }
 
 /* =========================================
-   ЗАВАНТАЖЕННЯ КАБІНЕТУ
+   ІНІЦІАЛІЗАЦІЯ КОРИСТУВАЧА
    ========================================= */
 
 async function initializeAccount(user) {
   if (!user) return;
 
   currentUser = user;
+
   showAccount();
 
   try {
@@ -1295,6 +1362,7 @@ async function initializeAccount(user) {
 
     if (invite && !currentWallet) {
       $("inviteCode").value = invite;
+
       openPage("walletPage");
 
       showMessage(
@@ -1306,7 +1374,7 @@ async function initializeAccount(user) {
 
   } catch (error) {
     showMessage(
-      "Помилка завантаження кабінету: " + error.message,
+      "Помилка завантаження кабінету: " + getErrorMessage(error),
       true
     );
   }
@@ -1318,12 +1386,15 @@ async function initializeAccount(user) {
 
 function setupInterface() {
   document.querySelectorAll("[data-wallet-tab]").forEach((button) => {
-    button.addEventListener("click", () => activateWalletTab(button.dataset.walletTab));
+    button.addEventListener("click", () => {
+      activateWalletTab(button.dataset.walletTab);
+    });
   });
+
   activateWalletTab("members");
+
   $("loginTab")?.addEventListener("click", showLogin);
   $("registerTab")?.addEventListener("click", showRegister);
-
   $("editProfileButton")?.addEventListener("click", showProfileEditor);
 
   $("loginForm")?.addEventListener("submit", async (event) => {
@@ -1346,10 +1417,14 @@ function setupInterface() {
       if (error) throw error;
 
       await initializeAccount(data.user);
+
       showMessage("Вхід успішний.");
 
     } catch (error) {
-      showMessage("Помилка входу: " + error.message, true);
+      showMessage(
+        "Помилка входу: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1375,9 +1450,7 @@ function setupInterface() {
         email,
         password,
         options: {
-          data: {
-            display_name: name
-          }
+          data: { display_name: name }
         }
       });
 
@@ -1385,6 +1458,7 @@ function setupInterface() {
 
       if (data.session && data.user) {
         await initializeAccount(data.user);
+
         showMessage("Обліковий запис створено.");
       } else {
         showMessage(
@@ -1397,13 +1471,17 @@ function setupInterface() {
       $("registerForm").reset();
 
     } catch (error) {
-      showMessage("Помилка реєстрації: " + error.message, true);
+      showMessage(
+        "Помилка реєстрації: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
   });
 
   $("saveProfileButton")?.addEventListener("click", saveProfile);
+
   $("createWalletButton")?.addEventListener("click", createWallet);
 
   $("joinWalletButton")?.addEventListener("click", () => {
@@ -1412,10 +1490,25 @@ function setupInterface() {
 
   $("createInviteButton")?.addEventListener("click", createInvite);
   $("copyInviteButton")?.addEventListener("click", copyInvite);
-  $("saveTransactionButton")?.addEventListener("click", saveTransaction);
-  $("sharedExpenseForm")?.addEventListener("submit", saveSharedExpense);
-  if ($("sharedExpenseDate")) $("sharedExpenseDate").value = expenseLocalDate();
-  $("changePasswordButton")?.addEventListener("click", changePassword);
+
+  $("saveTransactionButton")?.addEventListener(
+    "click",
+    saveTransaction
+  );
+
+  $("sharedExpenseForm")?.addEventListener(
+    "submit",
+    saveSharedExpense
+  );
+
+  if ($("sharedExpenseDate")) {
+    $("sharedExpenseDate").value = expenseLocalDate();
+  }
+
+  $("changePasswordButton")?.addEventListener(
+    "click",
+    changePassword
+  );
 
   $("refreshWalletButton")?.addEventListener("click", async () => {
     if (!client || !currentUser) return;
@@ -1425,10 +1518,14 @@ function setupInterface() {
 
     try {
       await loadWallet();
+
       showMessage("Дані оновлено.");
 
     } catch (error) {
-      showMessage("Помилка оновлення: " + error.message, true);
+      showMessage(
+        "Помилка оновлення: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1449,7 +1546,10 @@ function setupInterface() {
       showMessage("Вихід виконано.");
 
     } catch (error) {
-      showMessage("Помилка виходу: " + error.message, true);
+      showMessage(
+        "Помилка виходу: " + getErrorMessage(error),
+        true
+      );
     } finally {
       setBusy(button, false);
     }
@@ -1463,7 +1563,12 @@ function setupInterface() {
 async function initAuth() {
   if (!client) {
     showAuth();
-    showMessage("Supabase не підключений. Перевір supabase.js.", true);
+
+    showMessage(
+      "Supabase не підключений. Перевір supabase.js.",
+      true
+    );
+
     return;
   }
 
@@ -1482,14 +1587,31 @@ async function initAuth() {
     showAuth();
 
     showMessage(
-      "Помилка авторизації: " + error.message,
+      "Помилка авторизації: " + getErrorMessage(error),
       true
     );
   }
 }
 
+/* =========================================
+   ПОВЕРНЕННЯ НА ГОЛОВНУ
+   ========================================= */
+
+function setupBackHomeButton() {
+  $("backHomeButton")?.addEventListener("click", () => {
+    window.location.replace(
+      new URL("./index.html", window.location.href).href
+    );
+  });
+}
+
+/* =========================================
+   ЗАПУСК
+   ========================================= */
+
 function startApp() {
   setupInterface();
+  setupBackHomeButton();
 
   if (!client) {
     showAuth();
@@ -1510,24 +1632,6 @@ function startApp() {
 
   initAuth();
 }
-
-/* =========================================
-   ПОВЕРНЕННЯ НА ГОЛОВНУ
-   ========================================= */
-
-const backHomeButton = $("backHomeButton");
-
-if (backHomeButton) {
-  backHomeButton.addEventListener("click", function () {
-    window.location.replace(
-      new URL("./index.html", window.location.href).href
-    );
-  });
-}
-
-/* =========================================
-   ЗАПУСК
-   ========================================= */
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", startApp, {
