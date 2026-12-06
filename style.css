@@ -1435,7 +1435,7 @@ label.field:has(#expenseDate) {
 }
 
 #expenseDate {
-  width: 100% !important;
+  width: 96.5% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
