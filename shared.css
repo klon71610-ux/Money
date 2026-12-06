@@ -1915,3 +1915,83 @@ html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate {
   }
 }
 
+
+/* =========================================
+   OFFLINE SAVINGS — COMPACT TOTAL CAPITAL
+   ========================================= */
+
+.wallet-total-capital {
+  margin-top: 12px;
+  padding: 14px 15px;
+  border-radius: 16px;
+}
+
+.wallet-total-capital > span {
+  margin-bottom: 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.wallet-total-capital > strong {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.wallet-total-capital > p {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Курс НБУ всередині блоку */
+
+.wallet-total-capital .wallet-nbu-rate {
+  margin-top: 11px;
+  padding: 9px 11px;
+  gap: 5px 10px;
+  border-radius: 11px;
+}
+
+.wallet-total-capital .wallet-nbu-rate-title {
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.wallet-total-capital .wallet-nbu-rate strong {
+  font-size: 14px;
+}
+
+.wallet-total-capital .wallet-nbu-rate p {
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+/* Компактний вигляд на смартфонах */
+
+@media (max-width: 600px) {
+  .wallet-total-capital {
+    margin-top: 10px;
+    padding: 13px;
+    border-radius: 14px;
+  }
+
+  .wallet-total-capital > strong {
+    font-size: 23px;
+  }
+
+  .wallet-total-capital .wallet-nbu-rate {
+    margin-top: 9px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wallet-total-capital {
+    padding: 11px;
+  }
+
+  .wallet-total-capital > strong {
+    font-size: 21px;
+  }
+}
