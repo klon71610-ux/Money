@@ -851,7 +851,7 @@ async function loadWalletMembers() {
       : "—";
 
     small.textContent =
-      (isCurrentUser ? "Ваш акаунт" : "Учасник гаманця") +
+      (isCurrentUser ? "" : "") +
       " · з " + joinedDate;
 
     item.append(name, small);
