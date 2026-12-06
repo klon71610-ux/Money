@@ -2130,18 +2130,25 @@ html[data-theme="pink"] .wallet-balance > strong {
     margin: 12px 0 10px !important;
   }
 }
-/* Загальний капітал — праворуч, зменшений шрифт */
+/* FIX: Загальний капітал — праворуч і менший шрифт */
 
-.wallet-total-capital > span {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  justify-self: end !important;
+.wallet-total-capital span,
+.wallet-total-capital .wallet-total-title,
+.wallet-total-capital .wallet-total-label {
+  display: block !important;
+  width: 100% !important;
   text-align: right !important;
-  width: auto !important;
-  margin-left: auto !important;
-
+  justify-self: end !important;
   font-size: 8px !important;
-  letter-spacing: 1.2px !important;
   line-height: 1.2 !important;
-  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  font-weight: 700 !important;
+  margin-left: auto !important;
+}
+
+/* Якщо заголовок — перший текстовий елемент */
+.wallet-total-capital > span:first-of-type {
+  text-align: right !important;
+  justify-self: end !important;
+  font-size: 8px !important;
 }
