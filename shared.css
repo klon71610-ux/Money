@@ -1,8 +1,11 @@
+
 /* =====================================================
    OFFLINE SAVINGS — SHARED CABINET
    DUSTY ROSE FEMININE + MILITARY
    RESPONSIVE: IPHONE / ANDROID / TABLET / DESKTOP
    ===================================================== */
+
+/* 1. MILITARY THEME — DEFAULT */
 
 :root {
   color-scheme: dark;
@@ -28,6 +31,8 @@
   --transition: .22s ease;
 }
 
+/* 2. DUSTY ROSE THEME */
+
 html[data-theme="pink"] {
   color-scheme: light;
   --bg: #eadce3;
@@ -49,7 +54,7 @@ html[data-theme="pink"] {
   --shadow-soft: 0 7px 18px rgba(105,67,88,.11);
 }
 
-/* GLOBAL */
+/* 3. GLOBAL */
 
 * {
   box-sizing: border-box;
@@ -84,8 +89,14 @@ button, input, select, textarea {
 }
 
 button { cursor: pointer; }
-button:disabled { cursor: not-allowed; opacity: .55; }
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
 a { color: var(--accent); }
+
 .hidden { display: none !important; }
 
 .app {
@@ -95,7 +106,7 @@ a { color: var(--accent); }
   margin: 0 auto;
 }
 
-/* BACK BUTTON */
+/* 4. BACK BUTTON */
 
 .back-button {
   display: inline-flex;
@@ -126,7 +137,7 @@ html[data-theme="pink"] .back-button {
   box-shadow: var(--shadow-soft);
 }
 
-/* HEADER */
+/* 5. HEADER */
 
 .main-header {
   display: flex;
@@ -189,7 +200,7 @@ html[data-theme="pink"] .main-header {
   border-color: rgba(128,83,111,.18);
 }
 
-/* MESSAGE */
+/* 6. MESSAGE */
 
 .message {
   display: none;
@@ -230,7 +241,7 @@ html[data-theme="pink"] .message.error {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* AUTHENTICATION */
+/* 7. AUTHENTICATION */
 
 .auth-panel {
   width: 100%;
@@ -292,7 +303,7 @@ html[data-theme="pink"] .tab.active {
   color: #fff;
 }
 
-/* TYPOGRAPHY */
+/* 8. TYPOGRAPHY */
 
 .section-label {
   color: var(--accent);
@@ -321,7 +332,7 @@ html[data-theme="pink"] .tab.active {
   line-height: 1.6;
 }
 
-/* PANELS */
+/* 9. PANELS */
 
 .panel {
   padding: 19px;
@@ -348,7 +359,7 @@ html[data-theme="pink"] .panel {
   box-shadow: var(--shadow-soft);
 }
 
-/* PERSONAL ACCOUNT */
+/* 10. PERSONAL ACCOUNT */
 
 .welcome-card {
   position: relative;
@@ -375,8 +386,13 @@ html[data-theme="pink"] #accountPanel .welcome-card {
   box-shadow: 0 12px 30px rgba(139,76,107,.17), inset 0 1px 0 rgba(255,255,255,.20);
 }
 
-html[data-theme="pink"] #accountPanel .welcome-card h2 { color: #493541; }
-html[data-theme="pink"] #accountPanel .welcome-card .section-label { color: #945570; }
+html[data-theme="pink"] #accountPanel .welcome-card h2 {
+  color: #493541;
+}
+
+html[data-theme="pink"] #accountPanel .welcome-card .section-label {
+  color: #945570;
+}
 
 html[data-theme="pink"] #accountPanel .welcome-card .muted {
   color: #79566a;
@@ -403,7 +419,7 @@ html[data-theme="pink"] #accountPanel .status-pill {
   color: #493541;
 }
 
-/* ACCOUNT NAVIGATION */
+/* 11. ACCOUNT NAVIGATION */
 
 .account-tabs {
   display: grid;
@@ -443,7 +459,9 @@ html[data-theme="pink"] .account-tabs {
   border-color: rgba(128,83,111,.20);
 }
 
-html[data-theme="pink"] .account-tab { color: #76546a; }
+html[data-theme="pink"] .account-tab {
+  color: #76546a;
+}
 
 html[data-theme="pink"] .account-tab.active {
   background: linear-gradient(135deg,#bd8da6,#80536f);
@@ -452,7 +470,7 @@ html[data-theme="pink"] .account-tab.active {
   box-shadow: 0 5px 14px rgba(128,83,111,.20);
 }
 
-/* PAGE SYSTEM */
+/* 12. PAGE SYSTEM */
 
 .page {
   display: none;
@@ -466,7 +484,7 @@ html[data-theme="pink"] .account-tab.active {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* THEME PANEL */
+/* 13. THEME PANEL */
 
 .theme-panel { padding: 17px; }
 
@@ -501,8 +519,13 @@ html[data-theme="pink"] .account-tab.active {
   transition: all var(--transition);
 }
 
-.theme-dot-military { background: linear-gradient(145deg,#737a78,#202725); }
-.theme-dot-pink { background: linear-gradient(145deg,#f7dce7,#bd8da6,#80536f); }
+.theme-dot-military {
+  background: linear-gradient(145deg,#737a78,#202725);
+}
+
+.theme-dot-pink {
+  background: linear-gradient(145deg,#f7dce7,#bd8da6,#80536f);
+}
 
 .theme-dot.active {
   border: 3px solid var(--text);
@@ -515,7 +538,7 @@ html[data-theme="pink"] .theme-switch {
   border-color: rgba(128,83,111,.20);
 }
 
-/* PROFILE */
+/* 14. PROFILE */
 
 .profile-summary {
   display: flex;
@@ -545,4 +568,1028 @@ html[data-theme="pink"] .theme-switch {
   font-size: 12px;
   text-align: right;
   overflow-wrap: anywhere;
+}
+
+/* 15. FORMS */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+label {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  background: var(--input);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: .72;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent);
+}
+
+input:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #e6cbd8;
+  border-color: rgba(128,83,111,.22);
+  border-radius: 13px;
+  color: #493541;
+}
+
+html[data-theme="pink"] input:focus,
+html[data-theme="pink"] select:focus,
+html[data-theme="pink"] textarea:focus {
+  background: #ecd5e0;
+  border-color: #a66f89;
+  box-shadow: 0 0 0 4px rgba(166,111,137,.13);
+}
+
+/* 16. BUTTONS */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .55px;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.primary-button {
+  background: linear-gradient(135deg,var(--accent),var(--accent-strong));
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.secondary-button {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.danger-button {
+  background: rgba(189,94,88,.12);
+  border-color: rgba(189,94,88,.3);
+  color: var(--danger);
+}
+
+.primary-button:hover:not(:disabled),
+.secondary-button:hover:not(:disabled),
+.danger-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.primary-button:active,
+.secondary-button:active,
+.danger-button:active {
+  transform: scale(.98);
+}
+
+html[data-theme="pink"] .primary-button {
+  background: linear-gradient(135deg,#bd8da6,#80536f);
+  border: 1px solid rgba(255,255,255,.4);
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(128,83,111,.24), inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+html[data-theme="pink"] .secondary-button {
+  background: linear-gradient(135deg,#dfbdcd,#d0a9bc);
+  border-color: rgba(128,83,111,.22);
+  color: #70485f;
+}
+
+html[data-theme="pink"] .danger-button {
+  background: rgba(189,98,125,.10);
+  border-color: rgba(189,98,125,.27);
+  color: #a34464;
+}
+
+/* 17. WALLET */
+
+.wallet-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  margin-bottom: 17px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(135deg,var(--surface-2),var(--surface-3));
+  box-shadow: var(--shadow);
+}
+
+.wallet-card h2 {
+  margin: 7px 0 20px;
+  font-size: 26px;
+}
+
+.wallet-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.wallet-balance span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.wallet-balance strong {
+  color: var(--accent);
+  font-size: clamp(24px,6vw,34px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.secondary-balance strong {
+  font-size: clamp(19px,5vw,26px);
+}
+
+.wallet-note {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+html[data-theme="pink"] .wallet-card {
+  color: #fff8fb;
+  background: linear-gradient(135deg,#b88ba3,#80536f 72%,#68445b);
+  border-color: rgba(255,255,255,.34);
+  box-shadow: 0 18px 40px rgba(105,67,88,.25);
+}
+
+html[data-theme="pink"] .wallet-card .section-label,
+html[data-theme="pink"] .wallet-card .wallet-balance span,
+html[data-theme="pink"] .wallet-card .wallet-note {
+  color: rgba(255,248,251,.78);
+}
+
+html[data-theme="pink"] .wallet-card .wallet-balance strong {
+  color: #fff;
+}
+
+html[data-theme="pink"] .wallet-card .wallet-balance {
+  border-color: rgba(255,255,255,.22);
+}
+
+/* 18. WALLET TABS */
+
+.wallet-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  margin: 15px 0;
+  padding: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.wallet-tab {
+  flex: 0 0 auto;
+  min-height: 39px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  transition: all var(--transition);
+}
+
+.wallet-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.wallet-tab-panel {
+  display: none;
+  animation: pageIn .2s ease;
+}
+
+.wallet-tab-panel.active { display: block; }
+
+html[data-theme="pink"] .wallet-tabs {
+  background: #d5afc1;
+  border-color: rgba(128,83,111,.18);
+}
+
+html[data-theme="pink"] .wallet-tab {
+  color: #76586b;
+}
+
+html[data-theme="pink"] .wallet-tab.active {
+  background: linear-gradient(135deg,#bd8da6,#80536f);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* 19. MEMBERS */
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.member-item {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+html[data-theme="pink"] .member-item {
+  background: #d9b7c7;
+  border-color: rgba(128,83,111,.20);
+}
+
+/* 20. INVITATIONS */
+
+.invite-result {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.invite-token {
+  display: block;
+  margin: 10px 0;
+  color: var(--accent);
+  font-size: 18px;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.invite-link-row {
+  display: flex;
+  gap: 8px;
+}
+
+.qr-code {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  margin: 12px 0;
+}
+
+.qr-code img,
+.qr-code canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 21. TRANSACTIONS */
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.transaction-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.amount { font-weight: 900; }
+.amount.positive { color: var(--success); }
+.amount.negative { color: var(--danger); }
+
+.empty-state {
+  padding: 22px 13px;
+  border: 1px dashed var(--border);
+  border-radius: 13px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+html[data-theme="pink"] .transaction-item {
+  background: #d9b7c7;
+  border-color: rgba(128,83,111,.20);
+}
+
+html[data-theme="pink"] .amount.positive { color: #54836a; }
+html[data-theme="pink"] .amount.negative { color: #b34e70; }
+
+/* 22. SHARED EXPENSES */
+
+.expenses-panel { overflow: hidden; }
+
+.expense-summary {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.expense-summary-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.expense-summary-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.expense-summary-card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: clamp(16px,4vw,21px);
+  overflow-wrap: anywhere;
+}
+
+.expense-form { padding-top: 10px; }
+.expense-submit { margin-top: 9px; }
+
+.expense-subsection {
+  padding: 18px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.expense-subsection h3 {
+  margin: 8px 0 16px;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.expense-settlement {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.settlement-currency {
+  padding: 12px;
+  margin: 9px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.settlement-final {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.settlement-even {
+  color: var(--success);
+  font-weight: 800;
+}
+
+.shared-expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.shared-expense-item {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.shared-expense-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shared-expense-amount {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+html[data-theme="pink"] .expense-summary-card,
+html[data-theme="pink"] .settlement-currency,
+html[data-theme="pink"] .shared-expense-item {
+  background: #d9b7c7;
+  border-color: rgba(128,83,111,.20);
+}
+
+html[data-theme="pink"] .expense-subsection {
+  background: linear-gradient(145deg,#e2c4d2,#d8b5c6);
+  border-color: rgba(128,83,111,.20);
+}
+
+/* 23. SECURITY */
+
+.danger-panel { border-color: rgba(189,94,88,.25); }
+.danger-panel h3 { color: var(--danger); }
+
+.security-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+/* 24. SEPARATOR */
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* 25. FOOTER */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 0 25px;
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.app footer span {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+html[data-theme="pink"] footer {
+  border-color: rgba(128,83,111,.18);
+}
+
+/* 26. LEGACY COMPONENT SUPPORT */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 900;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.heading h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.overline {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.capital-card {
+  padding: 20px;
+  margin-bottom: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg,var(--surface-2),var(--surface));
+  box-shadow: var(--shadow);
+}
+
+.capital-value {
+  margin-top: 17px;
+  font-size: clamp(32px,8vw,43px);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.capital-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.card-top,
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rate-row {
+  padding-top: 13px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.balance-card,
+.stat-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.balance-card strong,
+.stat-card strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.button {
+  min-height: 43px;
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.button-main {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.modal {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal.hidden { display: none; }
+
+.modal-box {
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* 27. PINK BACKGROUND */
+
+html[data-theme="pink"] body {
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(255,255,255,.40),transparent 34%),
+    radial-gradient(ellipse at 94% 15%,rgba(203,155,179,.22),transparent 34%),
+    radial-gradient(ellipse at 50% 100%,rgba(177,128,153,.20),transparent 45%),
+    linear-gradient(135deg,#eadce3 0%,#e3d0db 52%,#f0e2e9 100%);
+  background-attachment: fixed;
+}
+
+/* 28. ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover:hover) {
+  button:hover:not(:disabled) {
+    filter: brightness(1.035);
+  }
+}
+
+/* 29. TABLET */
+
+@media (min-width:700px) {
+  body {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .main-header {
+    padding-top: 24px;
+    padding-bottom: 25px;
+  }
+
+  .main-header h1 { font-size: 20px; }
+  .welcome-card { padding: 28px; }
+  .panel { padding: 23px; }
+  .wallet-card { padding: 28px; }
+  .section-heading h2 { font-size: 28px; }
+}
+
+/* 30. MOBILE — IPHONE / ANDROID */
+
+@media (max-width:600px) {
+  body {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .main-header {
+    gap: 9px;
+    padding: 13px 0 17px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .main-header h1 {
+    font-size: clamp(16px,4.5vw,20px);
+  }
+
+  .main-header p {
+    font-size: 10px;
+  }
+
+  .online-mark { font-size: 7px; }
+
+  .auth-panel {
+    padding: 17px;
+    margin-top: 15px;
+  }
+
+  .welcome-card { padding: 18px; }
+  .welcome-card h2 { font-size: 23px; }
+
+  .account-tabs {
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .account-tab {
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .section-heading h2 { font-size: 22px; }
+
+  .panel {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .wallet-card { padding: 18px; }
+  .wallet-card h2 { font-size: 22px; }
+
+  .wallet-tab {
+    min-height: 38px;
+    padding: 9px 11px;
+    font-size: 9px;
+  }
+
+  .expense-subsection { padding: 15px; }
+  .expense-summary { gap: 7px; }
+
+  .expense-summary-card { padding: 11px 9px; }
+  .detail-row { gap: 8px; }
+
+  .detail-row span { font-size: 10px; }
+  .detail-row strong { font-size: 11px; }
+
+  .primary-button,
+  .secondary-button,
+  .danger-button {
+    min-height: 45px;
+    padding: 11px 12px;
+  }
+
+  html[data-theme="pink"] body {
+    background-attachment: scroll;
+  }
+}
+
+/* 31. SMALL PHONES */
+
+@media (max-width:380px) {
+  body {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .main-header h1 { font-size: 15px; }
+  .main-header p { font-size: 9px; }
+  .online-mark { font-size: 6px; }
+
+  .account-tab {
+    font-size: 8px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .auth-panel { padding: 14px; }
+  .section-heading h2 { font-size: 20px; }
+  .panel { padding: 13px; }
+  .wallet-card { padding: 15px; }
+
+  .expense-summary-card span { font-size: 7px; }
+  .expense-summary-card strong { font-size: 15px; }
+
+  .theme-dot {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+}
+
+/* 32. REDUCED MOTION */
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* 33. PROFILE — EDIT BUTTON */
+
+html[data-theme="pink"] #profileSummary #editProfileButton {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(183,109,145,.20);
+}
+
+html[data-theme="pink"] #profileSummary #editProfileButton:hover {
+  filter: brightness(1.08);
+}
+
+html[data-theme="pink"] #profileSummary #editProfileButton:active {
+  transform: scale(.97);
+}
+
+/* 34. EXPENSE DATE INPUT */
+
+input[type="date"] {
+  width: 95%;
+  min-height: 38px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+@media (max-width:600px) {
+  input[type="date"] {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
+
+/* 35. WALLET — COMPACT TYPOGRAPHY */
+
+.wallet-tab { font-size: 9px; }
+
+#wallet-balance h3,
+#wallet-expense-history h3,
+#wallet-transaction-history h3 {
+  font-size: 11px;
+}
+
+#expenseSettlement {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#expenseSettlement strong { font-size: 12px; }
+
+#sharedExpensesList,
+#transactionsList {
+  font-size: 12px;
+}
+
+#sharedExpensesList small,
+#transactionsList small {
+  font-size: 10px;
+}
+
+/* 36. RESPONSIVE WALLET CONTENT */
+
+@media (max-width:600px) {
+  .member-item,
+  .transaction-item,
+  .shared-expense-item {
+    padding: 12px;
+  }
+
+  .shared-expense-amount {
+    font-size: 16px;
+  }
+
+  .expense-settlement {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .settlement-currency {
+    padding: 10px;
+  }
+
+  .invite-link-row {
+    flex-wrap: wrap;
+  }
+
+  .invite-link-row button {
+    flex: 1 1 100%;
+  }
+
+  .security-actions > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* 37. EXTRA SMALL WIDTH SAFETY */
+
+@media (max-width:340px) {
+  .main-header {
+    flex-wrap: wrap;
+  }
+
+  .online-mark {
+    margin-left: 48px;
+  }
+
+  .account-tabs {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .account-tab {
+    overflow-wrap: anywhere;
+  }
+
+  .expense-summary {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
