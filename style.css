@@ -1390,5 +1390,5 @@ html[data-theme="pink"] #profileSummary .profile-value {
 #transactionsList .transaction-item strong,
 #transactionsList .transaction-item small,
 #transactionsList .transaction-item span {
-  font-size: 8px !important;
+  font-size: 4px !important;
 }
