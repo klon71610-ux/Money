@@ -1038,8 +1038,6 @@ select:focus-visible {
   }
 }
 
-
-
 /* =========================================
    PREMIUM PINK THEME — PERSONAL CABINET
    ========================================= */
@@ -1260,7 +1258,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(185,103,147,.42)
   .tab { flex: 0 0 auto; }
 }
 
-
 /* FEMININE EDITION — refined typography and controls */
 body { font-family:"DM Sans",system-ui,sans-serif; letter-spacing:.005em; }
 h1,h2,h3,.capital-value { font-family:"Playfair Display",Georgia,serif; letter-spacing:-.025em; }
@@ -1269,7 +1266,6 @@ html[data-theme="pink"] body { background:radial-gradient(ellipse at 12% 0%,rgba
 html[data-theme="pink"] .panel,html[data-theme="pink"] .stat-card,html[data-theme="pink"] .balance-card { border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
 html[data-theme="pink"] .button-main { background:linear-gradient(135deg,#c987a7,#ad668b); box-shadow:0 8px 20px rgba(164,91,128,.20); }
 html[data-theme="pink"] input,html[data-theme="pink"] select,html[data-theme="pink"] textarea { border-radius:14px; }
-
 
 /* FEMININE EDITION — refined typography and controls */
 body { font-family:"DM Sans",system-ui,sans-serif; letter-spacing:.005em; }
@@ -1484,74 +1480,3 @@ html[data-theme="military"] {
 #expenseDate {
   transform: scale(0.97);
   transform-origin: left;
-}
-
-
-/* =========================================
-   OFFLINE SAVINGS — UNIFIED BUTTON SIZE
-   ЄДИНИЙ РОЗМІР УСІХ КНОПОК
-========================================= */
-
-:root {
-  --button-height: 48px;
-  --button-radius: 14px;
-  --button-padding-x: 18px;
-  --button-font-size: 12px;
-}
-
-/* Основні кнопки */
-button,
-.button,
-.button-main,
-.small-button,
-.tab,
-.close {
-  min-height: var(--button-height) !important;
-  box-sizing: border-box !important;
-  border-radius: var(--button-radius) !important;
-  font-size: var(--button-font-size) !important;
-  font-weight: 800;
-  line-height: 1.2;
-  padding: 0 var(--button-padding-x) !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-}
-
-/* Кнопки на всю ширину */
-button.full,
-.button.full,
-.full button {
-  width: 100% !important;
-}
-
-/* Кнопки всередині карток та панелей */
-.panel button,
-.card button,
-.modal button {
-  min-height: var(--button-height) !important;
-}
-
-/* Кнопки на мобільних пристроях */
-@media (max-width: 600px) {
-  button,
-  .button,
-  .button-main,
-  .small-button,
-  .tab,
-  .close {
-    min-height: 46px !important;
-    font-size: 11px !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-}
-
-/* Вирівнювання іконок у кнопках */
-button svg,
-.button svg {
-  flex-shrink: 0;
-  width: 17px;
-  height: 17px;
-}
