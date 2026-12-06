@@ -1365,22 +1365,22 @@ html[data-theme="pink"] #profileSummary .profile-value {
 
 /* Блок дати у витратах */
 #expenseDate {
-  width: 95%;
+  width: 97%;
   min-width: 0;
 }
 
 #expenseForm label.field:has(#expenseDate) {
-  width: 95%;
+  width: 97%;
   max-width: 100%;
 }
 
 /* Блок дати у витратах на дім */
 #apartmentDate {
-  width: 95%;
+  width: 97%;
   min-width: 0;
 }
 
 #apartmentForm label.field:has(#apartmentDate) {
-  width: 95%;
+  width: 97%;
   max-width: 100%;
 }
