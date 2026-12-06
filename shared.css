@@ -2167,3 +2167,11 @@ html[data-theme="pink"] .wallet-balance > strong {
   margin-right: 0 !important;
   font-size: 9px !important;
 }
+/* Роздільна лінія між сумою та курсом НБУ */
+
+.wallet-total-capital .wallet-nbu-rate {
+  border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+  padding-top: 12px !important;
+  margin-top: 14px !important;
+  width: 100% !important;
+}
