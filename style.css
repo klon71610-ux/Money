@@ -1355,8 +1355,8 @@ html[data-theme="pink"] #profileSummary .profile-value {
 }
 #expenseMonthFilter,
 #apartmentMonth {
-  width: 95%;
-  max-width: 95%;
+  width: 96.5%;
+  max-width: 96.5%;
   min-width: 
 }
 /* =====================================
@@ -1365,23 +1365,23 @@ html[data-theme="pink"] #profileSummary .profile-value {
 
 /* Блок дати у витратах */
 #expenseDate {
-  width: 96%;
+  width: 96.5%;
   min-width: 0;
 }
 
 #expenseForm label.field:has(#expenseDate) {
-  width: 96%;
+  width: 96.5%;
   max-width: 100%;
 }
 
 /* Блок дати у витратах на дім */
 #apartmentDate {
-  width: 96%;
+  width: 96.5%;
   min-width: 0;
 }
 
 #apartmentForm label.field:has(#apartmentDate) {
-  width: 97%;
+  width: 96.5%;
   max-width: 100%;
 }
 /* ІСТОРІЯ ВИПЛАТ — ШРИФТ 8px */
@@ -1390,7 +1390,7 @@ html[data-theme="pink"] #profileSummary .profile-value {
 #transactionsList .transaction-item strong,
 #transactionsList .transaction-item small,
 #transactionsList .transaction-item span {
-  font-size: 4px !important;
+  font-size: 3px !important;
 }
 /* =========================================
    OFFLINE SAVINGS — КОМПАКТНА ІСТОРІЯ ВИТРАТ
@@ -1398,30 +1398,30 @@ html[data-theme="pink"] #profileSummary .profile-value {
 
 #sharedExpensesList,
 #sharedExpensesList .shared-expense-item {
-  font-size: 8px !important;
+  font-size: 4px !important;
   line-height: 1.25 !important;
 }
 
 #sharedExpensesList .shared-expense-details,
 #sharedExpensesList .shared-expense-amount {
-  font-size: 8px !important;
+  font-size: 4px !important;
 }
 
 #sharedExpensesList .shared-expense-details strong {
-  font-size: 8px !important;
+  font-size: 4px !important;
 }
 
 #sharedExpensesList .shared-expense-details small {
-  font-size: 6px !important;
+  font-size: 4px !important;
   line-height: 1.3 !important;
 }
 
 #sharedExpensesList button {
-  font-size: 7px !important;
+  font-size: 4px !important;
   padding: 4px 7px !important;
 }
 
 #sharedExpensesList .settlement-final,
 #sharedExpensesList .settlement-even {
-  font-size: 7px !important;
+  font-size: 4px !important;
 }
