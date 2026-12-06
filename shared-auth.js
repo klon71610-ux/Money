@@ -3,8 +3,7 @@
 
 /* =========================================
    OFFLINE SAVINGS — SHARED AUTH
-   Реальні імена учасників у всьому гаманці
-   Загальний баланс USD за курсом НБУ
+   Загальний капітал USD за курсом НБУ
    ========================================= */
 
 const client = window.supabaseClient;
@@ -30,26 +29,18 @@ let nbuUsdSource = null;
 function readNbuRateCache() {
   try {
     const saved = localStorage.getItem(NBU_USD_CACHE_KEY);
-
     if (!saved) return null;
 
     const parsed = JSON.parse(saved);
     const rate = Number(parsed.rate);
 
-    if (
-      !Number.isFinite(rate) ||
-      rate <= 0 ||
-      !parsed.date
-    ) {
+    if (!Number.isFinite(rate) || rate <= 0 || !parsed.date) {
       return null;
     }
 
-    return {
-      rate,
-      date: parsed.date
-    };
+    return { rate, date: parsed.date };
   } catch (error) {
-    console.warn("Не вдалося прочитати кеш курсу НБУ:", error);
+    console.warn("Помилка читання кешу НБУ:", error);
     return null;
   }
 }
@@ -65,7 +56,7 @@ function saveNbuRateCache(rate, date) {
       })
     );
   } catch (error) {
-    console.warn("Не вдалося зберегти курс НБУ:", error);
+    console.warn("Помилка збереження курсу НБУ:", error);
   }
 }
 
@@ -76,6 +67,7 @@ async function loadNbuUsdRate(forceRefresh = false) {
     nbuUsdRate = cached.rate;
     nbuUsdDate = cached.date;
     nbuUsdSource = "cache";
+    renderNbuCapitalInfo();
   }
 
   if (!forceRefresh && cached) {
@@ -88,11 +80,7 @@ async function loadNbuUsdRate(forceRefresh = false) {
       savedDate.getDate() === today.getDate();
 
     if (isToday) {
-      return {
-        rate: nbuUsdRate,
-        date: nbuUsdDate,
-        source: nbuUsdSource
-      };
+      return cached;
     }
   }
 
@@ -102,34 +90,27 @@ async function loadNbuUsdRate(forceRefresh = false) {
   try {
     const response = await fetch(NBU_USD_API, {
       method: "GET",
-      headers: {
-        Accept: "application/json"
-      },
+      headers: { Accept: "application/json" },
       signal: controller.signal,
       cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error("НБУ повернув помилку HTTP " + response.status);
+      throw new Error("Помилка HTTP " + response.status);
     }
 
     const data = await response.json();
 
-    if (!Array.isArray(data) || data.length === 0) {
+    if (!Array.isArray(data) || !data.length) {
       throw new Error("НБУ не повернув курс USD.");
     }
 
     const usd = data.find((item) => item.cc === "USD") || data[0];
-
     const rate = Number(usd.rate);
     const date = usd.exchangedate;
 
-    if (
-      !Number.isFinite(rate) ||
-      rate <= 0 ||
-      !date
-    ) {
-      throw new Error("Отримано некоректний курс USD.");
+    if (!Number.isFinite(rate) || rate <= 0 || !date) {
+      throw new Error("Некоректний курс НБУ.");
     }
 
     nbuUsdRate = rate;
@@ -138,12 +119,9 @@ async function loadNbuUsdRate(forceRefresh = false) {
 
     saveNbuRateCache(rate, date);
 
-    return {
-      rate,
-      date,
-      source: "nbu"
-    };
+    renderNbuCapitalInfo();
 
+    return { rate, date, source: "nbu" };
   } catch (error) {
     console.warn("Не вдалося отримати курс НБУ:", error);
 
@@ -151,20 +129,18 @@ async function loadNbuUsdRate(forceRefresh = false) {
       nbuUsdRate = cached.rate;
       nbuUsdDate = cached.date;
       nbuUsdSource = "cache";
+      renderNbuCapitalInfo();
 
-      return {
-        rate: cached.rate,
-        date: cached.date,
-        source: "cache"
-      };
+      return cached;
     }
 
     nbuUsdRate = null;
     nbuUsdDate = null;
     nbuUsdSource = null;
 
-    return null;
+    renderNbuCapitalInfo();
 
+    return null;
   } finally {
     clearTimeout(timeout);
   }
@@ -175,56 +151,51 @@ function formatNbuDate(value) {
 
   const match = String(value).match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
 
-  if (match) {
-    return `${match[1]}.${match[2]}.${match[3]}`;
-  }
+  return match
+    ? `${match[1]}.${match[2]}.${match[3]}`
+    : value;
+}
 
-  return value;
+function formatNbuRate(value) {
+  return new Intl.NumberFormat("uk-UA", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4
+  }).format(value);
 }
 
 /* =========================================
-   ВІДОБРАЖЕННЯ ЗАГАЛЬНОГО USD-БАЛАНСУ
+   БЛОК ЗАГАЛЬНОГО КАПІТАЛУ
    ========================================= */
 
 function ensureUsdTotalElements() {
-  const balanceUSD = $("balanceUSD");
-  const balanceUAH = $("balanceUAH");
+  const walletCard = $("balanceUSD")?.closest(".wallet-card") ||
+    $("balanceUAH")?.closest(".wallet-card");
 
-  const anchor = balanceUSD || balanceUAH;
-
-  if (!anchor) return null;
-
-  const container =
-    anchor.closest(".wallet-card") ||
-    anchor.closest(".balance-card") ||
-    anchor.parentElement;
-
-  if (!container) return null;
+  if (!walletCard) return null;
 
   let totalBox = $("balanceTotalUSD");
 
   if (!totalBox) {
-    totalBox = document.createElement("div");
+    totalBox = document.createElement("section");
     totalBox.id = "balanceTotalUSD";
     totalBox.className = "wallet-usd-equivalent";
 
-    const title = document.createElement("strong");
+    const title = document.createElement("div");
     title.className = "wallet-usd-equivalent-title";
-    title.textContent = "ЗАГАЛЬНИЙ БАЛАНС У USD";
+    title.textContent = "✦ ЗАГАЛЬНИЙ КАПІТАЛ";
 
-    const value = document.createElement("div");
+    const value = document.createElement("strong");
     value.id = "balanceTotalUSDValue";
     value.className = "wallet-usd-equivalent-value";
-    value.textContent = "Очікування курсу НБУ...";
+    value.textContent = "Розрахунок...";
 
     const rate = document.createElement("small");
     rate.id = "balanceTotalUSDRate";
     rate.className = "wallet-usd-equivalent-rate";
-    rate.textContent = "Курс НБУ завантажується";
+    rate.textContent = "Завантаження курсу НБУ...";
 
     totalBox.append(title, value, rate);
-
-    container.append(totalBox);
+    walletCard.append(totalBox);
   }
 
   return {
@@ -234,19 +205,30 @@ function ensureUsdTotalElements() {
   };
 }
 
-function renderTotalUsdBalance(uahBalance, usdBalance) {
+function renderNbuCapitalInfo() {
   const elements = ensureUsdTotalElements();
-
   if (!elements) return;
 
-  if (
-    !Number.isFinite(nbuUsdRate) ||
-    nbuUsdRate <= 0
-  ) {
-    elements.value.textContent = "Курс тимчасово недоступний";
-    elements.rate.textContent =
-      "Не вдалося отримати курс НБУ. Перевір підключення до інтернету.";
+  if (!Number.isFinite(nbuUsdRate) || nbuUsdRate <= 0) {
+    elements.rate.textContent = "Курс НБУ тимчасово недоступний";
+    return;
+  }
 
+  elements.rate.textContent =
+    "Курс USD / UAH: 1 USD = " +
+    formatNbuRate(nbuUsdRate) +
+    " ₴ · НБУ: " +
+    formatNbuDate(nbuUsdDate) +
+    (nbuUsdSource === "cache" ? " · збережений курс" : "");
+}
+
+function renderTotalUsdBalance(uahBalance, usdBalance) {
+  const elements = ensureUsdTotalElements();
+  if (!elements) return;
+
+  if (!Number.isFinite(nbuUsdRate) || nbuUsdRate <= 0) {
+    elements.value.textContent = "Курс недоступний";
+    renderNbuCapitalInfo();
     return;
   }
 
@@ -256,18 +238,7 @@ function renderTotalUsdBalance(uahBalance, usdBalance) {
 
   elements.value.textContent = formatMoney(totalUsd, "USD");
 
-  const rateText =
-    "1 USD = " +
-    new Intl.NumberFormat("uk-UA", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 4
-    }).format(nbuUsdRate) +
-    " ₴ · курс НБУ: " +
-    formatNbuDate(nbuUsdDate);
-
-  elements.rate.textContent =
-    rateText +
-    (nbuUsdSource === "cache" ? " · збережений курс" : "");
+  renderNbuCapitalInfo();
 }
 
 /* =========================================
@@ -458,7 +429,6 @@ document.addEventListener("click", (event) => {
   if (!(element instanceof Element)) return;
 
   const tab = element.closest(".account-tab");
-
   if (!tab) return;
 
   event.preventDefault();
@@ -702,7 +672,6 @@ async function saveProfile() {
     }
 
     showMessage("Профіль успішно збережено.");
-
   } catch (error) {
     showMessage(
       "Помилка збереження профілю: " + getErrorMessage(error),
@@ -733,7 +702,6 @@ async function loadWallet() {
     .order("joined_at", { ascending: true });
 
   if (error) throw error;
-
   if (!memberships || memberships.length === 0) return;
 
   const walletIds = memberships.map((item) => item.wallet_id);
@@ -796,12 +764,13 @@ async function loadWalletBalances() {
     $("balanceUSD").textContent = formatMoney(usd, "USD");
   }
 
-  // Показуємо попередній курс одразу, якщо він є в кеші.
+  // Показуємо кешований курс і загальний капітал одразу.
   renderTotalUsdBalance(uah, usd);
 
-  // Оновлюємо курс НБУ та перераховуємо загальний баланс.
+  // Завантажуємо актуальний курс НБУ.
   await loadNbuUsdRate();
 
+  // Перераховуємо загальний капітал за актуальним курсом.
   renderTotalUsdBalance(uah, usd);
 }
 
@@ -1086,19 +1055,8 @@ function renderExpenseSettlement(expenses, members, profileMap) {
       currency === "UAH" ? "Гривня (UAH)" : "Долар (USD)"
     );
 
-    addExpenseText(
-      section,
-      "p",
-      "",
-      "Загалом: " + formatMoney(total, currency)
-    );
-
-    addExpenseText(
-      section,
-      "p",
-      "",
-      "Частка кожного: " + formatMoney(share, currency)
-    );
+    addExpenseText(section, "p", "", "Загалом: " + formatMoney(total, currency));
+    addExpenseText(section, "p", "", "Частка кожного: " + formatMoney(share, currency));
 
     members.forEach((member) => {
       const paid = rows
@@ -1295,7 +1253,6 @@ async function saveSharedExpense(event) {
     await loadSharedExpenses();
 
     showMessage("Спільну витрату збережено.");
-
   } catch (error) {
     showMessage(
       "Не вдалося зберегти витрату: " + getErrorMessage(error),
@@ -1335,9 +1292,7 @@ async function createWallet() {
     }
 
     $("newWalletName").value = "";
-
     showMessage("Спільний гаманець створено.");
-
   } catch (error) {
     showMessage(
       "Помилка створення: " + getErrorMessage(error),
@@ -1429,7 +1384,6 @@ async function createInvite() {
     }
 
     showMessage("Запрошення створено. Термін дії — 24 години.");
-
   } catch (error) {
     showMessage(
       "Помилка запрошення: " + getErrorMessage(error),
@@ -1465,11 +1419,9 @@ async function joinWallet(tokenValue) {
     }
 
     $("inviteCode").value = "";
-
     openPage("walletPage");
 
     showMessage("Ти приєднався до спільного гаманця.");
-
   } catch (error) {
     showMessage(
       "Помилка приєднання: " + getErrorMessage(error),
@@ -1527,7 +1479,6 @@ async function saveTransaction() {
     ]);
 
     showMessage("Операцію збережено.");
-
   } catch (error) {
     showMessage(
       "Помилка операції: " + getErrorMessage(error),
@@ -1560,9 +1511,7 @@ async function changePassword() {
   setBusy(button, true);
 
   try {
-    const { error } = await client.auth.updateUser({
-      password
-    });
+    const { error } = await client.auth.updateUser({ password });
 
     if (error) throw error;
 
@@ -1570,7 +1519,6 @@ async function changePassword() {
     $("confirmPassword").value = "";
 
     showMessage("Пароль успішно змінено.");
-
   } catch (error) {
     showMessage(
       "Помилка зміни пароля: " + getErrorMessage(error),
@@ -1587,18 +1535,14 @@ async function changePassword() {
 
 async function copyInvite() {
   const link = $("inviteLink")?.value;
-
   if (!link) return;
 
   try {
     await navigator.clipboard.writeText(link);
-
     showMessage("Посилання скопійовано.");
-
   } catch (error) {
     $("inviteLink").focus();
     $("inviteLink").select();
-
     showMessage("Виділено посилання. Скопіюй його вручну.");
   }
 }
@@ -1611,7 +1555,6 @@ async function initializeAccount(user) {
   if (!user) return;
 
   currentUser = user;
-
   showAccount();
 
   try {
@@ -1624,7 +1567,6 @@ async function initializeAccount(user) {
 
     if (invite && !currentWallet) {
       $("inviteCode").value = invite;
-
       openPage("walletPage");
 
       showMessage(
@@ -1633,7 +1575,6 @@ async function initializeAccount(user) {
     }
 
     accountInitialized = true;
-
   } catch (error) {
     showMessage(
       "Помилка завантаження кабінету: " + getErrorMessage(error),
@@ -1679,9 +1620,7 @@ function setupInterface() {
       if (error) throw error;
 
       await initializeAccount(data.user);
-
       showMessage("Вхід успішний.");
-
     } catch (error) {
       showMessage(
         "Помилка входу: " + getErrorMessage(error),
@@ -1720,18 +1659,15 @@ function setupInterface() {
 
       if (data.session && data.user) {
         await initializeAccount(data.user);
-
         showMessage("Обліковий запис створено.");
       } else {
         showMessage(
           "Перевір пошту та підтвердь адресу, після цього увійди."
         );
-
         showLogin();
       }
 
       $("registerForm").reset();
-
     } catch (error) {
       showMessage(
         "Помилка реєстрації: " + getErrorMessage(error),
@@ -1743,7 +1679,6 @@ function setupInterface() {
   });
 
   $("saveProfileButton")?.addEventListener("click", saveProfile);
-
   $("createWalletButton")?.addEventListener("click", createWallet);
 
   $("joinWalletButton")?.addEventListener("click", () => {
@@ -1753,24 +1688,15 @@ function setupInterface() {
   $("createInviteButton")?.addEventListener("click", createInvite);
   $("copyInviteButton")?.addEventListener("click", copyInvite);
 
-  $("saveTransactionButton")?.addEventListener(
-    "click",
-    saveTransaction
-  );
+  $("saveTransactionButton")?.addEventListener("click", saveTransaction);
 
-  $("sharedExpenseForm")?.addEventListener(
-    "submit",
-    saveSharedExpense
-  );
+  $("sharedExpenseForm")?.addEventListener("submit", saveSharedExpense);
 
   if ($("sharedExpenseDate")) {
     $("sharedExpenseDate").value = expenseLocalDate();
   }
 
-  $("changePasswordButton")?.addEventListener(
-    "click",
-    changePassword
-  );
+  $("changePasswordButton")?.addEventListener("click", changePassword);
 
   $("refreshWalletButton")?.addEventListener("click", async () => {
     if (!client || !currentUser) return;
@@ -1780,9 +1706,7 @@ function setupInterface() {
 
     try {
       await loadWallet();
-
       showMessage("Дані оновлено.");
-
     } catch (error) {
       showMessage(
         "Помилка оновлення: " + getErrorMessage(error),
@@ -1806,7 +1730,6 @@ function setupInterface() {
 
       showAuth();
       showMessage("Вихід виконано.");
-
     } catch (error) {
       showMessage(
         "Помилка виходу: " + getErrorMessage(error),
@@ -1844,7 +1767,6 @@ async function initAuth() {
     } else {
       showAuth();
     }
-
   } catch (error) {
     showAuth();
 
