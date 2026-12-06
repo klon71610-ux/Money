@@ -2184,3 +2184,11 @@ html[data-theme="pink"] .wallet-balance > strong {
   font-size: 12px !important;
   box-sizing: border-box !important;
 }
+/* ІСТОРІЯ ВИПЛАТ — ШРИФТ 8px */
+#transactionsList,
+#transactionsList .transaction-item,
+#transactionsList .transaction-item strong,
+#transactionsList .transaction-item small,
+#transactionsList .transaction-item span {
+  font-size: 8px !important;
+}
