@@ -1995,3 +1995,76 @@ html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate {
     font-size: 21px;
   }
 }
+
+/* =========================================
+   TOTAL CAPITAL — SIZE LIKE UAH / USD CARDS
+   ========================================= */
+
+.wallet-total-capital {
+  margin: 8px 0 0 !important;
+  padding: 12px 14px !important;
+  min-height: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+.wallet-total-capital::before {
+  display: none !important;
+}
+
+.wallet-total-capital > span {
+  margin: 0 0 5px !important;
+  font-size: 9px !important;
+  letter-spacing: 0.7px !important;
+}
+
+.wallet-total-capital > strong {
+  font-size: 21px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+
+.wallet-total-capital > p {
+  margin-top: 4px !important;
+  font-size: 9px !important;
+  line-height: 1.3 !important;
+}
+
+/* Курс НБУ — компактний рядок */
+
+.wallet-total-capital .wallet-nbu-rate {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px 8px !important;
+  margin-top: 8px !important;
+  padding: 7px 9px !important;
+  border-radius: 9px !important;
+}
+
+.wallet-total-capital .wallet-nbu-rate-title {
+  font-size: 8px !important;
+  letter-spacing: 0.4px !important;
+}
+
+.wallet-total-capital .wallet-nbu-rate strong {
+  font-size: 12px !important;
+}
+
+.wallet-total-capital .wallet-nbu-rate p {
+  flex-basis: 100% !important;
+  margin: 0 !important;
+  font-size: 8px !important;
+}
+
+@media (max-width: 600px) {
+  .wallet-total-capital {
+    padding: 11px 12px !important;
+  }
+
+  .wallet-total-capital > strong {
+    font-size: 19px !important;
+  }
+}
+
