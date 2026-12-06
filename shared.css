@@ -2068,3 +2068,144 @@ html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate {
   }
 }
 
+
+/* =========================================
+   OFFLINE SAVINGS — PREMIUM CAPITAL CARD
+   ========================================= */
+
+.wallet-total-capital {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 9px 0 0 !important;
+  padding: 13px 15px !important;
+  border-radius: 16px !important;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 255, 255, 0.65),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #f3e1eb, #ead2df) !important;
+
+  border: 1px solid rgba(183, 109, 145, 0.28) !important;
+  box-shadow: 0 4px 13px rgba(130, 75, 105, 0.08) !important;
+}
+
+/* Декоративний акцент */
+
+.wallet-total-capital::before {
+  content: "✦";
+  display: block !important;
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  font-size: 16px;
+  color: rgba(160, 91, 126, 0.55);
+  pointer-events: none;
+}
+
+/* Заголовок */
+
+.wallet-total-capital > span {
+  display: block;
+  margin: 0 22px 5px 0 !important;
+  color: #80546d;
+  font-size: 9px !important;
+  font-weight: 800;
+  letter-spacing: 1.1px !important;
+}
+
+/* Сума */
+
+.wallet-total-capital > strong {
+  display: block;
+  color: #56364a;
+  font-size: 22px !important;
+  font-weight: 800;
+  line-height: 1.2 !important;
+  letter-spacing: -0.4px !important;
+}
+
+/* Пояснення */
+
+.wallet-total-capital > p {
+  margin: 5px 0 0 !important;
+  color: #89677a;
+  font-size: 9px !important;
+  line-height: 1.35 !important;
+}
+
+/* Внутрішній блок курсу НБУ */
+
+.wallet-total-capital .wallet-nbu-rate {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px 8px !important;
+
+  margin-top: 9px !important;
+  padding: 7px 10px !important;
+  border-radius: 10px !important;
+
+  background: rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(183, 109, 145, 0.16) !important;
+}
+
+.wallet-total-capital .wallet-nbu-rate-title {
+  color: #896078;
+  font-size: 8px !important;
+  font-weight: 800;
+  letter-spacing: 0.6px !important;
+}
+
+.wallet-total-capital .wallet-nbu-rate strong {
+  color: #654258;
+  font-size: 12px !important;
+  font-weight: 800;
+}
+
+.wallet-total-capital .wallet-nbu-rate p {
+  flex-basis: 100% !important;
+  margin: 0 !important;
+  color: #96768a;
+  font-size: 8px !important;
+}
+
+/* Темна тема */
+
+html[data-theme="military"] .wallet-total-capital {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,255,255,.07), transparent 45%),
+    linear-gradient(135deg, #3c443e, #2d352f) !important;
+  border-color: rgba(210, 164, 187, 0.2) !important;
+}
+
+html[data-theme="military"] .wallet-total-capital > span,
+html[data-theme="military"] .wallet-total-capital > strong,
+html[data-theme="military"] .wallet-total-capital > p,
+html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate-title,
+html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate strong,
+html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate p {
+  color: #f0e2e9;
+}
+
+html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate {
+  background: rgba(255,255,255,.06) !important;
+  border-color: rgba(255,255,255,.1) !important;
+}
+
+/* Адаптація смартфонів */
+
+@media (max-width: 600px) {
+  .wallet-total-capital {
+    padding: 12px 13px !important;
+    border-radius: 14px !important;
+  }
+
+  .wallet-total-capital > strong {
+    font-size: 20px !important;
+  }
+}
