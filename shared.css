@@ -2363,3 +2363,139 @@ html[data-theme="military"] .wallet-total-capital .wallet-nbu-rate p {
     border-radius: 17px !important;
   }
 }
+/* =====================================
+   TOTAL CAPITAL — CARD DESIGN
+===================================== */
+
+.wallet-total-capital {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(169, 104, 139, .22);
+  background: linear-gradient(135deg, #fffafd 0%, #f0dce7 100%);
+  box-shadow: 0 9px 24px rgba(112, 62, 87, .10);
+  color: #493541;
+  overflow: hidden;
+}
+
+/* Великий символ долара */
+.wallet-total-capital::before {
+  content: "$";
+  grid-column: 1;
+  grid-row: 1;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #d99ab9, #a9567f);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  box-shadow: 0 5px 14px rgba(169, 86, 127, .22);
+}
+
+/* Основна інформація */
+.wallet-total-capital > span {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: #91647b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.wallet-total-capital > strong {
+  grid-column: 2;
+  grid-row: 2;
+  color: #a9567f;
+  font-size: clamp(22px, 6vw, 29px);
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Пояснення — перекреслений рядок */
+#walletTotalUSDBreakdown {
+  grid-column: 1 / -1;
+  position: relative;
+  margin: 8px 0 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(169, 104, 139, .18);
+  color: #a58a99;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: line-through;
+  text-decoration-color: #bd829f;
+}
+
+/* Курс НБУ — праворуч */
+.wallet-nbu-rate {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(169, 104, 139, .14);
+}
+
+.wallet-nbu-rate-title {
+  color: #91647b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+#walletNbuRate {
+  margin-left: auto;
+  color: #a9567f;
+  font-size: 16px;
+  font-weight: 900;
+  text-align: right;
+}
+
+#walletNbuDate {
+  width: 100%;
+  margin: 0;
+  color: #9a8290;
+  font-size: 9px;
+  text-align: right;
+}
+
+/* Телефони */
+@media (max-width: 480px) {
+  .wallet-total-capital {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .wallet-total-capital::before {
+    width: 46px;
+    height: 46px;
+    font-size: 27px;
+    border-radius: 14px;
+  }
+
+  .wallet-total-capital > strong {
+    font-size: 23px;
+  }
+
+  .wallet-nbu-rate {
+    padding: 9px 10px;
+  }
+}
