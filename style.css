@@ -1482,6 +1482,6 @@ html[data-theme="military"] {
 }
 /* Календар дати у формі витрат */
 #expenseDate {
-  transform: scale(0.955);
+  transform: scale(0.97);
   transform-origin: left;
 }
