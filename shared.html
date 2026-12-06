@@ -197,43 +197,33 @@
           <div class="section-label">SHARED WALLET</div>
           <h2 id="walletName">Спільний гаманець</h2>
 
-          <div class="wallet-balance">
-            <span>ЗАГАЛЬНИЙ БАЛАНС UAH</span>
-            <strong id="balanceUAH">0,00 ₴</strong>
-          </div>
+       <!-- ЗАГАЛЬНИЙ БАЛАНС UAH -->
+<div class="wallet-balance">
+  <span>ЗАГАЛЬНИЙ БАЛАНС UAH</span>
+  <strong id="balanceUAH">0,00 ₴</strong>
+</div>
 
-          <div class="wallet-balance secondary-balance">
-            <span>ЗАГАЛЬНИЙ БАЛАНС USD</span>
-            <strong id="balanceUSD">0,00 $</strong>
-          </div>
+<!-- ЗАГАЛЬНИЙ БАЛАНС USD -->
+<div class="wallet-balance secondary-balance">
+  <span>ЗАГАЛЬНИЙ БАЛАНС USD</span>
+  <strong id="balanceUSD">0,00 $</strong>
+</div>
 
-          <!-- ЗАГАЛЬНИЙ КАПІТАЛ ЗА КУРСОМ НБУ -->
-          <section class="wallet-total-card" aria-live="polite">
-            <div class="wallet-total-heading">
-              <span>✦</span>
-              <span>ЗАГАЛЬНИЙ КАПІТАЛ</span>
-            </div>
+<!-- ОКРЕМИЙ БЛОК ЗАГАЛЬНОГО КАПІТАЛУ -->
+<div class="wallet-total-capital">
+  <div class="wallet-total-capital-label">
+    ЗАГАЛЬНИЙ КАПІТАЛ
+  </div>
 
-            <div class="wallet-total-row">
-              <span>Еквівалент у гривнях</span>
-              <strong id="walletTotalUAH">0,00 ₴</strong>
-            </div>
+  <strong id="walletTotalUSD">Завантаження...</strong>
 
-            <div class="wallet-total-row">
-              <span>Еквівалент у доларах</span>
-              <strong id="walletTotalUSD">0,00 $</strong>
-            </div>
+  <div class="wallet-capital-rate">
+    <span>Курс НБУ USD:</span>
+    <strong id="walletNbuRate">Завантаження...</strong>
+  </div>
 
-            <div class="wallet-total-rate" id="walletTotalRate">
-              Завантаження курсу НБУ...
-            </div>
-          </section>
-
-          <p class="wallet-note">
-            Загальний капітал враховує обидві валюти за курсом НБУ.
-            Початкові баланси залишаються окремими.
-          </p>
-        </div>
+  <p id="walletNbuDate">Отримуємо офіційний курс НБУ</p>
+</div>
 
         <!-- ВКЛАДКИ ГАМАНЦЯ -->
         <nav aria-label="Розділи гаманця" class="wallet-tabs" role="tablist">
