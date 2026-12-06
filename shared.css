@@ -2145,10 +2145,15 @@ html[data-theme="pink"] .wallet-balance > strong {
   font-weight: 700 !important;
   margin-left: auto !important;
 }
+/* Загальний капітал — текст праворуч */
 
-/* Якщо заголовок — перший текстовий елемент */
-.wallet-total-capital > span:first-of-type {
-  text-align: right !important;
+.wallet-total-capital > span {
+  width: fit-content !important;
   justify-self: end !important;
+  text-align: right !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+
   font-size: 8px !important;
+  letter-spacing: 1px !important;
 }
