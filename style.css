@@ -1359,14 +1359,28 @@ html[data-theme="pink"] #profileSummary .profile-value {
   max-width: 95%;
   min-width: 
 }
-/* Ширина поля дати */
+/* =====================================
+   DATE BLOCKS — EXPENSES & HOME
+===================================== */
+
+/* Блок дати у витратах */
 #expenseDate {
-  width: 100%;
-  max-width: 45%;
+  width: 95%;
+  min-width: 0;
 }
 
-/* Ширина поля дати витрат на дім */
+#expenseForm label.field:has(#expenseDate) {
+  width: 95%;
+  max-width: 100%;
+}
+
+/* Блок дати у витратах на дім */
 #apartmentDate {
-  width: 100%;
-  max-width: 45%;
+  width: 95%;
+  min-width: 0;
+}
+
+#apartmentForm label.field:has(#apartmentDate) {
+  width: 95%;
+  max-width: 100%;
 }
