@@ -3,7 +3,7 @@
 
 /* =========================================
    OFFLINE SAVINGS — SHARED AUTH
-   Без сімейного дерева та фото профілю
+   Реальні імена учасників у всьому гаманці
    ========================================= */
 
 const client = window.supabaseClient;
@@ -130,6 +130,44 @@ function formatMoney(value, currency) {
 
 function getErrorMessage(error) {
   return error?.message || "Невідома помилка";
+}
+
+/* =========================================
+   ІМЕНА УЧАСНИКІВ
+   ========================================= */
+
+function getWalletMemberName(userId, profileMap = new Map()) {
+  if (!userId) return "Ім’я не вказано";
+
+  const savedName = profileMap.get(userId);
+
+  if (typeof savedName === "string" && savedName.trim()) {
+    return savedName.trim();
+  }
+
+  if (userId === currentUser?.id) {
+    const ownName =
+      currentProfile?.display_name ||
+      currentUser?.user_metadata?.display_name ||
+      currentUser?.email?.split("@")[0];
+
+    if (ownName && String(ownName).trim()) {
+      return String(ownName).trim();
+    }
+  }
+
+  return "Ім’я не вказано";
+}
+
+function createProfileMap(profiles = []) {
+  return new Map(
+    profiles.map((profile) => [
+      profile.id,
+      typeof profile.display_name === "string"
+        ? profile.display_name.trim()
+        : ""
+    ])
+  );
 }
 
 /* =========================================
@@ -398,6 +436,15 @@ async function saveProfile() {
     }
 
     showProfileSummary();
+
+    if (currentWallet) {
+      await Promise.all([
+        loadWalletMembers(),
+        loadTransactions(),
+        loadSharedExpenses()
+      ]);
+    }
+
     showMessage("Профіль успішно збережено.");
 
   } catch (error) {
@@ -510,7 +557,8 @@ async function loadWalletMembers() {
     .from("wallet_members")
     .select("user_id, joined_at")
     .eq("wallet_id", currentWallet.id)
-    .is("left_at", null);
+    .is("left_at", null)
+    .order("joined_at", { ascending: true });
 
   if (error) throw error;
 
@@ -528,9 +576,13 @@ async function loadWalletMembers() {
 
   if (profilesError) throw profilesError;
 
-  const profileMap = new Map(
-    (profiles || []).map((item) => [item.id, item.display_name])
-  );
+  const profileMap = createProfileMap(profiles || []);
+
+  // Додаємо актуальне ім’я поточного користувача,
+  // навіть якщо його профіль ще не повернувся із запиту.
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   box.replaceChildren();
 
@@ -539,15 +591,21 @@ async function loadWalletMembers() {
     item.className = "member-item";
 
     const name = document.createElement("strong");
+    const isCurrentUser = member.user_id === currentUser?.id;
+
     name.textContent =
-      profileMap.get(member.user_id) ||
-      (member.user_id === currentUser.id ? "Я" : "Учасник");
+      getWalletMemberName(member.user_id, profileMap) +
+      (isCurrentUser ? " (я)" : "");
 
     const small = document.createElement("small");
+
+    const joinedDate = member.joined_at
+      ? new Date(member.joined_at).toLocaleDateString("uk-UA")
+      : "—";
+
     small.textContent =
-      (member.user_id === currentUser.id ? "Ваш акаунт" : "Учасник") +
-      " · з " +
-      new Date(member.joined_at).toLocaleDateString("uk-UA");
+      (isCurrentUser ? "Ваш акаунт" : "Учасник гаманця") +
+      " · з " + joinedDate;
 
     item.append(name, small);
     box.append(item);
@@ -599,9 +657,11 @@ async function loadTransactions() {
     profiles = result.data || [];
   }
 
-  const profileMap = new Map(
-    profiles.map((item) => [item.id, item.display_name])
-  );
+  const profileMap = createProfileMap(profiles);
+
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   data.forEach((transaction) => {
     const row = document.createElement("div");
@@ -615,9 +675,10 @@ async function loadTransactions() {
 
     const small = document.createElement("small");
 
-    const author =
-      profileMap.get(transaction.actor_id) ||
-      (transaction.actor_id === currentUser.id ? "Я" : "Учасник");
+    const author = getWalletMemberName(
+      transaction.actor_id,
+      profileMap
+    );
 
     small.textContent =
       author +
@@ -658,9 +719,10 @@ async function getExpenseMembers() {
 
   const { data: members, error } = await client
     .from("wallet_members")
-    .select("user_id")
+    .select("user_id, joined_at")
     .eq("wallet_id", currentWallet.id)
-    .is("left_at", null);
+    .is("left_at", null)
+    .order("joined_at", { ascending: true });
 
   if (error) throw error;
 
@@ -677,12 +739,11 @@ async function getExpenseMembers() {
     profiles = result.data || [];
   }
 
-  const profileMap = new Map(
-    profiles.map((profile) => [
-      profile.id,
-      profile.display_name || "Учасник"
-    ])
-  );
+  const profileMap = createProfileMap(profiles);
+
+  if (currentUser && currentProfile?.display_name) {
+    profileMap.set(currentUser.id, currentProfile.display_name);
+  }
 
   const payerSelect = $("sharedExpensePayer");
 
@@ -694,9 +755,11 @@ async function getExpenseMembers() {
       const option = document.createElement("option");
       option.value = member.user_id;
 
+      const name = getWalletMemberName(member.user_id, profileMap);
+
       option.textContent = member.user_id === currentUser?.id
-        ? (profileMap.get(member.user_id) || "Я") + " (я)"
-        : profileMap.get(member.user_id) || "Учасник";
+        ? name + " (я)"
+        : name;
 
       payerSelect.append(option);
     });
@@ -712,11 +775,11 @@ async function getExpenseMembers() {
 }
 
 function expenseName(userId, profileMap) {
-  if (userId === currentUser?.id) {
-    return (profileMap.get(userId) || "Я") + " (я)";
-  }
+  const name = getWalletMemberName(userId, profileMap);
 
-  return profileMap.get(userId) || "Учасник";
+  return userId === currentUser?.id
+    ? name + " (я)"
+    : name;
 }
 
 function addExpenseText(parent, tag, className, textValue) {
