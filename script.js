@@ -918,33 +918,97 @@ function renderApartment() {
    RECORD HTML
 ===================================== */
 
+
 function recordHTML(item, type) {
   const title = type === "expense"
     ? item.title
     : item.category;
 
-  const rawDate = String(item.date || "");
-  const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
-    ? rawDate.split("-").reverse().join(".")
-    : (rawDate || "Без дати");
+  // Окремий вигляд для історії витрат
+  if (type === "expense") {
+    const date = String(item.date || "");
+    const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+      ? date.split("-").reverse().join(".")
+      : date;
 
-  const secondaryInfo = type === "expense"
-    ? [item.category, item.comment].filter(Boolean).join(" · ")
-    : item.comment;
+    return `
+      <article class="record-card expense-record-card">
 
+        <div class="expense-record-line">
+
+          <span class="expense-record-date">
+            ${escapeHTML(formattedDate)}
+          </span>
+
+          <strong class="expense-record-title">
+            ${escapeHTML(title || "Без назви")}
+          </strong>
+
+          <strong class="expense-record-amount">
+            ${uah(item.amount)}
+          </strong>
+
+        </div>
+
+        <div class="expense-record-info">
+          ${escapeHTML(item.category || "")}
+        </div>
+
+        ${item.comment ? `
+          <div class="expense-record-comment">
+            ${escapeHTML(item.comment)}
+          </div>
+        ` : ""}
+
+        <div class="record-actions">
+
+          <button class="small-button"
+            data-record-action="edit"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            РЕДАГУВАТИ
+          </button>
+
+          <button class="small-button danger"
+            data-record-action="delete"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            ВИДАЛИТИ
+          </button>
+
+        </div>
+
+      </article>
+    `;
+  }
+
+  // Початковий вигляд записів розділу «Дім»
   return `
-    <article class="record-card expense-history-row">
-      <div class="record-head expense-history-row-main">
-        <span class="record-date">${escapeHTML(formattedDate)}</span>
-        <div class="record-title">${escapeHTML(title || "Без назви")}</div>
-        <div class="record-amount">${uah(item.amount)}</div>
+    <article class="record-card">
+
+      <div class="record-head">
+        <div>
+          <div class="record-title">
+            ${escapeHTML(title || "")}
+          </div>
+
+          <div class="record-meta">
+            ${escapeHTML(item.date || "")} ·
+            ${escapeHTML(item.category || "")}
+          </div>
+        </div>
+
+        <div class="record-amount">
+          ${uah(item.amount)}
+        </div>
       </div>
 
-      ${secondaryInfo
-        ? `<div class="record-meta expense-history-row-meta">${escapeHTML(secondaryInfo)}</div>`
+      ${item.comment
+        ? `<div class="record-meta">${escapeHTML(item.comment)}</div>`
         : ""}
 
       <div class="record-actions">
+
         <button class="small-button"
           data-record-action="edit"
           data-type="${type}"
@@ -958,13 +1022,12 @@ function recordHTML(item, type) {
           data-id="${escapeHTML(item.id)}">
           ВИДАЛИТИ
         </button>
+
       </div>
     </article>
   `;
 }
 
-/* =====================================
-   EDIT / DELETE RECORDS
 ===================================== */
 
 document.addEventListener("click", event => {
