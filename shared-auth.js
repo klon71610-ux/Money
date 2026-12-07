@@ -37,6 +37,7 @@ function getLocalDateKey() {
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
+
   return `${year}-${month}-${day}`;
 }
 
@@ -77,7 +78,9 @@ function readNbuRateCache() {
       !cached ||
       !Number.isFinite(Number(cached.rate)) ||
       Number(cached.rate) <= 0
-    ) return null;
+    ) {
+      return null;
+    }
 
     return cached;
   } catch (error) {
@@ -892,6 +895,7 @@ async function loadTransactions() {
 function expenseLocalDate() {
   const now = new Date();
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+
   return local.toISOString().slice(0, 10);
 }
 
@@ -1011,8 +1015,19 @@ function renderExpenseSettlement(expenses, members, profileMap) {
       currency === "UAH" ? "Гривня (UAH)" : "Долар (USD)"
     );
 
-    addExpenseText(section, "p", "", "Загалом: " + formatMoney(total, currency));
-    addExpenseText(section, "p", "", "Частка кожного: " + formatMoney(share, currency));
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Загалом: " + formatMoney(total, currency)
+    );
+
+    addExpenseText(
+      section,
+      "p",
+      "",
+      "Частка кожного: " + formatMoney(share, currency)
+    );
 
     members.forEach((member) => {
       const paid = rows
@@ -1071,7 +1086,7 @@ function renderExpenseSettlement(expenses, members, profileMap) {
 }
 
 /* =========================================
-   ІСТОРІЯ ВИТРАТ — ДЕНЬ / МІСЯЦЬ / РІК
+   ІСТОРІЯ ВИТРАТ — ФІЛЬТРИ
    ========================================= */
 
 function getExpensePeriodDate() {
@@ -1110,7 +1125,9 @@ function initializeExpenseHistoryFilters(expenses = []) {
     expenses.forEach((expense) => {
       const year = String(expense.expense_date || "").slice(0, 4);
 
-      if (/^\d{4}$/.test(year)) years.add(year);
+      if (/^\d{4}$/.test(year)) {
+        years.add(year);
+      }
     });
 
     yearSelect.replaceChildren();
@@ -1138,7 +1155,9 @@ function getFilteredSharedExpenses() {
   return sharedExpenseHistory.filter((expense) => {
     const date = String(expense.expense_date || "").slice(0, 10);
 
-    if (!date) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return false;
+    }
 
     if (expenseHistoryPeriod === "day") {
       return date === day;
@@ -1152,40 +1171,424 @@ function getFilteredSharedExpenses() {
       return date.slice(0, 4) === year;
     }
 
-    return true;
+    return false;
   });
 }
 
-function renderExpenseHistorySummary(expenses) {
-  const totalUAH = expenses
-    .filter((item) => item.currency === "UAH")
-    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+/* =========================================
+   ПІДРАХУНОК СУМ І КІЛЬКОСТІ
+   ========================================= */
 
-  const totalUSD = expenses
-    .filter((item) => item.currency === "USD")
-    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+function getExpenseCurrencyTotals(expenses) {
+  return expenses.reduce(
+    (totals, expense) => {
+      const amount = Number(expense.amount);
+
+      if (!Number.isFinite(amount)) {
+        return totals;
+      }
+
+      if (expense.currency === "UAH") {
+        totals.UAH += amount;
+      }
+
+      if (expense.currency === "USD") {
+        totals.USD += amount;
+      }
+
+      return totals;
+    },
+    { UAH: 0, USD: 0 }
+  );
+}
+
+function getExpenseCountLabel(count) {
+  const lastTwo = count % 100;
+  const lastOne = count % 10;
+
+  if (lastTwo >= 11 && lastTwo <= 14) {
+    return "операцій";
+  }
+
+  if (lastOne === 1) {
+    return "операція";
+  }
+
+  if (lastOne >= 2 && lastOne <= 4) {
+    return "операції";
+  }
+
+  return "операцій";
+}
+
+function formatExpenseDate(date) {
+  if (!date) return "Дата невідома";
+
+  const parts = String(date).split("-");
+
+  if (parts.length !== 3) {
+    return "Дата невідома";
+  }
+
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
+function formatExpenseMonth(monthKey) {
+  const [year, month] = monthKey.split("-").map(Number);
+  const date = new Date(year, month - 1, 1);
+
+  const name = date.toLocaleDateString("uk-UA", {
+    month: "long"
+  });
+
+  return name.charAt(0).toLocaleUpperCase("uk-UA") +
+    name.slice(1) +
+    " " +
+    year;
+}
+
+/* =========================================
+   ЗАГАЛЬНИЙ ПІДСУМОК ПЕРІОДУ
+   ========================================= */
+
+function renderExpenseHistorySummary(expenses) {
+  const totals = getExpenseCurrencyTotals(expenses);
 
   const totalElement = $("expenseHistoryTotal");
   const countElement = $("expenseHistoryCount");
 
   if (totalElement) {
     totalElement.textContent =
-      `${formatMoney(totalUAH, "UAH")} · ${formatMoney(totalUSD, "USD")}`;
+      `${formatMoney(totals.UAH, "UAH")} · ` +
+      `${formatMoney(totals.USD, "USD")}`;
   }
 
   if (countElement) {
-    const count = expenses.length;
-
-    const label = count % 10 === 1 && count % 100 !== 11
-      ? "операція"
-      : [2, 3, 4].includes(count % 10) &&
-        ![12, 13, 14].includes(count % 100)
-        ? "операції"
-        : "операцій";
-
-    countElement.textContent = `${count} ${label}`;
+    countElement.textContent =
+      `${expenses.length} ${getExpenseCountLabel(expenses.length)}`;
   }
 }
+
+/* =========================================
+   СТВОРЕННЯ ЗГОРТАНОЇ ГРУПИ
+   ========================================= */
+
+function createExpenseHistoryGroup({
+  title,
+  expenses,
+  className = "",
+  open = false
+}) {
+  const details = document.createElement("details");
+  details.className = "expense-history-group";
+
+  if (className) {
+    details.classList.add(className);
+  }
+
+  details.open = open;
+
+  const totals = getExpenseCurrencyTotals(expenses);
+
+  const summary = document.createElement("summary");
+  summary.className = "expense-history-group-summary";
+
+  const heading = document.createElement("div");
+  heading.className = "expense-history-group-heading";
+
+  addExpenseText(
+    heading,
+    "strong",
+    "expense-history-group-title",
+    title
+  );
+
+  addExpenseText(
+    heading,
+    "small",
+    "expense-history-group-count",
+    `${expenses.length} ${getExpenseCountLabel(expenses.length)}`
+  );
+
+  const amounts = document.createElement("div");
+  amounts.className = "expense-history-group-amounts";
+
+  addExpenseText(
+    amounts,
+    "span",
+    "expense-history-amount-uah",
+    formatMoney(totals.UAH, "UAH")
+  );
+
+  addExpenseText(
+    amounts,
+    "span",
+    "expense-history-amount-usd",
+    formatMoney(totals.USD, "USD")
+  );
+
+  summary.append(heading, amounts);
+
+  const content = document.createElement("div");
+  content.className = "expense-history-group-content";
+
+  details.append(summary, content);
+
+  return {
+    details,
+    content,
+    totals
+  };
+}
+
+/* =========================================
+   ОДИН ЗАПИС ВИТРАТИ
+   ========================================= */
+
+function createSharedExpenseRow(expense) {
+  const row = document.createElement("article");
+  row.className = "shared-expense-item";
+
+  const details = document.createElement("div");
+  details.className = "shared-expense-details";
+
+  addExpenseText(
+    details,
+    "strong",
+    "",
+    expense.title || "Без назви"
+  );
+
+  addExpenseText(
+    details,
+    "small",
+    "",
+    (expense.category || "Без категорії") +
+      " · оплатив(ла): " +
+      expenseName(expense.paid_by, expenseHistoryProfileMap)
+  );
+
+  if (expense.note) {
+    addExpenseText(
+      details,
+      "small",
+      "expense-note",
+      expense.note
+    );
+  }
+
+  const amount = document.createElement("strong");
+  amount.className = "shared-expense-amount";
+  amount.textContent = formatMoney(
+    expense.amount,
+    expense.currency
+  );
+
+  row.append(details, amount);
+
+  return row;
+}
+
+/* =========================================
+   ВИТРАТИ ВСЕРЕДИНІ ДНЯ
+   ========================================= */
+
+function renderExpenseDayContent(container, expenses) {
+  const records = document.createElement("div");
+  records.className = "expense-history-records";
+
+  expenses.forEach((expense) => {
+    records.append(createSharedExpenseRow(expense));
+  });
+
+  container.append(records);
+
+  const totals = getExpenseCurrencyTotals(expenses);
+
+  const footer = document.createElement("div");
+  footer.className = "expense-history-day-footer";
+
+  addExpenseText(
+    footer,
+    "strong",
+    "",
+    "Разом за день"
+  );
+
+  const amounts = document.createElement("div");
+  amounts.className = "expense-history-day-totals";
+
+  addExpenseText(
+    amounts,
+    "strong",
+    "expense-history-amount-uah",
+    formatMoney(totals.UAH, "UAH")
+  );
+
+  addExpenseText(
+    amounts,
+    "strong",
+    "expense-history-amount-usd",
+    formatMoney(totals.USD, "USD")
+  );
+
+  footer.append(amounts);
+  container.append(footer);
+}
+
+/* =========================================
+   ГРУПУВАННЯ ЗА ДНЯМИ
+   ========================================= */
+
+function groupExpensesByDay(expenses) {
+  const groups = new Map();
+
+  expenses.forEach((expense) => {
+    const date = String(expense.expense_date || "").slice(0, 10);
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return;
+    }
+
+    if (!groups.has(date)) {
+      groups.set(date, []);
+    }
+
+    groups.get(date).push(expense);
+  });
+
+  return [...groups.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]));
+}
+
+function renderExpenseDayGroup(date, expenses, open = false) {
+  const group = createExpenseHistoryGroup({
+    title: formatExpenseDate(date),
+    expenses,
+    className: "expense-history-day-group",
+    open
+  });
+
+  renderExpenseDayContent(group.content, expenses);
+
+  return group.details;
+}
+
+/* =========================================
+   РЕЖИМ: ДЕНЬ
+   ========================================= */
+
+function renderExpenseHistoryDay(expenses, list) {
+  const date = $("expenseHistoryDay")?.value;
+
+  if (!date || !expenses.length) {
+    return;
+  }
+
+  const group = createExpenseHistoryGroup({
+    title: formatExpenseDate(date),
+    expenses,
+    className: "expense-history-selected-day",
+    open: true
+  });
+
+  renderExpenseDayContent(group.content, expenses);
+
+  list.append(group.details);
+}
+
+/* =========================================
+   РЕЖИМ: МІСЯЦЬ
+   Кожен день окремо
+   ========================================= */
+
+function renderExpenseHistoryMonth(expenses, list) {
+  const days = groupExpensesByDay(expenses);
+
+  days.forEach(([date, dayExpenses]) => {
+    list.append(
+      renderExpenseDayGroup(date, dayExpenses, false)
+    );
+  });
+}
+
+/* =========================================
+   РЕЖИМ: РІК
+   Місяць → день → витрати
+   ========================================= */
+
+function renderExpenseHistoryYear(expenses, list) {
+  const months = new Map();
+
+  expenses.forEach((expense) => {
+    const date = String(expense.expense_date || "").slice(0, 10);
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return;
+    }
+
+    const monthKey = date.slice(0, 7);
+
+    if (!months.has(monthKey)) {
+      months.set(monthKey, []);
+    }
+
+    months.get(monthKey).push(expense);
+  });
+
+  const sortedMonths = [...months.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]));
+
+  sortedMonths.forEach(([monthKey, monthExpenses]) => {
+    const monthGroup = createExpenseHistoryGroup({
+      title: formatExpenseMonth(monthKey),
+      expenses: monthExpenses,
+      className: "expense-history-month-group",
+      open: false
+    });
+
+    const days = groupExpensesByDay(monthExpenses);
+
+    days.forEach(([date, dayExpenses]) => {
+      monthGroup.content.append(
+        renderExpenseDayGroup(date, dayExpenses, false)
+      );
+    });
+
+    const monthFooter = document.createElement("div");
+    monthFooter.className = "expense-history-month-footer";
+
+    const totals = getExpenseCurrencyTotals(monthExpenses);
+
+    addExpenseText(
+      monthFooter,
+      "strong",
+      "",
+      "Разом за місяць"
+    );
+
+    addExpenseText(
+      monthFooter,
+      "span",
+      "expense-history-amount-uah",
+      formatMoney(totals.UAH, "UAH")
+    );
+
+    addExpenseText(
+      monthFooter,
+      "span",
+      "expense-history-amount-usd",
+      formatMoney(totals.USD, "USD")
+    );
+
+    monthGroup.content.append(monthFooter);
+    list.append(monthGroup.details);
+  });
+}
+
+/* =========================================
+   ГОЛОВНИЙ РЕНДЕР ІСТОРІЇ
+   ========================================= */
 
 function renderFilteredSharedExpenses() {
   const list = $("sharedExpensesList");
@@ -1203,58 +1606,33 @@ function renderFilteredSharedExpenses() {
       "empty-state",
       "За вибраний період витрат немає."
     );
+
     return;
   }
 
-  expenses.forEach((expense) => {
-    const row = document.createElement("article");
-    row.className = "shared-expense-item";
+  if (expenseHistoryPeriod === "day") {
+    renderExpenseHistoryDay(expenses, list);
+    return;
+  }
 
-    const details = document.createElement("div");
-    details.className = "shared-expense-details";
+  if (expenseHistoryPeriod === "month") {
+    renderExpenseHistoryMonth(expenses, list);
+    return;
+  }
 
-    addExpenseText(
-      details,
-      "strong",
-      "",
-      expense.title || "Без назви"
-    );
-
-    const date = String(expense.expense_date || "").slice(0, 10);
-
-    const formattedDate = date
-      ? new Date(date + "T00:00:00").toLocaleDateString("uk-UA")
-      : "Дата невідома";
-
-    addExpenseText(
-      details,
-      "small",
-      "",
-      (expense.category || "Без категорії") +
-        " · оплатив(ла): " +
-        expenseName(expense.paid_by, expenseHistoryProfileMap) +
-        " · " +
-        formattedDate
-    );
-
-    if (expense.note) {
-      addExpenseText(details, "small", "expense-note", expense.note);
-    }
-
-    addExpenseText(
-      row,
-      "strong",
-      "shared-expense-amount",
-      formatMoney(expense.amount, expense.currency)
-    );
-
-    row.prepend(details);
-    list.append(row);
-  });
+  if (expenseHistoryPeriod === "year") {
+    renderExpenseHistoryYear(expenses, list);
+  }
 }
 
+/* =========================================
+   ПЕРЕМИКАННЯ ПЕРІОДІВ
+   ========================================= */
+
 function setExpenseHistoryPeriod(period) {
-  if (!["day", "month", "year"].includes(period)) return;
+  if (!["day", "month", "year"].includes(period)) {
+    return;
+  }
 
   expenseHistoryPeriod = period;
 
@@ -1271,6 +1649,10 @@ function setExpenseHistoryPeriod(period) {
 
   renderFilteredSharedExpenses();
 }
+
+/* =========================================
+   ІНІЦІАЛІЗАЦІЯ ФІЛЬТРІВ
+   ========================================= */
 
 function setupExpenseHistoryFilters() {
   document.querySelectorAll("[data-expense-period]").forEach((button) => {
@@ -1310,7 +1692,9 @@ async function loadSharedExpenses() {
   while (true) {
     const { data, error } = await client
       .from("shared_expenses")
-      .select("id, created_by, paid_by, title, category, amount, currency, expense_date, note, created_at")
+      .select(
+        "id, created_by, paid_by, title, category, amount, currency, expense_date, note, created_at"
+      )
       .eq("wallet_id", currentWallet.id)
       .order("expense_date", { ascending: false })
       .order("created_at", { ascending: false })
@@ -1332,20 +1716,20 @@ async function loadSharedExpenses() {
 
   expenseHistoryProfileMap = profileMap;
 
-  const totalUAH = allExpenses
-    .filter((item) => item.currency === "UAH")
-    .reduce((sum, item) => sum + Number(item.amount), 0);
-
-  const totalUSD = allExpenses
-    .filter((item) => item.currency === "USD")
-    .reduce((sum, item) => sum + Number(item.amount), 0);
+  const totals = getExpenseCurrencyTotals(allExpenses);
 
   if ($("expensesTotalUAH")) {
-    $("expensesTotalUAH").textContent = formatMoney(totalUAH, "UAH");
+    $("expensesTotalUAH").textContent = formatMoney(
+      totals.UAH,
+      "UAH"
+    );
   }
 
   if ($("expensesTotalUSD")) {
-    $("expensesTotalUSD").textContent = formatMoney(totalUSD, "USD");
+    $("expensesTotalUSD").textContent = formatMoney(
+      totals.USD,
+      "USD"
+    );
   }
 
   renderExpenseSettlement(allExpenses, members, profileMap);
@@ -1754,7 +2138,6 @@ function setupInterface() {
 
   activateWalletTab("members");
 
-  // Фільтри історії витрат
   setupExpenseHistoryFilters();
 
   $("loginTab")?.addEventListener("click", showLogin);
@@ -2017,12 +2400,15 @@ if (document.readyState === "loading") {
     }
   }
 
-  document.addEventListener("touchend", resetZoom, { passive: true });
-  document.addEventListener("gestureend", resetZoom, { passive: true });
+  document.addEventListener("touchend", resetZoom, {
+    passive: true
+  });
+
+  document.addEventListener("gestureend", resetZoom, {
+    passive: true
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) resetZoom();
   });
 })();
-
-
