@@ -1939,3 +1939,35 @@ html[data-theme="pink"] .tab.active {
     font-size: 11px;
   }
 }
+/* ІСТОРІЯ ВИТРАТ — ОДИН РЯДОК */
+
+#expensesList .expense-record-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+}
+
+#expensesList .expense-record-date {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+#expensesList .expense-record-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+#expensesList .expense-record-amount {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
