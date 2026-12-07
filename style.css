@@ -1545,3 +1545,70 @@ textarea:focus-visible {
     background-attachment: scroll;
   }
 }
+/* =====================================
+   КНОПКИ РЕДАГУВАТИ / ВИДАЛИТИ
+   ===================================== */
+
+/* ЗАГАЛЬНІ НАЛАШТУВАННЯ */
+.record-actions button,
+.record-actions .button {
+  min-height: 34px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background .2s ease, transform .2s ease;
+}
+
+/* =====================================
+   MILITARY — ГРАФІТОВА ТЕМА
+   ===================================== */
+
+html[data-theme="military"] .record-actions button:first-child,
+html[data-theme="military"] .record-actions .button:first-child {
+  background: #596b4c;
+  color: #f0f3e9;
+  border-color: #71845f;
+}
+
+html[data-theme="military"] .record-actions button:last-child,
+html[data-theme="military"] .record-actions .button:last-child {
+  background: #633d3b;
+  color: #f8e9e7;
+  border-color: #80504c;
+}
+
+/* =====================================
+   PINK — ЖІНОЧА ТЕМА
+   ===================================== */
+
+html[data-theme="pink"] .record-actions button:first-child,
+html[data-theme="pink"] .record-actions .button:first-child {
+  background: #bd8da5;
+  color: #fff9fc;
+  border-color: #c99bb1;
+}
+
+html[data-theme="pink"] .record-actions button:last-child,
+html[data-theme="pink"] .record-actions .button:last-child {
+  background: #98647d;
+  color: #fff7fa;
+  border-color: #aa7890;
+}
+
+/* НАТИСКАННЯ */
+.record-actions button:active,
+.record-actions .button:active {
+  transform: scale(.96);
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+@media (max-width: 600px) {
+  .record-actions button,
+  .record-actions .button {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
