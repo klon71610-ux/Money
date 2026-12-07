@@ -1549,3 +1549,406 @@ html[data-theme="military"] {
   #expensesList .record-title,
   #expensesList .record-amount { font-size: 12px; }
 }
+
+/* =====================================================
+   OFFLINE SAVINGS — PERSONAL CABINET
+   SAME DESIGN AS SHARED.CSS
+   DUSTY ROSE + MILITARY
+   IPHONE / ANDROID / TABLET / DESKTOP
+===================================================== */
+
+/* 1. GRAPHITE / MILITARY THEME */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #151c18;
+  --surface: #202923;
+  --surface-2: #29352e;
+  --surface-3: #313e35;
+
+  --text: #edf1e9;
+  --muted: #9da99e;
+  --border: rgba(210,230,214,.14);
+
+  --accent: #9aaf83;
+  --accent-strong: #718d62;
+  --accent-text: #101810;
+
+  --danger: #bd5e58;
+  --success: #83a982;
+
+  --input: #19221c;
+
+  --shadow: 0 12px 35px rgba(0,0,0,.22);
+  --shadow-soft: 0 6px 18px rgba(0,0,0,.14);
+
+  --radius: 18px;
+  --transition: .22s ease;
+}
+
+/* 2. DUSTY ROSE THEME */
+
+html[data-theme="pink"] {
+  color-scheme: light;
+
+  --bg: #eadce3;
+  --surface: #dfc0cf;
+  --surface-2: #d5afc1;
+  --surface-3: #c99eb3;
+
+  --text: #493541;
+  --muted: #76586b;
+  --border: rgba(128,83,111,.22);
+
+  --accent: #a66f89;
+  --accent-strong: #80536f;
+  --accent-text: #ffffff;
+
+  --danger: #bd627d;
+  --success: #628f79;
+
+  --input: #e6cbd8;
+
+  --shadow: 0 15px 35px rgba(105,67,88,.15);
+  --shadow-soft: 0 7px 18px rgba(105,67,88,.11);
+}
+
+/* 3. GLOBAL */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.panel,
+.capital-card,
+.balance-card,
+.stat-card,
+.modal-box {
+  border-color: var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 4. PINK PANELS */
+
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .balance-card,
+html[data-theme="pink"] .stat-card {
+  background: linear-gradient(
+    145deg,
+    #e2c4d2,
+    #d8b5c6
+  ) !important;
+
+  border-color: rgba(128,83,111,.20) !important;
+  color: #493541;
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="pink"] .capital-card {
+  background: linear-gradient(
+    135deg,
+    #d5a5ba,
+    #c88fa9
+  ) !important;
+
+  border-color: #b97896 !important;
+  color: #493541;
+}
+
+html[data-theme="pink"] .capital-value,
+html[data-theme="pink"] .balance-card strong,
+html[data-theme="pink"] .stat-card strong {
+  color: #80536f;
+}
+
+html[data-theme="pink"] .panel h3,
+html[data-theme="pink"] .overline {
+  color: #80536f;
+}
+
+/* 5. INPUTS */
+
+input,
+select,
+textarea {
+  border-radius: 11px;
+  border-color: var(--border);
+  background: var(--input);
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(
+    in srgb,
+    var(--accent) 17%,
+    transparent
+  );
+}
+
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #e6cbd8 !important;
+  border-color: rgba(128,83,111,.22) !important;
+  color: #493541 !important;
+  border-radius: 13px;
+}
+
+html[data-theme="pink"] input:focus,
+html[data-theme="pink"] select:focus,
+html[data-theme="pink"] textarea:focus {
+  background: #ecd5e0 !important;
+  border-color: #a66f89 !important;
+}
+
+/* 6. BUTTONS */
+
+.button,
+.tab,
+.close {
+  border-radius: 13px;
+  transition: all var(--transition);
+}
+
+.button {
+  min-height: 46px;
+  font-weight: 900;
+}
+
+.button-main {
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-strong)
+  );
+
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.button:active,
+.tab:active {
+  transform: scale(.98);
+}
+
+html[data-theme="pink"] .button-main {
+  background: linear-gradient(
+    135deg,
+    #bd8da6,
+    #80536f
+  ) !important;
+
+  border-color: rgba(255,255,255,.4);
+  color: #fff !important;
+
+  box-shadow:
+    0 9px 22px rgba(128,83,111,.24),
+    inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+html[data-theme="pink"] .button:not(.button-main) {
+  background: linear-gradient(
+    135deg,
+    #dfbdcd,
+    #d0a9bc
+  );
+
+  border-color: rgba(128,83,111,.22);
+  color: #70485f;
+}
+
+html[data-theme="pink"] .tab {
+  background: #d0a9bc;
+  border-color: rgba(128,83,111,.18);
+  color: #70485f;
+}
+
+html[data-theme="pink"] .tab.active {
+  background: linear-gradient(
+    135deg,
+    #bd8da6,
+    #80536f
+  );
+
+  border-color: transparent;
+  color: #fff;
+}
+
+/* 7. EXPENSE HISTORY — ONE LINE */
+
+#expensesList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#expensesList .record {
+  min-width: 0;
+  padding: 12px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+html[data-theme="pink"] #expensesList .record {
+  background: #d9b7c7 !important;
+  border-color: rgba(128,83,111,.20);
+}
+
+/* Основний рядок: дата — назва — сума */
+
+#expensesList .expense-history-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Дата */
+
+#expensesList .record-date {
+  flex: 0 0 auto;
+  white-space: nowrap;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* Назва */
+
+#expensesList .record-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Сума */
+
+#expensesList .record-amount {
+  flex: 0 0 auto;
+  white-space: nowrap;
+
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Додаткова інформація */
+
+#expensesList .record small,
+#expensesList .record .record-details {
+  display: block;
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* 8. EXPENSE HISTORY BUTTONS */
+
+#expensesList button {
+  min-height: 32px;
+  padding: 6px 10px;
+
+  border-radius: 9px;
+  font-size: 10px;
+}
+
+/* 9. DATE AND MONTH FILTERS */
+
+#expenseDate,
+#expenseMonthFilter {
+  width: 96% !important;
+  max-width: 96% !important;
+  min-width: 0 !important;
+
+  box-sizing: border-box;
+  font-size: 12px;
+}
+
+#expenseDate {
+  transform: scale(.96);
+  transform-origin: left center;
+}
+
+/* 10. RESPONSIVE — MOBILE */
+
+@media (max-width: 520px) {
+
+  body {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .button {
+    min-height: 43px;
+    font-size: 10px;
+  }
+
+  #expensesList .record {
+    padding: 10px;
+  }
+
+  #expensesList .expense-history-row-main {
+    gap: 6px;
+  }
+
+  #expensesList .record-date {
+    font-size: 9px;
+  }
+
+  #expensesList .record-title {
+    font-size: 11px;
+  }
+
+  #expensesList .record-amount {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  #expensesList .expense-history-row-main {
+    gap: 5px;
+  }
+
+  #expensesList .record-date {
+    font-size: 8px;
+  }
+
+  #expensesList .record-title,
+  #expensesList .record-amount {
+    font-size: 10px;
+  }
+}
