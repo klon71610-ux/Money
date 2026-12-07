@@ -1,5 +1,4 @@
 
-
 "use strict";
 
 /* =====================================
@@ -79,16 +78,57 @@ function loadState() {
 }
 
 let state = loadState();
-let rate = Number(localStorage.getItem(RATE_KEY)) || 0;
+
+let rate = 0;
+
+try {
+  rate = Number(localStorage.getItem(RATE_KEY)) || 0;
+} catch (error) {
+  console.warn("Не вдалося прочитати курс:", error);
+}
+
+/* =====================================
+   SAVE DATA
+===================================== */
 
 function persist() {
+  let serialized;
+
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    serialized = JSON.stringify(state);
+
+    localStorage.setItem(STORAGE_KEY, serialized);
+
+    console.info(
+      "OFFLINE SAVINGS: дані збережено",
+      (new Blob([serialized]).size / 1024).toFixed(2) + " KB"
+    );
+
+  } catch (error) {
+    console.error("ПОМИЛКА ЗБЕРЕЖЕННЯ:", error);
+
+    alert(
+      "Не вдалося зберегти дані.\n\n" +
+      "Помилка: " + error.name + "\n" +
+      error.message +
+      "\n\nНе очищай сховище браузера."
+    );
+
+    return false;
+  }
+
+  try {
     renderAll();
   } catch (error) {
-    alert("Не вдалося зберегти дані. Перевір вільне місце у сховищі браузера.");
-    console.error(error);
+    console.error("ПОМИЛКА ВІДОБРАЖЕННЯ:", error);
+
+    alert(
+      "Дані збережено, але виникла помилка відображення:\n" +
+      error.message
+    );
   }
+
+  return true;
 }
 
 /* =====================================
@@ -125,7 +165,7 @@ async function sendExpenseToFamily(item, sourceType) {
   }
 
   if (memberships.length !== 1) {
-    throw new Error("Знайдено декілька активних гаманців. Потрібна перевірка.");
+    throw new Error("Знайдено декілька активних гаманців.");
   }
 
   const walletId = memberships[0].wallet_id;
@@ -150,7 +190,6 @@ async function sendExpenseToFamily(item, sourceType) {
       note: item.comment || null
     });
 
-  // Захист від повторного створення запису.
   if (insertError?.code === "23505") {
     return true;
   }
@@ -189,6 +228,7 @@ async function syncPendingFamilyExpenses() {
 
         persist();
       }
+
     } catch (error) {
       console.error("Family expense sync error:", error);
     }
@@ -346,6 +386,7 @@ $("balanceForm").addEventListener("submit", event => {
       amount,
       currency
     );
+
   } else {
     if (amount > state[key]) {
       alert("Недостатньо коштів на балансі.");
@@ -364,8 +405,9 @@ $("balanceForm").addEventListener("submit", event => {
     );
   }
 
-  hideModal("balanceModal");
-  persist();
+  if (persist()) {
+    hideModal("balanceModal");
+  }
 });
 
 /* =====================================
@@ -462,6 +504,7 @@ $("goalForm").addEventListener("submit", event => {
       goal.name = name;
       goal.target = target;
     }
+
   } else {
     state.goals.push({
       id: uid(),
@@ -471,8 +514,9 @@ $("goalForm").addEventListener("submit", event => {
     });
   }
 
-  hideModal("goalModal");
-  persist();
+  if (persist()) {
+    hideModal("goalModal");
+  }
 });
 
 $("goalsList").addEventListener("click", event => {
@@ -541,6 +585,7 @@ $("moneyForm").addEventListener("submit", event => {
     state.uah += amount;
 
     historyAdd("Поповнення", goal.name, amount);
+
   } else {
     if (
       amount > Number(goal.amount || 0) ||
@@ -556,8 +601,9 @@ $("moneyForm").addEventListener("submit", event => {
     historyAdd("Зняття", goal.name, amount);
   }
 
-  hideModal("moneyModal");
-  persist();
+  if (persist()) {
+    hideModal("moneyModal");
+  }
 });
 
 /* =====================================
@@ -677,28 +723,47 @@ $("expenseForm").addEventListener("submit", async event => {
     return;
   }
 
+  let previousItem = null;
+  let previousIndex = -1;
+
   if (id) {
-    const index = state.expenses.findIndex(row =>
+    previousIndex = state.expenses.findIndex(row =>
       String(row.id) === id
     );
 
-    if (index >= 0) {
-      const previous = state.expenses[index];
+    if (previousIndex >= 0) {
+      previousItem = state.expenses[previousIndex];
 
       item.familySyncPending =
-        previous.familySyncPending || false;
+        previousItem.familySyncPending || false;
 
       item.familySynced =
-        previous.familySynced || false;
+        previousItem.familySynced || false;
 
-      state.expenses[index] = item;
+      state.expenses[previousIndex] = item;
+    } else {
+      alert("Запис не знайдено.");
+      return;
     }
+
   } else {
     state.expenses.push(item);
   }
 
+  if (!persist()) {
+    if (isNew) {
+      state.expenses = state.expenses.filter(row =>
+        String(row.id) !== String(item.id)
+      );
+    } else if (previousIndex >= 0) {
+      state.expenses[previousIndex] = previousItem;
+    }
+
+    renderAll();
+    return;
+  }
+
   resetExpenseForm();
-  persist();
 
   if (isNew) {
     await syncPendingFamilyExpenses();
@@ -709,7 +774,7 @@ $("expenseForm").addEventListener("submit", async event => {
 
     if (saved?.familySyncPending) {
       alert(
-        "Витрату збережено на пристрої, але синхронізація із сімейним гаманцем не вдалася. Запис залишився в черзі на повторну передачу."
+        "Витрату збережено на пристрої, але синхронізація із сімейним гаманцем не вдалася. Запис залишився в черзі."
       );
     }
   }
@@ -723,28 +788,21 @@ function renderExpenses() {
   const selected = $("expenseMonthFilter").value || monthNow();
   const selectedYear = selected.slice(0, 4);
 
-  // Усі витрати вибраного місяця
   const monthItems = state.expenses.filter(item =>
     String(item.date || "").startsWith(selected)
   );
 
-  // Витрати сьогодні
   const todayItems = state.expenses.filter(item =>
     item.date === today()
   );
 
-  // Функція підрахунку
   const sum = items => items.reduce((total, item) =>
     total + (Number(item.amount) || 0), 0
   );
 
-  // Сума за сьогодні
   $("expenseToday").textContent = uah(sum(todayItems));
-
-  // Сума за вибраний місяць
   $("expenseMonth").textContent = uah(sum(monthItems));
 
-  // Сума за вибраний рік
   const yearItems = state.expenses.filter(item =>
     String(item.date || "").startsWith(selectedYear)
   );
@@ -759,7 +817,6 @@ function renderExpenses() {
     return;
   }
 
-  // Групування витрат за датами
   const groups = {};
 
   monthItems.forEach(item => {
@@ -772,16 +829,12 @@ function renderExpenses() {
     groups[date].push(item);
   });
 
-  // Сортування: нові дні зверху
   const dates = Object.keys(groups).sort((a, b) =>
     b.localeCompare(a)
   );
 
-  // Виведення окремої історії кожного дня
   list.innerHTML = dates.map((date, index) => {
     const items = groups[date];
-
-    // Сума витрат за день
     const dailyTotal = sum(items);
 
     const formattedDate = date === "Без дати"
@@ -853,31 +906,49 @@ $("apartmentForm").addEventListener("submit", async event => {
     return;
   }
 
+  let previousItem = null;
+  let previousIndex = -1;
+
   if (id) {
-    const index = state.apartment.findIndex(row =>
+    previousIndex = state.apartment.findIndex(row =>
       String(row.id) === id
     );
 
-    if (index >= 0) {
-      const previous = state.apartment[index];
+    if (previousIndex >= 0) {
+      previousItem = state.apartment[previousIndex];
 
       item.familySyncPending =
-        previous.familySyncPending || false;
+        previousItem.familySyncPending || false;
 
       item.familySynced =
-        previous.familySynced || false;
+        previousItem.familySynced || false;
 
-      state.apartment[index] = item;
+      state.apartment[previousIndex] = item;
+    } else {
+      alert("Запис не знайдено.");
+      return;
     }
+
   } else {
     state.apartment.push(item);
+  }
+
+  if (!persist()) {
+    if (isNew) {
+      state.apartment = state.apartment.filter(row =>
+        String(row.id) !== String(item.id)
+      );
+    } else if (previousIndex >= 0) {
+      state.apartment[previousIndex] = previousItem;
+    }
+
+    renderAll();
+    return;
   }
 
   $("apartmentForm").reset();
   $("apartmentId").value = "";
   $("apartmentDate").value = today();
-
-  persist();
 
   if (isNew) {
     await syncPendingFamilyExpenses();
@@ -893,6 +964,10 @@ $("apartmentForm").addEventListener("submit", async event => {
     }
   }
 });
+
+/* =====================================
+   APARTMENT DISPLAY
+===================================== */
 
 function renderApartment() {
   const selected = $("apartmentMonth").value || monthNow();
@@ -924,6 +999,7 @@ function recordHTML(item, type) {
     : item.category;
 
   const rawDate = String(item.date || "");
+
   const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
     ? rawDate.split("-").reverse().join(".")
     : (rawDate || "Без дати");
@@ -932,19 +1008,80 @@ function recordHTML(item, type) {
     ? [item.category, item.comment].filter(Boolean).join(" · ")
     : item.comment;
 
+  if (type === "expense") {
+    return `
+      <article class="record-card expense-record">
+
+        <div class="expense-record-line">
+
+          <span class="expense-record-date">
+            ${escapeHTML(formattedDate)}
+          </span>
+
+          <span class="expense-record-title">
+            ${escapeHTML(title || "Без назви")}
+          </span>
+
+          <span class="expense-record-amount">
+            ${uah(item.amount)}
+          </span>
+
+        </div>
+
+        ${secondaryInfo ? `
+          <div class="expense-record-details">
+            ${escapeHTML(secondaryInfo)}
+          </div>
+        ` : ""}
+
+        <div class="record-actions">
+
+          <button class="small-button"
+            data-record-action="edit"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            РЕДАГУВАТИ
+          </button>
+
+          <button class="small-button danger"
+            data-record-action="delete"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            ВИДАЛИТИ
+          </button>
+
+        </div>
+
+      </article>
+    `;
+  }
+
   return `
-    <article class="record-card expense-history-row">
-      <div class="record-head expense-history-row-main">
-        <span class="record-date">${escapeHTML(formattedDate)}</span>
-        <div class="record-title">${escapeHTML(title || "Без назви")}</div>
-        <div class="record-amount">${uah(item.amount)}</div>
+    <article class="record-card">
+
+      <div class="record-head">
+        <div>
+          <div class="record-title">
+            ${escapeHTML(title || "")}
+          </div>
+
+          <div class="record-meta">
+            ${escapeHTML(formattedDate)} ·
+            ${escapeHTML(item.category || "")}
+          </div>
+        </div>
+
+        <div class="record-amount">
+          ${uah(item.amount)}
+        </div>
       </div>
 
       ${secondaryInfo
-        ? `<div class="record-meta expense-history-row-meta">${escapeHTML(secondaryInfo)}</div>`
+        ? `<div class="record-meta">${escapeHTML(secondaryInfo)}</div>`
         : ""}
 
       <div class="record-actions">
+
         <button class="small-button"
           data-record-action="edit"
           data-type="${type}"
@@ -958,6 +1095,7 @@ function recordHTML(item, type) {
           data-id="${escapeHTML(item.id)}">
           ВИДАЛИТИ
         </button>
+
       </div>
     </article>
   `;
@@ -1012,6 +1150,7 @@ document.addEventListener("click", event => {
 
     document.querySelector('[data-tab="expenses"]').click();
     $("expenseTitle").focus();
+
   } else {
     $("apartmentId").value = item.id;
     $("apartmentCategory").value = item.category || "Квартира";
@@ -1060,7 +1199,11 @@ async function updateRate() {
 
     rate = newRate;
 
-    localStorage.setItem(RATE_KEY, String(rate));
+    try {
+      localStorage.setItem(RATE_KEY, String(rate));
+    } catch (storageError) {
+      console.warn("Не вдалося зберегти курс:", storageError);
+    }
 
     renderBalance();
 
@@ -1109,6 +1252,4 @@ function renderAll() {
 renderAll();
 updateRate();
 
-// Повторна спроба передачі записів,
-// які не вдалося синхронізувати раніше.
 syncPendingFamilyExpenses();
