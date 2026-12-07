@@ -1810,24 +1810,50 @@ html[data-theme="pink"] .tab.active {
   box-shadow: none !important;
 }
 
-/* ДАТА — НАЗВА — СУМА */
 
-#expensesList .expense-record-line {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
+/* =========================================
+   PERSONAL EXPENSES — ONE LINE HISTORY
+========================================= */
 
-  gap: 9px;
+#expensesList .expense-record {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+  margin: 0 0 8px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  box-shadow: none;
+}
+
+/* ДАТА → НАЗВА → СУМА */
+
+#expensesList .expense-record-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
 }
 
 #expensesList .expense-record-date {
   flex: 0 0 auto;
 
   color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -1836,55 +1862,53 @@ html[data-theme="pink"] .tab.active {
   min-width: 0;
 
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
 
-  overflow: hidden;
   white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
 #expensesList .expense-record-amount {
   flex: 0 0 auto;
 
-  color: var(--accent);
-  font-size: 14px;
+  color: var(--accent-strong);
+  font-size: 13px;
   font-weight: 900;
-  white-space: nowrap;
 
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-/* КАТЕГОРІЯ */
+/* ДЕТАЛІ */
 
-#expensesList .expense-record-info,
-#expensesList .expense-record-comment {
+#expensesList .expense-record-details {
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 10px;
+  line-height: 1.4;
 }
 
 /* КНОПКИ */
 
-#expensesList .expense-record-card .record-actions {
+#expensesList .expense-record .record-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 2px;
+  flex-wrap: wrap;
 }
 
-#expensesList .expense-record-card .record-actions button {
-  min-height: 34px;
-  padding: 7px 13px;
+#expensesList .expense-record .record-actions button {
+  min-height: 32px;
+  padding: 6px 11px;
   font-size: 10px;
-  border-radius: 10px;
+  border-radius: 9px;
 }
 
 /* ТЕЛЕФОНИ */
 
 @media (max-width: 520px) {
-  #expensesList .expense-record-card {
-    padding: 12px !important;
+  #expensesList .expense-record {
+    padding: 12px;
   }
 
   #expensesList .expense-record-line {
