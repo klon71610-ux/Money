@@ -381,16 +381,73 @@
         </section>
 
         <!-- ІСТОРІЯ ВИТРАТ -->
-        <section class="wallet-tab-panel" data-wallet-panel="expense-history"
-          id="wallet-expense-history" role="tabpanel" hidden>
-          <div class="expense-subsection">
-            <div class="section-label">EXPENSE HISTORY</div>
-            <h3>ІСТОРІЯ ВИТРАТ</h3>
-            <div class="shared-expenses-list" id="sharedExpensesList">
-              <div class="empty-state">Витрат поки немає</div>
-            </div>
-          </div>
-        </section>
+
+<section class="wallet-tab-panel" data-wallet-panel="expense-history"
+  id="wallet-expense-history" role="tabpanel" hidden>
+
+  <div class="expense-subsection">
+
+    <div class="section-label">EXPENSE HISTORY</div>
+    <h3>ІСТОРІЯ ВИТРАТ</h3>
+
+    <!-- Період -->
+    <div class="expense-period-filter">
+
+      <div class="expense-period-tabs">
+        <button type="button" class="expense-period-btn active"
+          data-expense-period="day">День</button>
+
+        <button type="button" class="expense-period-btn"
+          data-expense-period="month">Місяць</button>
+
+        <button type="button" class="expense-period-btn"
+          data-expense-period="year">Рік</button>
+      </div>
+
+      <!-- Вибір дня -->
+      <div class="expense-period-field" data-period-field="day">
+        <label for="expenseHistoryDay">Вибрати дату</label>
+        <input type="date" id="expenseHistoryDay">
+      </div>
+
+      <!-- Вибір місяця -->
+      <div class="expense-period-field" data-period-field="month" hidden>
+        <label for="expenseHistoryMonth">Вибрати місяць</label>
+        <input type="month" id="expenseHistoryMonth">
+      </div>
+
+      <!-- Вибір року -->
+      <div class="expense-period-field" data-period-field="year" hidden>
+        <label for="expenseHistoryYear">Вибрати рік</label>
+        <select id="expenseHistoryYear">
+          <option value="">Вибрати рік</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Підсумок -->
+    <div class="expense-period-summary">
+      <div class="expense-period-summary-label">
+        ВИТРАТИ ЗА ПЕРІОД
+      </div>
+
+      <div class="expense-period-total" id="expenseHistoryTotal">
+        0,00 ₴
+      </div>
+
+      <div class="expense-period-count" id="expenseHistoryCount">
+        0 операцій
+      </div>
+    </div>
+
+    <!-- Список -->
+    <div class="shared-expenses-list" id="sharedExpensesList">
+      <div class="empty-state">Витрат поки немає</div>
+    </div>
+
+  </div>
+</section>
 
         <!-- ІСТОРІЯ ОПЕРАЦІЙ -->
         <section class="wallet-tab-panel" data-wallet-panel="transaction-history"
