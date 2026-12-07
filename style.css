@@ -2020,3 +2020,175 @@ html[data-theme="pink"] #expensesList .record {
   #wallet-expense-history #sharedExpensesList .shared-expense-title,
   #wallet-expense-history #sharedExpensesList .shared-expense-amount { font-size: 12px !important; }
 }
+
+   
+/* =========================================
+   OFFLINE SAVINGS — EXPENSE HISTORY
+   STYLE MATCH: FAMILY WALLET
+========================================= */
+
+#expensesList .expense-history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+  margin: 0 0 3px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  box-shadow: none;
+}
+
+/* ДАТА — НАЗВА — СУМА */
+
+#expensesList .expense-history-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Дата */
+
+#expensesList .record-date {
+  flex: 0 0 auto;
+
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+/* Назва */
+
+#expensesList .record-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Сума */
+
+#expensesList .record-amount {
+  flex: 0 0 auto;
+
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 900;
+
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Категорія та коментар */
+
+#expensesList .expense-history-details {
+  display: block;
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Кнопки */
+
+#expensesList .record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+#expensesList .record-actions button {
+  min-height: 34px;
+  padding: 7px 13px;
+
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* РОЖЕВА ТЕМА */
+
+html[data-theme="pink"] #expensesList .expense-history-card {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html[data-theme="pink"] #expensesList .record-title {
+  color: var(--text);
+}
+
+html[data-theme="pink"] #expensesList .record-date,
+html[data-theme="pink"] #expensesList .expense-history-details {
+  color: var(--muted);
+}
+
+html[data-theme="pink"] #expensesList .record-amount {
+  color: var(--accent-strong);
+}
+
+/* ГРАФІТОВА ТЕМА */
+
+html:not([data-theme="pink"]) #expensesList .expense-history-card {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+
+@media (max-width: 520px) {
+  #expensesList .expense-history-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  #expensesList .expense-history-row-main {
+    gap: 8px;
+  }
+
+  #expensesList .record-date {
+    font-size: 11px;
+  }
+
+  #expensesList .record-title,
+  #expensesList .record-amount {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  #expensesList .expense-history-row-main {
+    gap: 6px;
+  }
+
+  #expensesList .record-date {
+    font-size: 10px;
+  }
+
+  #expensesList .record-title,
+  #expensesList .record-amount {
+    font-size: 11px;
+  }
+}
+
+   
