@@ -1952,3 +1952,179 @@ html[data-theme="pink"] #expensesList .record {
     font-size: 10px;
   }
 }
+/* =====================================================
+   PERSONAL EXPENSE HISTORY
+   SAME VISUAL STYLE AS FAMILY WALLET
+===================================================== */
+
+/* Контейнер історії */
+
+#expensesList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+/* Картка витрати */
+
+#expensesList .record {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+  padding: 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* Основний рядок */
+
+#expensesList .expense-history-row-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Дата */
+
+#expensesList .record-date {
+  flex: 0 0 auto;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+/* Назва витрати */
+
+#expensesList .record-title {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Сума */
+
+#expensesList .record-amount {
+  flex: 0 0 auto;
+
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 900;
+
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Категорія та коментар */
+
+#expensesList .record small,
+#expensesList .record .record-details {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Кнопки редагування та видалення */
+
+#expensesList .record button {
+  min-height: 34px;
+  padding: 7px 11px;
+
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* РОЖЕВА ТЕМА */
+
+html[data-theme="pink"] #expensesList .record {
+  background: #d9b7c7;
+  border-color: rgba(128,83,111,.20);
+  color: #493541;
+
+  box-shadow: 0 7px 18px rgba(105,67,88,.11);
+}
+
+html[data-theme="pink"] #expensesList .record-title {
+  color: #493541;
+}
+
+html[data-theme="pink"] #expensesList .record-date {
+  color: #76586b;
+}
+
+html[data-theme="pink"] #expensesList .record-amount {
+  color: #80536f;
+}
+
+/* ГРАФІТОВА ТЕМА */
+
+html:not([data-theme="pink"]) #expensesList .record {
+  background: #29352e;
+  border-color: rgba(210,230,214,.14);
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ */
+
+@media (max-width: 520px) {
+  #expensesList {
+    gap: 8px;
+  }
+
+  #expensesList .record {
+    padding: 12px;
+  }
+
+  #expensesList .expense-history-row-main {
+    gap: 7px;
+  }
+
+  #expensesList .record-date {
+    font-size: 9px;
+  }
+
+  #expensesList .record-title,
+  #expensesList .record-amount {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  #expensesList .expense-history-row-main {
+    gap: 5px;
+  }
+
+  #expensesList .record-date {
+    font-size: 8px;
+  }
+
+  #expensesList .record-title,
+  #expensesList .record-amount {
+    font-size: 10px;
+  }
+}
