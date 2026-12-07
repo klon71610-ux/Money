@@ -2219,6 +2219,6 @@ html[data-theme="pink"] .wallet-balance > strong {
 }
 /* Календар вибору дати в історії витрат */
 #expenseHistoryDay {
-  transform: scale(0.965);
+  transform: scale(0.95);
   transform-origin: left center;
 }
