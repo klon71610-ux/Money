@@ -914,52 +914,94 @@ function renderApartment() {
     : '<div class="empty">Немає записів за обраний місяць</div>';
 }
 
-/* =====================================
-   RECORD HTML
-===================================== */
-
 
 function recordHTML(item, type) {
   const title = type === "expense"
     ? item.title
     : item.category;
 
-  const rawDate = String(item.date || "");
-  const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
-    ? rawDate.split("-").reverse().join(".")
-    : rawDate;
+  // Окремий вигляд для історії витрат
+  if (type === "expense") {
+    const date = String(item.date || "");
+    const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+      ? date.split("-").reverse().join(".")
+      : date;
 
-  const amount = uah(item.amount);
+    return `
+      <article class="record-card expense-record-card">
 
-  const details = [
-    item.category || "",
-    item.comment || ""
-  ].filter(Boolean).join(" · ");
+        <div class="expense-record-line">
 
+          <span class="expense-record-date">
+            ${escapeHTML(formattedDate)}
+          </span>
+
+          <strong class="expense-record-title">
+            ${escapeHTML(title || "Без назви")}
+          </strong>
+
+          <strong class="expense-record-amount">
+            ${uah(item.amount)}
+          </strong>
+
+        </div>
+
+        <div class="expense-record-info">
+          ${escapeHTML(item.category || "")}
+        </div>
+
+        ${item.comment ? `
+          <div class="expense-record-comment">
+            ${escapeHTML(item.comment)}
+          </div>
+        ` : ""}
+
+        <div class="record-actions">
+
+          <button class="small-button"
+            data-record-action="edit"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            РЕДАГУВАТИ
+          </button>
+
+          <button class="small-button danger"
+            data-record-action="delete"
+            data-type="${type}"
+            data-id="${escapeHTML(item.id)}">
+            ВИДАЛИТИ
+          </button>
+
+        </div>
+
+      </article>
+    `;
+  }
+
+  // Початковий вигляд записів розділу «Дім»
   return `
-    <article class="record-card expense-history-card">
+    <article class="record-card">
 
-      <div class="expense-history-row-main">
+      <div class="record-head">
+        <div>
+          <div class="record-title">
+            ${escapeHTML(title || "")}
+          </div>
 
-        <span class="record-date">
-          ${escapeHTML(formattedDate)}
-        </span>
+          <div class="record-meta">
+            ${escapeHTML(item.date || "")} ·
+            ${escapeHTML(item.category || "")}
+          </div>
+        </div>
 
-        <strong class="record-title">
-          ${escapeHTML(title || "Без назви")}
-        </strong>
-
-        <span class="record-amount">
-          ${escapeHTML(amount)}
-        </span>
-
+        <div class="record-amount">
+          ${uah(item.amount)}
+        </div>
       </div>
 
-      ${details ? `
-        <div class="record-meta expense-history-details">
-          ${escapeHTML(details)}
-        </div>
-      ` : ""}
+      ${item.comment
+        ? `<div class="record-meta">${escapeHTML(item.comment)}</div>`
+        : ""}
 
       <div class="record-actions">
 
@@ -978,158 +1020,6 @@ function recordHTML(item, type) {
         </button>
 
       </div>
-
     </article>
   `;
 }
-
-
-/* =====================================
-   EDIT / DELETE RECORDS
-===================================== */
-
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-record-action]");
-  if (!button) return;
-
-  const id = button.dataset.id;
-  const type = button.dataset.type;
-  const action = button.dataset.recordAction;
-
-  const collection = type === "expense"
-    ? state.expenses
-    : state.apartment;
-
-  const item = collection.find(row =>
-    String(row.id) === id
-  );
-
-  if (!item) return;
-
-  if (action === "delete") {
-    if (!confirm("Видалити цей запис?")) return;
-
-    if (type === "expense") {
-      state.expenses = state.expenses.filter(row =>
-        String(row.id) !== id
-      );
-    } else {
-      state.apartment = state.apartment.filter(row =>
-        String(row.id) !== id
-      );
-    }
-
-    persist();
-    return;
-  }
-
-  if (type === "expense") {
-    $("expenseId").value = item.id;
-    $("expenseTitle").value = item.title || "";
-    $("expenseCategory").value = item.category || "Інше";
-    $("expenseAmount").value = item.amount;
-    $("expenseDate").value = item.date;
-    $("expenseComment").value = item.comment || "";
-
-    document.querySelector('[data-tab="expenses"]').click();
-    $("expenseTitle").focus();
-  } else {
-    $("apartmentId").value = item.id;
-    $("apartmentCategory").value = item.category || "Квартира";
-    $("apartmentAmount").value = item.amount;
-    $("apartmentDate").value = item.date;
-    $("apartmentComment").value = item.comment || "";
-
-    document.querySelector('[data-tab="apartment"]').click();
-    $("apartmentAmount").focus();
-  }
-});
-
-/* =====================================
-   FILTERS
-===================================== */
-
-$("expenseMonthFilter").addEventListener("change", () => {
-  renderExpenses();
-});
-
-$("apartmentMonth").addEventListener("change", () => {
-  renderApartment();
-});
-
-/* =====================================
-   NBU EXCHANGE RATE
-===================================== */
-
-async function updateRate() {
-  try {
-    const response = await fetch(
-      "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json",
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("NBU error");
-    }
-
-    const data = await response.json();
-    const newRate = Number(data?.[0]?.rate);
-
-    if (!Number.isFinite(newRate) || newRate <= 0) {
-      throw new Error("Invalid rate");
-    }
-
-    rate = newRate;
-
-    localStorage.setItem(RATE_KEY, String(rate));
-
-    renderBalance();
-
-  } catch (error) {
-    console.warn(
-      "Курс НБУ недоступний. Використовується збережений курс."
-    );
-
-    renderBalance();
-  }
-}
-
-/* =====================================
-   SERVICE WORKER / OFFLINE
-===================================== */
-
-if (
-  "serviceWorker" in navigator &&
-  location.protocol.startsWith("http")
-) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch(error => {
-        console.error("Service Worker error:", error);
-      });
-  });
-}
-
-/* =====================================
-   RENDER ALL
-===================================== */
-
-function renderAll() {
-  renderBalance();
-  renderGoals();
-  renderHistory();
-  renderExpenses();
-  renderApartment();
-}
-
-/* =====================================
-   START APPLICATION
-===================================== */
-
-renderAll();
-updateRate();
-
-// Повторна спроба передачі записів,
-// які не вдалося синхронізувати раніше.
-syncPendingFamilyExpenses();
