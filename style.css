@@ -1612,3 +1612,9 @@ html[data-theme="pink"] .record-actions .button:last-child {
     font-size: 11px;
   }
 }
+.record-actions button,
+.record-actions .button {
+  font-size: 10px !important;
+  font-weight: 600;
+  padding: 6px 10px;
+}
