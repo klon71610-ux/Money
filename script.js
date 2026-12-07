@@ -918,6 +918,7 @@ function renderApartment() {
    RECORD HTML
 ===================================== */
 
+
 function recordHTML(item, type) {
   const title = type === "expense"
     ? item.title
@@ -926,25 +927,42 @@ function recordHTML(item, type) {
   const rawDate = String(item.date || "");
   const formattedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
     ? rawDate.split("-").reverse().join(".")
-    : (rawDate || "Без дати");
+    : rawDate;
 
-  const secondaryInfo = type === "expense"
-    ? [item.category, item.comment].filter(Boolean).join(" · ")
-    : item.comment;
+  const amount = uah(item.amount);
+
+  const details = [
+    item.category || "",
+    item.comment || ""
+  ].filter(Boolean).join(" · ");
 
   return `
-    <article class="record-card expense-history-row">
-      <div class="record-head expense-history-row-main">
-        <span class="record-date">${escapeHTML(formattedDate)}</span>
-        <div class="record-title">${escapeHTML(title || "Без назви")}</div>
-        <div class="record-amount">${uah(item.amount)}</div>
+    <article class="record-card expense-history-card">
+
+      <div class="expense-history-row-main">
+
+        <span class="record-date">
+          ${escapeHTML(formattedDate)}
+        </span>
+
+        <strong class="record-title">
+          ${escapeHTML(title || "Без назви")}
+        </strong>
+
+        <span class="record-amount">
+          ${escapeHTML(amount)}
+        </span>
+
       </div>
 
-      ${secondaryInfo
-        ? `<div class="record-meta expense-history-row-meta">${escapeHTML(secondaryInfo)}</div>`
-        : ""}
+      ${details ? `
+        <div class="record-meta expense-history-details">
+          ${escapeHTML(details)}
+        </div>
+      ` : ""}
 
       <div class="record-actions">
+
         <button class="small-button"
           data-record-action="edit"
           data-type="${type}"
@@ -958,10 +976,13 @@ function recordHTML(item, type) {
           data-id="${escapeHTML(item.id)}">
           ВИДАЛИТИ
         </button>
+
       </div>
+
     </article>
   `;
 }
+
 
 /* =====================================
    EDIT / DELETE RECORDS
