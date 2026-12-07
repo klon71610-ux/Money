@@ -1786,294 +1786,52 @@ html[data-theme="pink"] .tab.active {
   color: #fff;
 }
 
-/* 7. EXPENSE HISTORY — ONE LINE */
 
-#expensesList {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-#expensesList .record {
-  min-width: 0;
-  padding: 12px 13px;
-
-  border: 1px solid var(--border);
-  border-radius: 13px;
-
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-html[data-theme="pink"] #expensesList .record {
-  background: #d9b7c7 !important;
-  border-color: rgba(128,83,111,.20);
-}
-
-/* Основний рядок: дата — назва — сума */
-
-#expensesList .expense-history-row-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  width: 100%;
-  min-width: 0;
-}
-
-/* Дата */
-
-#expensesList .record-date {
-  flex: 0 0 auto;
-  white-space: nowrap;
-
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-}
-
-/* Назва */
-
-#expensesList .record-title {
-  flex: 1 1 auto;
-  min-width: 0;
-
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* Сума */
-
-#expensesList .record-amount {
-  flex: 0 0 auto;
-  white-space: nowrap;
-
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Додаткова інформація */
-
-#expensesList .record small,
-#expensesList .record .record-details {
-  display: block;
-  margin-top: 6px;
-
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-/* 8. EXPENSE HISTORY BUTTONS */
-
-#expensesList button {
-  min-height: 32px;
-  padding: 6px 10px;
-
-  border-radius: 9px;
-  font-size: 10px;
-}
-
-/* 9. DATE AND MONTH FILTERS */
-
-#expenseDate,
-#expenseMonthFilter {
-  width: 96% !important;
-  max-width: 96% !important;
-  min-width: 0 !important;
-
-  box-sizing: border-box;
-  font-size: 12px;
-}
-
-#expenseDate {
-  transform: scale(.96);
-  transform-origin: left center;
-}
-
-/* 10. RESPONSIVE — MOBILE */
-
-@media (max-width: 520px) {
-
-  body {
-    padding-left: 11px;
-    padding-right: 11px;
-  }
-
-  .panel {
-    padding: 14px;
-  }
-
-  .button {
-    min-height: 43px;
-    font-size: 10px;
-  }
-
-  #expensesList .record {
-    padding: 10px;
-  }
-
-  #expensesList .expense-history-row-main {
-    gap: 6px;
-  }
-
-  #expensesList .record-date {
-    font-size: 9px;
-  }
-
-  #expensesList .record-title {
-    font-size: 11px;
-  }
-
-  #expensesList .record-amount {
-    font-size: 11px;
-  }
-}
-
-@media (max-width: 360px) {
-
-  #expensesList .expense-history-row-main {
-    gap: 5px;
-  }
-
-  #expensesList .record-date {
-    font-size: 8px;
-  }
-
-  #expensesList .record-title,
-  #expensesList .record-amount {
-    font-size: 10px;
-  }
-}
-#wallet-expense-history #sharedExpensesList .shared-expense-item {
-  display: block;
-  min-width: 0;
-  padding: 10px 9px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-2);
-  font-size: 12px !important;
-  line-height: 1.4 !important;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-date {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  color: var(--muted);
-  font-size: 11px !important;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--text);
-  font-size: 13px !important;
-  font-weight: 700;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-amount {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  color: var(--accent);
-  font-size: 13px !important;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 8px;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px !important;
-  line-height: 1.35;
-}
-
-#wallet-expense-history #sharedExpensesList .shared-expense-meta small {
-  font-size: 10px !important;
-}
-
-@media (max-width: 380px) {
-  #wallet-expense-history #sharedExpensesList .shared-expense-main { gap: 5px; }
-  #wallet-expense-history #sharedExpensesList .shared-expense-date { font-size: 10px !important; }
-  #wallet-expense-history #sharedExpensesList .shared-expense-title,
-  #wallet-expense-history #sharedExpensesList .shared-expense-amount { font-size: 12px !important; }
-}
-
-   
 /* =========================================
-   OFFLINE SAVINGS — EXPENSE HISTORY
-   STYLE MATCH: FAMILY WALLET
+   EXPENSE HISTORY — FAMILY WALLET STYLE
 ========================================= */
 
-#expensesList .expense-history-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+#expensesList .expense-record-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
 
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
+  padding: 14px !important;
+  margin-bottom: 3px;
 
-  padding: 14px 16px;
-  margin: 0 0 3px;
-
-  background: var(--surface-2);
+  background: var(--surface-2) !important;
   color: var(--text);
 
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid var(--border) !important;
+  border-radius: 15px !important;
 
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 /* ДАТА — НАЗВА — СУМА */
 
-#expensesList .expense-history-row-main {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+#expensesList .expense-record-line {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
 
+  gap: 9px;
   width: 100%;
   min-width: 0;
 }
 
-/* Дата */
-
-#expensesList .record-date {
+#expensesList .expense-record-date {
   flex: 0 0 auto;
 
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
-
   white-space: nowrap;
 }
 
-/* Назва */
-
-#expensesList .record-title {
+#expensesList .expense-record-title {
   flex: 1 1 auto;
   min-width: 0;
 
@@ -2082,113 +1840,78 @@ html[data-theme="pink"] #expensesList .record {
   font-weight: 800;
 
   overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-/* Сума */
-
-#expensesList .record-amount {
+#expensesList .expense-record-amount {
   flex: 0 0 auto;
 
   color: var(--accent);
   font-size: 14px;
   font-weight: 900;
-
   white-space: nowrap;
+
   font-variant-numeric: tabular-nums;
 }
 
-/* Категорія та коментар */
+/* КАТЕГОРІЯ */
 
-#expensesList .expense-history-details {
-  display: block;
-
+#expensesList .expense-record-info,
+#expensesList .expense-record-comment {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
 }
 
-/* Кнопки */
+/* КНОПКИ */
 
-#expensesList .record-actions {
+#expensesList .expense-record-card .record-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 2px;
 }
 
-#expensesList .record-actions button {
+#expensesList .expense-record-card .record-actions button {
   min-height: 34px;
   padding: 7px 13px;
-
-  border-radius: 10px;
   font-size: 10px;
-  font-weight: 800;
+  border-radius: 10px;
 }
 
-/* РОЖЕВА ТЕМА */
-
-html[data-theme="pink"] #expensesList .expense-history-card {
-  background: var(--surface-2);
-  border-color: var(--border);
-}
-
-html[data-theme="pink"] #expensesList .record-title {
-  color: var(--text);
-}
-
-html[data-theme="pink"] #expensesList .record-date,
-html[data-theme="pink"] #expensesList .expense-history-details {
-  color: var(--muted);
-}
-
-html[data-theme="pink"] #expensesList .record-amount {
-  color: var(--accent-strong);
-}
-
-/* ГРАФІТОВА ТЕМА */
-
-html:not([data-theme="pink"]) #expensesList .expense-history-card {
-  background: var(--surface-2);
-  border-color: var(--border);
-}
-
-/* МОБІЛЬНІ ПРИСТРОЇ */
+/* ТЕЛЕФОНИ */
 
 @media (max-width: 520px) {
-  #expensesList .expense-history-card {
-    padding: 12px;
-    border-radius: 14px;
+  #expensesList .expense-record-card {
+    padding: 12px !important;
   }
 
-  #expensesList .expense-history-row-main {
-    gap: 8px;
+  #expensesList .expense-record-line {
+    gap: 7px;
   }
 
-  #expensesList .record-date {
-    font-size: 11px;
+  #expensesList .expense-record-date {
+    font-size: 10px;
   }
 
-  #expensesList .record-title,
-  #expensesList .record-amount {
+  #expensesList .expense-record-title,
+  #expensesList .expense-record-amount {
     font-size: 12px;
   }
 }
 
 @media (max-width: 380px) {
-  #expensesList .expense-history-row-main {
-    gap: 6px;
+  #expensesList .expense-record-line {
+    gap: 5px;
   }
 
-  #expensesList .record-date {
-    font-size: 10px;
+  #expensesList .expense-record-date {
+    font-size: 9px;
   }
 
-  #expensesList .record-title,
-  #expensesList .record-amount {
+  #expensesList .expense-record-title,
+  #expensesList .expense-record-amount {
     font-size: 11px;
   }
 }
-
-   
