@@ -1,7 +1,13 @@
 
-/* =====================================
+/* =========================================
    OFFLINE SAVINGS — COMPLETE STYLE
-   ===================================== */
+   DUSTY ROSE + GRAPHITE
+   iPhone / Android / Tablet / Desktop
+========================================= */
+
+/* =========================================
+   1. КОЛЬОРОВІ ЗМІННІ
+========================================= */
 
 :root {
   color-scheme: dark;
@@ -13,7 +19,7 @@
 
   --text: #edf1e9;
   --muted: #9da99e;
-  --border: #3b493e;
+  --border: rgba(210,230,214,.14);
 
   --accent: #9aaf83;
   --accent-strong: #718d62;
@@ -23,38 +29,47 @@
   --success: #83a982;
 
   --input: #19221c;
-  --shadow: 0 12px 35px rgba(0,0,0,.22);
 
-  --radius: 15px;
+  --shadow: 0 12px 35px rgba(0,0,0,.22);
+  --shadow-soft: 0 6px 18px rgba(0,0,0,.14);
+
+  --radius: 18px;
   --transition: .22s ease;
+
+  --btn-radius: 13px;
+  --btn-height: 46px;
 }
 
-/* РОЖЕВА ТЕМА */
+/* РОЖЕВА ТЕМА — DUSTY ROSE */
 
 html[data-theme="pink"] {
   color-scheme: light;
 
-  --bg: #f5edf1;
-  --surface: #fff9fb;
-  --surface-2: #f4e5ec;
-  --surface-3: #ecd6e1;
+  --bg: #ead9e2;
+  --surface: #dfc0cf;
+  --surface-2: #d5afc1;
+  --surface-3: #c99eb3;
 
   --text: #493541;
-  --muted: #927887;
-  --border: #e5ccd8;
+  --muted: #76586b;
+  --border: rgba(128,83,111,.22);
 
-  --accent: #c981a2;
-  --accent-strong: #b76d91;
+  --accent: #a66f89;
+  --accent-strong: #80536f;
   --accent-text: #ffffff;
 
-  --danger: #c15c75;
-  --success: #6e9c83;
+  --danger: #bd627d;
+  --success: #628f79;
 
-  --input: #fffdfd;
-  --shadow: 0 12px 35px rgba(116,70,91,.10);
+  --input: #e6cbd8;
+
+  --shadow: 0 15px 35px rgba(105,67,88,.15);
+  --shadow-soft: 0 7px 18px rgba(105,67,88,.11);
 }
 
-/* ОСНОВА */
+/* =========================================
+   2. ЗАГАЛЬНІ НАЛАШТУВАННЯ
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -64,12 +79,13 @@ html[data-theme="pink"] {
 html {
   min-height: 100%;
   background: var(--bg);
-  transition: background var(--transition);
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
+  margin: 0;
+
   padding:
     env(safe-area-inset-top)
     14px
@@ -78,20 +94,25 @@ body {
   background: var(--bg);
   color: var(--text);
 
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  letter-spacing: .005em;
 
   transition:
     background var(--transition),
     color var(--transition);
 }
 
+h1, h2, h3, .capital-value {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -.025em;
+}
+
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 
@@ -102,20 +123,48 @@ button {
 .app {
   width: 100%;
   max-width: 1000px;
-  margin: 0 auto;
   min-height: 100vh;
+  margin: 0 auto;
 }
 
-/* =====================================
-   HEADER
-   ===================================== */
+/* =========================================
+   3. РОЖЕВИЙ ФОН
+========================================= */
+
+html[data-theme="pink"] body {
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(235,190,211,.38),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 95% 12%,
+      rgba(247,218,230,.55),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #f1e2e9,
+      #e6cbd9 48%,
+      #f0e1e9
+    );
+
+  background-attachment: fixed;
+}
+
+/* =========================================
+   4. HEADER
+========================================= */
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+
   padding: 18px 0 20px;
+
   border-bottom: 1px solid var(--border);
 }
 
@@ -127,13 +176,13 @@ button {
 }
 
 .brand-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
 
   border-radius: 12px;
   background: var(--accent);
@@ -148,7 +197,6 @@ button {
   margin: 0;
   font-size: 17px;
   font-weight: 850;
-  letter-spacing: .4px;
 }
 
 .brand p {
@@ -166,9 +214,9 @@ button {
   flex-wrap: wrap;
 }
 
-/* =====================================
-   THEME SWITCH — КОЛЬОРОВІ КНОПКИ
-   ===================================== */
+/* =========================================
+   5. ПЕРЕМИКАЧ ТЕМИ
+========================================= */
 
 .theme-switch {
   display: flex;
@@ -182,10 +230,8 @@ button {
   border-radius: 30px;
 
   background: var(--surface);
-  box-shadow: 0 3px 10px rgba(0,0,0,.12);
+  box-shadow: var(--shadow-soft);
 }
-
-/* Загальний вигляд кнопок */
 
 .theme-switch .theme-dot {
   display: block;
@@ -196,69 +242,44 @@ button {
   min-height: 27px;
 
   padding: 0;
-  border-radius: 50%;
 
   border: 2px solid rgba(255,255,255,.38);
+  border-radius: 50%;
 
-  cursor: pointer;
-
-  transition:
-    transform var(--transition),
-    box-shadow var(--transition),
-    border-color var(--transition);
+  transition: all var(--transition);
 }
-
-/* ГРАФІТОВА КНОПКА */
 
 .theme-switch .theme-dot-military {
-  background:
-    linear-gradient(
-      145deg,
-      #737a78 0%,
-      #414947 42%,
-      #202725 100%
-    );
-
-  box-shadow:
-    inset 0 1px 3px rgba(255,255,255,.22),
-    0 2px 5px rgba(0,0,0,.3);
+  background: linear-gradient(
+    145deg,
+    #737a78,
+    #414947 42%,
+    #202725
+  );
 }
-
-/* РОЖЕВА КНОПКА */
 
 .theme-switch .theme-dot-pink {
-  background:
-    linear-gradient(
-      145deg,
-      #ffeaf1 0%,
-      #efbfd1 45%,
-      #c981a2 100%
-    );
-
-  box-shadow:
-    inset 0 1px 3px rgba(255,255,255,.6),
-    0 2px 5px rgba(0,0,0,.16);
+  background: linear-gradient(
+    145deg,
+    #ffeaf1,
+    #efbfd1 45%,
+    #c981a2
+  );
 }
-
-/* АКТИВНА ТЕМА */
 
 .theme-switch .theme-dot.active {
   border: 3px solid var(--text);
-
   transform: scale(1.12);
-
-  box-shadow:
-    0 0 0 3px var(--accent),
-    0 3px 9px rgba(0,0,0,.25);
+  box-shadow: 0 0 0 3px var(--accent);
 }
-
-/* НАТИСКАННЯ */
 
 .theme-switch .theme-dot:active {
   transform: scale(.91);
 }
 
-/* ВХІД */
+/* =========================================
+   6. ВХІД ДО СПІЛЬНОГО ГАМАНЦЯ
+========================================= */
 
 .shared-login-icon {
   display: flex;
@@ -267,6 +288,7 @@ button {
 
   color: var(--muted);
   text-decoration: none;
+
   font-size: 9px;
   font-weight: 900;
   letter-spacing: .6px;
@@ -275,6 +297,7 @@ button {
 .shared-login-icon svg {
   width: 20px;
   height: 20px;
+
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -294,25 +317,26 @@ button {
   color: var(--muted);
   font-size: 8px;
   font-weight: 800;
-  letter-spacing: .5px;
 }
 
 .system-status i {
   width: 6px;
   height: 6px;
+
   border-radius: 50%;
   background: var(--success);
   box-shadow: 0 0 8px var(--success);
 }
 
-/* =====================================
-   NAVIGATION
-   ===================================== */
+/* =========================================
+   7. НАВІГАЦІЯ
+========================================= */
 
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 7px;
+
   padding: 15px 0 20px;
 }
 
@@ -321,7 +345,7 @@ button {
   padding: 10px 5px;
 
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 13px;
 
   background: var(--surface);
   color: var(--muted);
@@ -343,9 +367,9 @@ button {
   transform: scale(.98);
 }
 
-/* =====================================
-   PAGES
-   ===================================== */
+/* =========================================
+   8. СТОРІНКИ
+========================================= */
 
 .page {
   display: none;
@@ -368,15 +392,16 @@ button {
   }
 }
 
-/* =====================================
-   HEADINGS
-   ===================================== */
+/* =========================================
+   9. ЗАГОЛОВКИ
+========================================= */
 
 .heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
   margin: 8px 0 14px;
 }
 
@@ -384,7 +409,6 @@ button {
   margin: 4px 0 0;
   font-size: 20px;
   font-weight: 850;
-  letter-spacing: -.4px;
 }
 
 .overline {
@@ -401,9 +425,9 @@ button {
   white-space: nowrap;
 }
 
-/* =====================================
-   CAPITAL CARD
-   ===================================== */
+/* =========================================
+   10. КАРТКА ЗАГАЛЬНОГО КАПІТАЛУ
+========================================= */
 
 .capital-card {
   position: relative;
@@ -415,26 +439,29 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius);
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--surface-2),
-      var(--surface)
-    );
+  background: linear-gradient(
+    135deg,
+    var(--surface-2),
+    var(--surface)
+  );
 
+  color: var(--text);
   box-shadow: var(--shadow);
 }
 
 .capital-card::after {
   content: "";
+
   position: absolute;
   width: 170px;
   height: 170px;
+
   right: -75px;
   top: -90px;
 
   border: 1px solid var(--border);
   border-radius: 50%;
+
   pointer-events: none;
 }
 
@@ -456,14 +483,17 @@ button {
 
 .capital-value {
   margin-top: 17px;
+
   font-size: clamp(32px, 8vw, 43px);
   font-weight: 900;
   letter-spacing: -1.5px;
+
   overflow-wrap: anywhere;
 }
 
 .capital-label {
   margin-top: 4px;
+
   color: var(--muted);
   font-size: 9px;
   font-weight: 800;
@@ -491,28 +521,29 @@ button {
   font-size: 13px;
 }
 
-/* =====================================
-   BALANCE GRID
-   ===================================== */
+/* =========================================
+   11. БАЛАНСИ
+========================================= */
 
 .balance-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+
   margin-bottom: 25px;
 }
 
 .balance-card {
-  min-width: 0;
-  padding: 16px 12px;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 9px;
 
+  min-width: 0;
+  padding: 16px 12px;
+
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 15px;
 
   background: var(--surface);
   color: var(--text);
@@ -534,9 +565,11 @@ button {
 
 .balance-card strong {
   max-width: 100%;
+
   color: var(--accent);
   font-size: clamp(19px, 5vw, 25px);
   font-weight: 900;
+
   overflow-wrap: anywhere;
 }
 
@@ -546,9 +579,9 @@ button {
   font-weight: 800;
 }
 
-/* =====================================
-   PANELS
-   ===================================== */
+/* =========================================
+   12. ПАНЕЛІ
+========================================= */
 
 .panel {
   padding: 17px;
@@ -558,20 +591,23 @@ button {
   border-radius: var(--radius);
 
   background: var(--surface);
-  box-shadow: var(--shadow);
+  color: var(--text);
+
+  box-shadow: var(--shadow-soft);
 }
 
 .panel h3 {
   margin: 0 0 17px;
+
   color: var(--accent);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
-/* =====================================
-   FORMS
-   ===================================== */
+/* =========================================
+   13. ФОРМИ ТА ПОЛЯ
+========================================= */
 
 form {
   display: flex;
@@ -581,6 +617,7 @@ form {
 
 label {
   margin-top: 5px;
+
   color: var(--muted);
   font-size: 10px;
   font-weight: 850;
@@ -595,7 +632,7 @@ textarea {
   padding: 11px 12px;
 
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 11px;
   outline: none;
 
   background: var(--input);
@@ -603,15 +640,18 @@ textarea {
 
   font-size: 14px;
 
-  transition:
-    border-color var(--transition),
-    background var(--transition);
+  transition: all var(--transition);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(
+    in srgb,
+    var(--accent) 17%,
+    transparent
+  );
 }
 
 input::placeholder,
@@ -626,28 +666,64 @@ input[type="month"] {
 }
 
 .month {
+  width: 100%;
   max-width: 165px;
   min-height: 38px;
   font-size: 12px;
 }
 
-/* =====================================
-   BUTTONS
-   ===================================== */
+/* =========================================
+   14. КАЛЕНДАРІ — 96.5%
+========================================= */
+
+#expenseMonthFilter,
+#apartmentMonth {
+  width: 96.5%;
+  max-width: 96.5%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#expenseDate,
+#apartmentDate {
+  width: 96.5%;
+  max-width: 96.5%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#expenseForm label.field:has(#expenseDate),
+#apartmentForm label.field:has(#apartmentDate) {
+  width: 96.5%;
+  max-width: 96.5%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+#expenseDate,
+#apartmentDate {
+  transform: scale(.97);
+  transform-origin: left center;
+}
+
+/* =========================================
+   15. КНОПКИ — ЄДИНИЙ СТИЛЬ
+========================================= */
 
 .button {
-  min-height: 43px;
+  min-height: var(--btn-height);
   padding: 11px 15px;
 
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--btn-radius);
 
   background: var(--surface-2);
   color: var(--text);
 
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: .7px;
+  letter-spacing: .5px;
 
   transition: all var(--transition);
 }
@@ -657,13 +733,20 @@ input[type="month"] {
 }
 
 .button-main {
-  background: var(--accent);
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-strong)
+  );
+
   color: var(--accent-text);
   border-color: var(--accent);
+
+  box-shadow: var(--shadow-soft);
 }
 
 .button-main:active {
-  background: var(--accent-strong);
+  filter: brightness(.94);
 }
 
 .full {
@@ -671,19 +754,58 @@ input[type="month"] {
   margin-top: 9px;
 }
 
-/* =====================================
-   STACK / LISTS
-   ===================================== */
+/* РОЖЕВІ КНОПКИ */
+
+html[data-theme="pink"] .button {
+  background: linear-gradient(
+    135deg,
+    #dfbdcd,
+    #d0a9bc
+  );
+
+  border-color: rgba(128,83,111,.22);
+  color: #70485f;
+
+  box-shadow: 0 5px 14px rgba(105,67,88,.10);
+}
+
+html[data-theme="pink"] .button-main {
+  background: linear-gradient(
+    135deg,
+    #bd8da6,
+    #80536f
+  );
+
+  border-color: transparent;
+  color: #fff;
+
+  box-shadow: 0 8px 20px rgba(128,83,111,.23);
+}
+
+html[data-theme="pink"] .button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+html[data-theme="pink"] .button:active {
+  transform: scale(.985);
+}
+
+/* =========================================
+   16. СПИСКИ
+========================================= */
 
 .stack {
   display: flex;
   flex-direction: column;
   gap: 9px;
+
   margin-bottom: 23px;
 }
 
 .stack:empty::before {
   content: "ПОКИ ЩО НЕМАЄ ЗАПИСІВ";
+
   display: block;
   padding: 20px 12px;
 
@@ -692,19 +814,21 @@ input[type="month"] {
 
   color: var(--muted);
   text-align: center;
+
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .7px;
 }
 
-/* =====================================
-   STATISTICS
-   ===================================== */
+/* =========================================
+   17. СТАТИСТИКА
+========================================= */
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+
   margin-bottom: 17px;
 }
 
@@ -713,13 +837,14 @@ input[type="month"] {
   padding: 13px 9px;
 
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 13px;
 
   background: var(--surface);
 }
 
 .stat-card span {
   display: block;
+
   color: var(--muted);
   font-size: 8px;
   font-weight: 900;
@@ -729,15 +854,271 @@ input[type="month"] {
 .stat-card strong {
   display: block;
   margin-top: 9px;
+
   color: var(--accent);
   font-size: clamp(14px, 4vw, 19px);
   font-weight: 900;
+
   overflow-wrap: anywhere;
 }
 
-/* =====================================
-   MODALS
-   ===================================== */
+/* =========================================
+   18. ІСТОРІЯ ВИТРАТ — ОСОБИСТИЙ ГАМАНЕЦЬ
+
+   Формат:
+   ДАТА → НАЗВА → СУМА
+
+   Працює з класами:
+   .record-card.expense-record
+   .expense-record-line
+   .expense-record-date
+   .expense-record-title
+   .expense-record-amount
+========================================= */
+
+#expensesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  width: 100%;
+}
+
+#expensesList .record-card.expense-record {
+  display: block !important;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 12px 10px;
+  margin: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface-2);
+  color: var(--text);
+
+  box-shadow: none;
+}
+
+/* ГОЛОВНИЙ РЯДОК */
+
+#expensesList .expense-record-line {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+
+  flex-wrap: nowrap !important;
+
+  width: 100%;
+  min-width: 0;
+  gap: 8px;
+}
+
+/* ДАТА */
+
+#expensesList .expense-record-date {
+  display: block;
+
+  flex: 0 0 auto;
+  white-space: nowrap;
+
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* НАЗВА */
+
+#expensesList .expense-record-title {
+  display: block;
+
+  flex: 1 1 auto;
+  min-width: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+
+  text-align: left;
+}
+
+/* СУМА */
+
+#expensesList .expense-record-amount {
+  display: block;
+
+  flex: 0 0 auto;
+  white-space: nowrap;
+
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 900;
+
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ДОДАТКОВА ІНФОРМАЦІЯ */
+
+#expensesList .expense-record-details {
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* КНОПКИ РЕДАГУВАННЯ / ВИДАЛЕННЯ */
+
+#expensesList .expense-record .record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 9px;
+}
+
+#expensesList .expense-record .record-actions button {
+  min-height: 32px;
+  padding: 6px 11px;
+
+  border-radius: 9px;
+  font-size: 10px;
+}
+
+/* =========================================
+   19. ІСТОРІЯ ВИПЛАТ
+========================================= */
+
+#transactionsList,
+#transactionsList .transaction-item,
+#transactionsList .transaction-item strong,
+#transactionsList .transaction-item small,
+#transactionsList .transaction-item span {
+  font-size: 8px !important;
+  line-height: 1.4;
+}
+
+/* =========================================
+   20. ІСТОРІЯ СПІЛЬНОГО ГАМАНЦЯ
+========================================= */
+
+#sharedExpensesList,
+#sharedExpensesList .shared-expense-item {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+#sharedExpensesList .shared-expense-details,
+#sharedExpensesList .shared-expense-amount,
+#sharedExpensesList .shared-expense-details strong {
+  font-size: 12px !important;
+}
+
+#sharedExpensesList .shared-expense-details small {
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+
+#sharedExpensesList button {
+  padding: 4px 7px !important;
+  font-size: 10px !important;
+}
+
+#sharedExpensesList .settlement-final,
+#sharedExpensesList .settlement-even {
+  font-size: 10px !important;
+}
+
+/* =========================================
+   21. ПРОФІЛЬ — ІМ'Я ТА EMAIL
+========================================= */
+
+#profileSummary {
+  display: grid;
+  gap: 12px;
+
+  padding: 18px;
+  margin: 16px 0;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+#profileSummary .profile-detail,
+#profileSummary .profile-row {
+  padding: 13px 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface-2);
+}
+
+#profileSummary .profile-label {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#profileSummary .profile-value {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+/* РОЖЕВИЙ ПРОФІЛЬ */
+
+html[data-theme="pink"] #profileSummary {
+  background: linear-gradient(
+    145deg,
+    #e2c4d2,
+    #d8b5c6
+  );
+
+  border-color: rgba(128,83,111,.25);
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="pink"] #profileSummary .profile-detail,
+html[data-theme="pink"] #profileSummary .profile-row {
+  background: rgba(255,235,243,.48);
+  border-color: rgba(128,83,111,.20);
+}
+
+html[data-theme="pink"] #profileSummary .profile-label {
+  color: #87516b;
+}
+
+html[data-theme="pink"] #profileSummary .profile-value {
+  color: #493541;
+}
+
+/* =========================================
+   22. МОДАЛЬНІ ВІКНА
+========================================= */
 
 .modal {
   position: fixed;
@@ -762,6 +1143,7 @@ input[type="month"] {
   width: 100%;
   max-width: 430px;
   max-height: 90vh;
+
   overflow-y: auto;
 
   padding: 20px;
@@ -773,6 +1155,7 @@ input[type="month"] {
   color: var(--text);
 
   box-shadow: var(--shadow);
+
   animation: modalIn .2s ease;
 }
 
@@ -793,6 +1176,7 @@ input[type="month"] {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
   margin-bottom: 20px;
 }
 
@@ -807,7 +1191,7 @@ input[type="month"] {
   height: 34px;
 
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
 
   background: var(--surface-2);
   color: var(--text);
@@ -815,9 +1199,9 @@ input[type="month"] {
   font-size: 15px;
 }
 
-/* =====================================
-   BALANCE MODAL
-   ===================================== */
+/* =========================================
+   23. ПОТОЧНИЙ БАЛАНС У МОДАЛЬНОМУ ВІКНІ
+========================================= */
 
 .balance-current {
   display: flex;
@@ -845,9 +1229,9 @@ input[type="month"] {
   font-weight: 900;
 }
 
-/* =====================================
-   FOOTER
-   ===================================== */
+/* =========================================
+   24. FOOTER
+========================================= */
 
 footer {
   display: flex;
@@ -865,9 +1249,72 @@ footer {
   letter-spacing: .4px;
 }
 
-/* =====================================
-   RESPONSIVE
-   ===================================== */
+/* =========================================
+   25. РОЖЕВЕ ОФОРМЛЕННЯ ПАНЕЛЕЙ
+========================================= */
+
+html[data-theme="pink"] .panel,
+html[data-theme="pink"] .stat-card,
+html[data-theme="pink"] .balance-card,
+html[data-theme="pink"] .modal-box {
+  background: linear-gradient(
+    145deg,
+    #e2c4d2,
+    #d8b5c6
+  );
+
+  border-color: rgba(128,83,111,.20);
+  color: #493541;
+
+  box-shadow: var(--shadow-soft);
+}
+
+html[data-theme="pink"] .capital-card {
+  background: linear-gradient(
+    135deg,
+    #d5a5ba,
+    #c88fa9
+  );
+
+  border-color: #b97896;
+  color: #493541;
+}
+
+html[data-theme="pink"] .capital-value,
+html[data-theme="pink"] .balance-card strong,
+html[data-theme="pink"] .stat-card strong {
+  color: #80536f;
+}
+
+html[data-theme="pink"] .panel h3,
+html[data-theme="pink"] .overline {
+  color: #80536f;
+}
+
+/* =========================================
+   26. РОЖЕВІ ПОЛЯ ВВЕДЕННЯ
+========================================= */
+
+html[data-theme="pink"] input,
+html[data-theme="pink"] select,
+html[data-theme="pink"] textarea {
+  background: #e6cbd8;
+  border-color: rgba(128,83,111,.22);
+  color: #493541;
+  border-radius: 13px;
+}
+
+html[data-theme="pink"] input:focus,
+html[data-theme="pink"] select:focus,
+html[data-theme="pink"] textarea:focus {
+  background: #ecd5e0;
+  border-color: #a66f89;
+  box-shadow: 0 0 0 3px rgba(166,111,137,.17);
+}
+
+/* =========================================
+   27. АДАПТАЦІЯ — ПЛАНШЕТИ ТА ПК
+========================================= */
 
 @media (min-width: 700px) {
   body {
@@ -896,6 +1343,10 @@ footer {
     padding: 23px;
   }
 }
+
+/* =========================================
+   28. АДАПТАЦІЯ — МОБІЛЬНІ
+========================================= */
 
 @media (max-width: 520px) {
   body {
@@ -962,8 +1413,8 @@ footer {
   }
 
   .tab {
-    font-size: 9px;
     min-height: 40px;
+    font-size: 9px;
   }
 
   .heading h2 {
@@ -981,9 +1432,41 @@ footer {
   footer {
     font-size: 7px;
   }
+
+  #profileSummary {
+    padding: 14px;
+    gap: 10px;
+    border-radius: 17px;
+  }
+
+  #profileSummary .profile-detail,
+  #profileSummary .profile-row {
+    padding: 12px;
+  }
+
+  #expensesList .expense-record {
+    padding: 12px 9px;
+  }
+
+  #expensesList .expense-record-line {
+    gap: 6px;
+  }
+
+  #expensesList .expense-record-date {
+    font-size: 10px;
+  }
+
+  #expensesList .expense-record-title,
+  #expensesList .expense-record-amount {
+    font-size: 12px;
+  }
 }
 
-@media (max-width: 360px) {
+/* =========================================
+   29. ДУЖЕ МАЛЕНЬКІ ЕКРАНИ
+========================================= */
+
+@media (max-width: 380px) {
   .brand p {
     display: none;
   }
@@ -1015,917 +1498,7 @@ footer {
   .balance-card {
     padding: 12px 9px;
   }
-}
 
-/* =====================================
-   ACCESSIBILITY
-   ===================================== */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* =========================================
-   PREMIUM PINK THEME — PERSONAL CABINET
-   ========================================= */
-html[data-theme="pink"] {
-  color-scheme: light;
-  --bg: #ead9e2;
-  --surface: rgba(255,249,252,.94);
-  --surface-2: #f3e2eb;
-  --surface-3: #e8cbd9;
-  --text: #49303f;
-  --muted: #98788b;
-  --border: rgba(153,99,127,.22);
-  --accent: #c77e9f;
-  --accent-strong: #a9517c;
-  --accent-text: #fff;
-  --danger: #c24e70;
-  --success: #438b70;
-  --input: #fffafd;
-  --shadow: 0 18px 45px rgba(108,58,83,.13);
-}
-html[data-theme="pink"] body {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgba(255,255,255,.92), transparent 32%),
-    radial-gradient(ellipse at 92% 18%, rgba(205,139,171,.30), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(164,103,137,.22), transparent 42%),
-    linear-gradient(135deg,#f4e8ee 0%,#e9d4e0 48%,#f5eaf0 100%);
-  background-attachment:fixed;
-}
-html[data-theme="pink"] .panel,
-html[data-theme="pink"] .card,
-html[data-theme="pink"] .modal,
-html[data-theme="pink"] .welcome-card {
-  border-color:rgba(169,104,139,.20);
-  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,246,250,.87));
-  box-shadow:0 18px 45px rgba(112,62,87,.12);
-}
-html[data-theme="pink"] .button {
-  min-height:46px;
-  border:1px solid rgba(169,104,139,.22);
-  border-radius:13px;
-  background:linear-gradient(135deg,#f8eaf1,#ead1df);
-  color:#603d52;
-  font-weight:850;
-  box-shadow:0 6px 15px rgba(112,62,87,.09);
-  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
-}
-html[data-theme="pink"] .button-main {
-  border-color:transparent;
-  background:linear-gradient(135deg,#cb83a5,#a9567f);
-  color:#fff;
-  box-shadow:0 8px 20px rgba(169,81,124,.24);
-}
-html[data-theme="pink"] .tab.active {
-  border-color:#a9567f;
-  background:linear-gradient(135deg,#cb83a5,#a9567f);
-  color:#fff;
-  box-shadow:0 6px 16px rgba(169,81,124,.20);
-}
-html[data-theme="pink"] .button:hover:not(:disabled) {
-  transform:translateY(-2px);
-  filter:brightness(1.04);
-  box-shadow:0 12px 24px rgba(116,57,87,.17);
-}
-html[data-theme="pink"] .button:active:not(:disabled) { transform:translateY(1px) scale(.985); }
-html[data-theme="pink"] input,
-html[data-theme="pink"] select,
-html[data-theme="pink"] textarea {
-  border-color:rgba(169,104,139,.22);
-  background:rgba(255,251,253,.96);
-  color:#49303f;
-}
-html[data-theme="pink"] input:focus,
-html[data-theme="pink"] select:focus,
-html[data-theme="pink"] textarea:focus {
-  border-color:#b7658c;
-  box-shadow:0 0 0 4px rgba(183,101,140,.15);
-}
-html[data-theme="pink"] .capital-card {
-  background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.35),transparent 35%),linear-gradient(135deg,#bd7898,#92516f 60%,#75425f);
-  color:#fff8fb;
-  border-color:rgba(255,255,255,.25);
-  box-shadow:0 18px 40px rgba(116,57,87,.25);
-}
-html[data-theme="pink"] .capital-card .card-top,
-html[data-theme="pink"] .capital-card .capital-label,
-html[data-theme="pink"] .capital-card .rate-row { color:rgba(255,255,255,.82); }
-html[data-theme="pink"] .capital-card .capital-value,
-html[data-theme="pink"] .capital-card .rate-row strong { color:#fff; }
-html[data-theme="pink"] .balance-card {
-  border-color:rgba(169,104,139,.20);
-  background:linear-gradient(145deg,#fffafd,#f0dce7);
-}
-html[data-theme="pink"] .balance-card strong { color:#a9567f; }
-@media(max-width:600px) { html[data-theme="pink"] body { background-attachment:scroll; } }
-
-/* =====================================
-   PREMIUM FEMININE THEME — DECEMBER 2026
-   ===================================== */
-html[data-theme="pink"] {
-  color-scheme: light;
-  --bg: #ead9e2;
-  --surface: rgba(255, 249, 252, .94);
-  --surface-2: #f3e2eb;
-  --surface-3: #e8cbd9;
-  --text: #49303f;
-  --muted: #98788b;
-  --border: rgba(153, 99, 127, .22);
-  --accent: #c77e9f;
-  --accent-strong: #a9517c;
-  --accent-text: #fff;
-  --danger: #c24e70;
-  --success: #438b70;
-  --input: #fffafd;
-  --shadow: 0 18px 45px rgba(108, 58, 83, .13);
-}
-html[data-theme="pink"] body {
-  background:
-    radial-gradient(ellipse at 8% 8%, rgba(255,255,255,.92), transparent 32%),
-    radial-gradient(ellipse at 92% 18%, rgba(205,139,171,.30), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(164,103,137,.22), transparent 42%),
-    linear-gradient(135deg, #f4e8ee 0%, #e6cbd9 48%, #f5eaf0 100%);
-  background-attachment: fixed;
-}
-html[data-theme="pink"] .panel,
-html[data-theme="pink"] .stat-card,
-html[data-theme="pink"] .modal-box {
-  border-color: rgba(169,104,139,.20);
-  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,246,250,.88));
-  box-shadow: 0 18px 42px rgba(112,62,87,.12);
-  backdrop-filter: blur(14px);
-}
-html[data-theme="pink"] .capital-card {
-  background:
-    radial-gradient(circle at 90% 10%, rgba(255,255,255,.32), transparent 34%),
-    linear-gradient(135deg, #bd7898, #92516f 60%, #75425f);
-  border: 1px solid rgba(255,255,255,.25);
-  color: #fff8fb;
-  box-shadow: 0 20px 44px rgba(116,57,87,.27);
-}
-html[data-theme="pink"] .capital-card .capital-label,
-html[data-theme="pink"] .capital-card .rate-row,
-html[data-theme="pink"] .capital-card .rate-row strong { color: rgba(255,255,255,.92); }
-html[data-theme="pink"] .balance-card {
-  background: linear-gradient(145deg, #fffafd, #f0dce7);
-  border-color: rgba(169,104,139,.22);
-  box-shadow: 0 9px 24px rgba(112,62,87,.09);
-}
-html[data-theme="pink"] .balance-card strong { color: #a9567f; }
-html[data-theme="pink"] .button,
-html[data-theme="pink"] .small-button,
-html[data-theme="pink"] .tab,
-html[data-theme="pink"] .close {
-  border-radius: 13px;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-}
-html[data-theme="pink"] .button {
-  min-height: 45px;
-  padding: 12px 18px;
-  border: 1px solid rgba(169,104,139,.22);
-  background: linear-gradient(135deg, #f8eaf1, #ead1df);
-  color: #603d52;
-  font-weight: 850;
-  letter-spacing: .35px;
-  box-shadow: 0 6px 16px rgba(112,62,87,.09);
-}
-html[data-theme="pink"] .button-main {
-  border-color: transparent;
-  background: linear-gradient(135deg, #d18aaa, #a9567f 72%, #91466e);
-  color: #fff;
-  box-shadow: 0 9px 22px rgba(169,81,124,.25);
-}
-html[data-theme="pink"] .small-button {
-  border: 1px solid rgba(169,104,139,.20);
-  background: #f5e5ed;
-  color: #70445d;
-  font-weight: 800;
-}
-html[data-theme="pink"] .small-button.danger {
-  background: #f5dfe7;
-  color: #963e5e;
-}
-html[data-theme="pink"] .tab.active {
-  background: linear-gradient(135deg, #cb83a5, #a9567f);
-  color: #fff;
-  box-shadow: 0 7px 17px rgba(169,81,124,.22);
-}
-html[data-theme="pink"] .button:hover:not(:disabled),
-html[data-theme="pink"] .small-button:hover:not(:disabled),
-html[data-theme="pink"] .tab:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.035);
-  box-shadow: 0 11px 22px rgba(116,57,87,.15);
-}
-html[data-theme="pink"] .button:active,
-html[data-theme="pink"] .small-button:active,
-html[data-theme="pink"] .tab:active { transform: translateY(1px) scale(.985); }
-html[data-theme="pink"] input,
-html[data-theme="pink"] select,
-html[data-theme="pink"] textarea {
-  border-color: rgba(169,104,139,.24);
-  background: rgba(255,251,253,.96);
-  color: #49303f;
-}
-html[data-theme="pink"] input:focus,
-html[data-theme="pink"] select:focus,
-html[data-theme="pink"] textarea:focus {
-  border-color: #b7658c;
-  box-shadow: 0 0 0 4px rgba(183,101,140,.15);
-  outline: none;
-}
-html[data-theme="pink"] .theme-dot-pink { box-shadow: 0 0 0 2px rgba(169,81,124,.35); }
-button:focus-visible, a:focus-visible { outline: 3px solid rgba(185,103,147,.42); outline-offset: 3px; }
-@media (max-width: 620px) {
-  html[data-theme="pink"] body { background-attachment: scroll; }
-  .header { align-items: flex-start; }
-  .header-actions { gap: 7px; }
-  .tabs { overflow-x: auto; }
-  .tab { flex: 0 0 auto; }
-}
-
-/* FEMININE EDITION — refined typography and controls */
-body { font-family:"DM Sans",system-ui,sans-serif; letter-spacing:.005em; }
-h1,h2,h3,.capital-value { font-family:"Playfair Display",Georgia,serif; letter-spacing:-.025em; }
-html[data-theme="pink"] { --bg:#f8eef3; --surface:rgba(255,250,252,.94); --surface-2:#f7e8ef; --surface-3:#efd5e2; --text:#493341; --muted:#947b89; --border:#e8cfdb; --accent:#c987a7; --accent-strong:#ad668b; --shadow:0 16px 42px rgba(133,83,111,.12); }
-html[data-theme="pink"] body { background:radial-gradient(ellipse at 12% 0%,rgba(235,190,211,.38),transparent 38%),radial-gradient(ellipse at 95% 12%,rgba(247,218,230,.72),transparent 32%),var(--bg); }
-html[data-theme="pink"] .panel,html[data-theme="pink"] .stat-card,html[data-theme="pink"] .balance-card { border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
-html[data-theme="pink"] .button-main { background:linear-gradient(135deg,#c987a7,#ad668b); box-shadow:0 8px 20px rgba(164,91,128,.20); }
-html[data-theme="pink"] input,html[data-theme="pink"] select,html[data-theme="pink"] textarea { border-radius:14px; }
-
-/* FEMININE EDITION — refined typography and controls */
-body { font-family:"DM Sans",system-ui,sans-serif; letter-spacing:.005em; }
-h1,h2,h3,.capital-value { font-family:"Playfair Display",Georgia,serif; letter-spacing:-.025em; }
-html[data-theme="pink"] { --bg:#f8eef3; --surface:rgba(255,250,252,.94); --surface-2:#f7e8ef; --surface-3:#efd5e2; --text:#493341; --muted:#947b89; --border:#e8cfdb; --accent:#c987a7; --accent-strong:#ad668b; --shadow:0 16px 42px rgba(133,83,111,.12); }
-html[data-theme="pink"] body { background:radial-gradient(ellipse at 12% 0%,rgba(235,190,211,.38),transparent 38%),radial-gradient(ellipse at 95% 12%,rgba(247,218,230,.72),transparent 32%),var(--bg); }
-html[data-theme="pink"] .panel,html[data-theme="pink"] .stat-card,html[data-theme="pink"] .balance-card { border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
-html[data-theme="pink"] .button-main { background:linear-gradient(135deg,#c987a7,#ad668b); box-shadow:0 8px 20px rgba(164,91,128,.20); }
-html[data-theme="pink"] input,html[data-theme="pink"] select,html[data-theme="pink"] textarea { border-radius:14px; }
-
-/* =========================================
-   OFFLINE SAVINGS — PROFILE IDENTITY BLOCK
-   ІМ'Я ТА EMAIL — DUSTY ROSE
-========================================= */
-
-#profileSummary {
-  display: grid;
-  gap: 12px;
-  padding: 18px;
-  margin: 16px 0;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-}
-
-#profileSummary .profile-detail,
-#profileSummary .profile-row {
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: var(--surface-2, var(--surface));
-  border: 1px solid var(--border);
-}
-
-#profileSummary .profile-label {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  opacity: 0.7;
-}
-
-#profileSummary .profile-value {
-  font-size: 15px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-/* Dusty Rose */
-html[data-theme="pink"] #profileSummary {
-  background: linear-gradient(145deg, #f0d5e1, #e8c4d4);
-  border: 1px solid #d6a8bd;
-  box-shadow: 0 10px 25px rgba(145, 75, 108, 0.13);
-}
-
-html[data-theme="pink"] #profileSummary .profile-detail,
-html[data-theme="pink"] #profileSummary .profile-row {
-  background: rgba(255, 235, 243, 0.72);
-  border: 1px solid rgba(183, 109, 145, 0.25);
-}
-
-html[data-theme="pink"] #profileSummary .profile-label {
-  color: #87516b;
-  opacity: 1;
-}
-
-html[data-theme="pink"] #profileSummary .profile-value {
-  color: #493541;
-}
-
-/* Ім'я та email — мобільні пристрої */
-@media (max-width: 600px) {
-  #profileSummary {
-    padding: 14px;
-    gap: 10px;
-    border-radius: 17px;
-  }
-
-  #profileSummary .profile-detail,
-  #profileSummary .profile-row {
-    padding: 12px;
-  }
-}
-#expenseMonthFilter,
-#apartmentMonth {
-  width: 96.5%;
-  max-width: 96.5%;
-  min-width: 
-}
-/* =====================================
-   DATE BLOCKS — EXPENSES & HOME
-===================================== */
-
-/* Блок дати у витратах */
-#expenseDate {
-  width: 96.5%;
-  min-width: 0;
-}
-
-#expenseForm label.field:has(#expenseDate) {
-  width: 96.5%;
-  max-width: 100%;
-}
-
-/* Блок дати у витратах на дім */
-#apartmentDate {
-  width: 96.5%;
-  min-width: 0;
-}
-
-#apartmentForm label.field:has(#apartmentDate) {
-  width: 96.5%;
-  max-width: 100%;
-}
-/* ІСТОРІЯ ВИПЛАТ — ШРИФТ 8px */
-#transactionsList,
-#transactionsList .transaction-item,
-#transactionsList .transaction-item strong,
-#transactionsList .transaction-item small,
-#transactionsList .transaction-item span {
-  font-size: 3px !important;
-}
-/* =========================================
-   OFFLINE SAVINGS — КОМПАКТНА ІСТОРІЯ ВИТРАТ
-   ========================================= */
-
-#sharedExpensesList,
-#sharedExpensesList .shared-expense-item {
-  font-size: 12px !important;
-  line-height: 1.4 !important;
-}
-
-#sharedExpensesList .shared-expense-details,
-#sharedExpensesList .shared-expense-amount,
-#sharedExpensesList .shared-expense-details strong {
-  font-size: 12px !important;
-}
-
-#sharedExpensesList .shared-expense-details small {
-  font-size: 10px !important;
-  line-height: 1.35 !important;
-}
-
-#sharedExpensesList button {
-  font-size: 10px !important;
-  padding: 4px 7px !important;
-}
-
-#sharedExpensesList .settlement-final,
-#sharedExpensesList .settlement-even {
-  font-size: 10px !important;
-}
-/* Історія виплат — блок вибору місяця */
-label.field:has(#expenseDate) {
-  width: 96.5% !important;
-  max-width: 96.5% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-
-#expenseDate {
-  width: 96.5% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-/* =========================================
-   OFFLINE SAVINGS
-   UNIVERSAL BUTTON DESIGN
-   PINK + MILITARY THEMES
-========================================= */
-
-/* Загальні параметри */
-:root {
-  --btn-radius: 16px;
-  --btn-height: 48px;
-  --btn-font: 700;
-  --btn-transition: .22s ease;
-}
-
-/* Рожева тема */
-html[data-theme="pink"] {
-  --btn-bg: linear-gradient(135deg, #bd7899, #965575);
-  --btn-bg-hover: linear-gradient(135deg, #ca86a7, #a36585);
-  --btn-text: #ffffff;
-  --btn-border: rgba(255,255,255,.18);
-  --btn-shadow: 0 5px 15px rgba(135,67,101,.20);
-  --btn-shadow-active: 0 2px 7px rgba(135,67,101,.18);
-}
-
-/* Графітова тема */
-html[data-theme="military"] {
-  --btn-bg: linear-gradient(135deg, #46534b, #29352e);
-  --btn-bg-hover: linear-gradient(135deg, #58665d, #35443a);
-  --btn-text: #ffffff;
-  --btn-border: rgba(255,255,255,.12);
-  --btn-shadow: 0 5px 15px rgba(20,30,24,.22);
-  --btn-shadow-active: 0 2px 7px rgba(20,30,24,.18);
-}
-
-/* Компактний розмір кнопки та календаря */
-.month button,
-.month input[type="month"] {
-  transform: scale(0.955);
-  transform-origin: left;
-}
-/* Календар дати у формі витрат */
-#expenseDate {
-  transform: scale(0.97);
-  transform-origin: left;
-
-
-/* =========================================
-   ОСОБИСТИЙ ГАМАНЕЦЬ — ІСТОРІЯ ВИТРАТ В ОДИН РЯДОК
-   Дата → назва → сума
-========================================= */
-
-#expensesList .expense-history-row {
-  padding: 10px 9px;
-  margin: 0;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
-  border-radius: 10px;
-}
-
-#expensesList .expense-history-row-main {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  width: 100%;
-}
-
-#expensesList .record-date {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-#expensesList .record-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: left;
-}
-
-#expensesList .record-amount {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-#expensesList .expense-history-row-meta {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.35;
-}
-
-#expensesList .record-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-@media (max-width: 380px) {
-  #expensesList .expense-history-row-main { gap: 5px; }
-  #expensesList .record-date { font-size: 10px; }
-  #expensesList .record-title,
-  #expensesList .record-amount { font-size: 12px; }
-}
-
-/* =====================================================
-   OFFLINE SAVINGS — PERSONAL CABINET
-   SAME DESIGN AS SHARED.CSS
-   DUSTY ROSE + MILITARY
-   IPHONE / ANDROID / TABLET / DESKTOP
-===================================================== */
-
-/* 1. GRAPHITE / MILITARY THEME */
-
-:root {
-  color-scheme: dark;
-
-  --bg: #151c18;
-  --surface: #202923;
-  --surface-2: #29352e;
-  --surface-3: #313e35;
-
-  --text: #edf1e9;
-  --muted: #9da99e;
-  --border: rgba(210,230,214,.14);
-
-  --accent: #9aaf83;
-  --accent-strong: #718d62;
-  --accent-text: #101810;
-
-  --danger: #bd5e58;
-  --success: #83a982;
-
-  --input: #19221c;
-
-  --shadow: 0 12px 35px rgba(0,0,0,.22);
-  --shadow-soft: 0 6px 18px rgba(0,0,0,.14);
-
-  --radius: 18px;
-  --transition: .22s ease;
-}
-
-/* 2. DUSTY ROSE THEME */
-
-html[data-theme="pink"] {
-  color-scheme: light;
-
-  --bg: #eadce3;
-  --surface: #dfc0cf;
-  --surface-2: #d5afc1;
-  --surface-3: #c99eb3;
-
-  --text: #493541;
-  --muted: #76586b;
-  --border: rgba(128,83,111,.22);
-
-  --accent: #a66f89;
-  --accent-strong: #80536f;
-  --accent-text: #ffffff;
-
-  --danger: #bd627d;
-  --success: #628f79;
-
-  --input: #e6cbd8;
-
-  --shadow: 0 15px 35px rgba(105,67,88,.15);
-  --shadow-soft: 0 7px 18px rgba(105,67,88,.11);
-}
-
-/* 3. GLOBAL */
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html,
-body {
-  background: var(--bg);
-  color: var(--text);
-}
-
-.panel,
-.capital-card,
-.balance-card,
-.stat-card,
-.modal-box {
-  border-color: var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-/* 4. PINK PANELS */
-
-html[data-theme="pink"] .panel,
-html[data-theme="pink"] .balance-card,
-html[data-theme="pink"] .stat-card {
-  background: linear-gradient(
-    145deg,
-    #e2c4d2,
-    #d8b5c6
-  ) !important;
-
-  border-color: rgba(128,83,111,.20) !important;
-  color: #493541;
-  box-shadow: var(--shadow-soft);
-}
-
-html[data-theme="pink"] .capital-card {
-  background: linear-gradient(
-    135deg,
-    #d5a5ba,
-    #c88fa9
-  ) !important;
-
-  border-color: #b97896 !important;
-  color: #493541;
-}
-
-html[data-theme="pink"] .capital-value,
-html[data-theme="pink"] .balance-card strong,
-html[data-theme="pink"] .stat-card strong {
-  color: #80536f;
-}
-
-html[data-theme="pink"] .panel h3,
-html[data-theme="pink"] .overline {
-  color: #80536f;
-}
-
-/* 5. INPUTS */
-
-input,
-select,
-textarea {
-  border-radius: 11px;
-  border-color: var(--border);
-  background: var(--input);
-  color: var(--text);
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(
-    in srgb,
-    var(--accent) 17%,
-    transparent
-  );
-}
-
-html[data-theme="pink"] input,
-html[data-theme="pink"] select,
-html[data-theme="pink"] textarea {
-  background: #e6cbd8 !important;
-  border-color: rgba(128,83,111,.22) !important;
-  color: #493541 !important;
-  border-radius: 13px;
-}
-
-html[data-theme="pink"] input:focus,
-html[data-theme="pink"] select:focus,
-html[data-theme="pink"] textarea:focus {
-  background: #ecd5e0 !important;
-  border-color: #a66f89 !important;
-}
-
-/* 6. BUTTONS */
-
-.button,
-.tab,
-.close {
-  border-radius: 13px;
-  transition: all var(--transition);
-}
-
-.button {
-  min-height: 46px;
-  font-weight: 900;
-}
-
-.button-main {
-  background: linear-gradient(
-    135deg,
-    var(--accent),
-    var(--accent-strong)
-  );
-
-  border-color: var(--accent);
-  color: var(--accent-text);
-  box-shadow: var(--shadow-soft);
-}
-
-.button:active,
-.tab:active {
-  transform: scale(.98);
-}
-
-html[data-theme="pink"] .button-main {
-  background: linear-gradient(
-    135deg,
-    #bd8da6,
-    #80536f
-  ) !important;
-
-  border-color: rgba(255,255,255,.4);
-  color: #fff !important;
-
-  box-shadow:
-    0 9px 22px rgba(128,83,111,.24),
-    inset 0 1px 0 rgba(255,255,255,.25);
-}
-
-html[data-theme="pink"] .button:not(.button-main) {
-  background: linear-gradient(
-    135deg,
-    #dfbdcd,
-    #d0a9bc
-  );
-
-  border-color: rgba(128,83,111,.22);
-  color: #70485f;
-}
-
-html[data-theme="pink"] .tab {
-  background: #d0a9bc;
-  border-color: rgba(128,83,111,.18);
-  color: #70485f;
-}
-
-html[data-theme="pink"] .tab.active {
-  background: linear-gradient(
-    135deg,
-    #bd8da6,
-    #80536f
-  );
-
-  border-color: transparent;
-  color: #fff;
-}
-
-
-/* =========================================
-   EXPENSE HISTORY — FAMILY WALLET STYLE
-========================================= */
-
-#expensesList .expense-record-card {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 9px !important;
-
-  width: 100%;
-  min-width: 0;
-  padding: 14px !important;
-  margin-bottom: 3px;
-
-  background: var(--surface-2) !important;
-  color: var(--text);
-
-  border: 1px solid var(--border) !important;
-  border-radius: 15px !important;
-
-  box-shadow: none !important;
-}
-
-
-/* =========================================
-   PERSONAL EXPENSES — ONE LINE HISTORY
-========================================= */
-
-#expensesList .expense-record {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-
-  padding: 13px 14px;
-  margin: 0 0 8px;
-
-  background: var(--surface-2);
-  color: var(--text);
-
-  border: 1px solid var(--border);
-  border-radius: 14px;
-
-  box-shadow: none;
-}
-
-/* ДАТА → НАЗВА → СУМА */
-
-#expensesList .expense-record-line {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-
-  width: 100%;
-  min-width: 0;
-  gap: 9px;
-}
-
-#expensesList .expense-record-date {
-  flex: 0 0 auto;
-
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-#expensesList .expense-record-title {
-  flex: 1 1 auto;
-  min-width: 0;
-
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 800;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#expensesList .expense-record-amount {
-  flex: 0 0 auto;
-
-  color: var(--accent-strong);
-  font-size: 13px;
-  font-weight: 900;
-
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ДЕТАЛІ */
-
-#expensesList .expense-record-details {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-/* КНОПКИ */
-
-#expensesList .expense-record .record-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-#expensesList .expense-record .record-actions button {
-  min-height: 32px;
-  padding: 6px 11px;
-  font-size: 10px;
-  border-radius: 9px;
-}
-
-/* ТЕЛЕФОНИ */
-
-@media (max-width: 520px) {
-  #expensesList .expense-record {
-    padding: 12px;
-  }
-
-  #expensesList .expense-record-line {
-    gap: 7px;
-  }
-
-  #expensesList .expense-record-date {
-    font-size: 10px;
-  }
-
-  #expensesList .expense-record-title,
-  #expensesList .expense-record-amount {
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 380px) {
   #expensesList .expense-record-line {
     gap: 5px;
   }
@@ -1939,116 +1512,36 @@ html[data-theme="pink"] .tab.active {
     font-size: 11px;
   }
 }
-/* ІСТОРІЯ ВИТРАТ — ОДИН РЯДОК */
 
-#expensesList .expense-record-line {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 9px;
-  width: 100%;
-  min-width: 0;
+/* =========================================
+   30. ДОСТУПНІСТЬ
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-#expensesList .expense-record-date {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-#expensesList .expense-record-title {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 14px;
-}
-
-#expensesList .expense-record-amount {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-/* =====================================
-   OFFLINE SAVINGS
-   ІСТОРІЯ ВИТРАТ — ОДИН РЯДОК
-===================================== */
-
-#expensesList .record-card.expense-record {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 12px 10px;
-}
-
-#expensesList .expense-record-line {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: space-between;
-  flex-wrap: nowrap !important;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-
-#expensesList .expense-record-date {
-  display: block;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-#expensesList .expense-record-title {
-  display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-#expensesList .expense-record-amount {
-  display: block;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: right;
-}
-
-#expensesList .expense-record-details {
-  margin-top: 5px;
-  font-size: 11px;
-  opacity: 0.7;
-  overflow-wrap: anywhere;
-}
-
-#expensesList .expense-record .record-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
-}
-
-@media (max-width: 380px) {
-  #expensesList .expense-record-line {
-    gap: 5px;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
+}
 
-  #expensesList .expense-record-date {
-    font-size: 10px;
-  }
+/* =========================================
+   31. РОЖЕВА ТЕМА — МОБІЛЬНИЙ ФОН
+========================================= */
 
-  #expensesList .expense-record-title,
-  #expensesList .expense-record-amount {
-    font-size: 12px;
+@media (max-width: 620px) {
+  html[data-theme="pink"] body {
+    background-attachment: scroll;
   }
 }
