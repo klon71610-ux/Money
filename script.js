@@ -1903,4 +1903,75 @@ async function startApplication() {
   syncPendingFamilyExpenses();
 }
 
-startApplication();
+
+async function clearPersonalHistoryOnce() {
+  await storageReady;
+
+  // Прибираємо одноразовий параметр з адреси.
+  const url = new URL(window.location.href);
+  url.searchParams.delete("clearPersonalHistory");
+
+  window.history.replaceState(
+    null,
+    "",
+    url.pathname + url.search + url.hash
+  );
+
+  if (!confirm(
+    "Очистити всі особисті витрати, витрати на дім та історію операцій? Баланси й цілі залишаться."
+  )) {
+    startApplication();
+    return;
+  }
+
+  // Резервні посилання для відновлення у разі помилки.
+  const backup = {
+    expenses: state.expenses,
+    apartment: state.apartment,
+    history: state.history,
+    familySyncQueue: state.familySyncQueue
+  };
+
+  // Очищаємо тільки історичні записи.
+  state.expenses = [];
+  state.apartment = [];
+  state.history = [];
+  state.familySyncQueue = [];
+
+  const saved = await persist();
+
+  if (!saved) {
+    state.expenses = backup.expenses;
+    state.apartment = backup.apartment;
+    state.history = backup.history;
+    state.familySyncQueue = backup.familySyncQueue;
+
+    renderAll();
+
+    alert("Не вдалося очистити історію. Дані відновлено.");
+    return;
+  }
+
+  // Видаляємо лише застарілу резервну копію,
+  // якщо основне сховище — IndexedDB.
+  if (storageMode === "indexedDB") {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      console.warn("Не вдалося очистити резервну копію:", error);
+    }
+  }
+
+  updateRate();
+
+  alert("Особисті історії успішно очищено!");
+}
+
+if (
+  new URLSearchParams(window.location.search)
+    .get("clearPersonalHistory") === "1"
+) {
+  clearPersonalHistoryOnce();
+} else {
+  startApplication();
+}
